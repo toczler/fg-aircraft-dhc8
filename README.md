@@ -2,6 +2,8 @@
 
 [Deutsch](README.de.md)
 
+![DHC-8-200 in the fictional Air Toczler livery](docs/images/exterior-air-toczler.jpg)
+
 This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development branch, October 2026) with fixes and improvements for **FlightGear 2024.1** and **FlightGear next**. It contains the -100, -200, -300 and the Q400 (-400). Most of the work went into the **-200**.
 
 ## What is different
@@ -18,6 +20,20 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 - Four fictional **Air Toczler** liveries for the -200.
 
 Full list with reasons and sources: [CHANGES.md](CHANGES.md). The first commit of this repository is the unmodified FGAddon version, so `git diff` against it shows every change.
+
+## Screenshots
+
+![Cockpit of the -200 with HD textures](docs/images/cockpit.jpg)
+*Cockpit of the -200 with HD textures*
+
+![New crew seats](docs/images/seats.jpg)
+*New crew seats*
+
+![Darker, matte control yokes](docs/images/yokes.jpg)
+*Darker, matte control yokes*
+
+![EHSI heading bug fixed](docs/images/ehsi-heading-bug.jpg)
+*EHSI heading bug fixed*
 
 ## Installation
 

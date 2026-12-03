@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+![DHC-8-200 in der erfundenen Lackierung Air Toczler](docs/images/exterior-air-toczler.jpg)
+
 Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszweig, Oktober 2026) mit Fehlerkorrekturen und Verbesserungen für **FlightGear 2024.1** und **FlightGear next**. Enthalten sind die -100, -200, -300 und die Q400 (-400). Die meiste Arbeit steckt in der **-200**.
 
 ## Was anders ist
@@ -18,6 +20,20 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 - Vier erfundene **Air-Toczler**-Lackierungen für die -200.
 
 Vollständige Liste mit Begründungen und Quellen (englisch): [CHANGES.md](CHANGES.md). Der erste Commit dieses Repos ist die unveränderte FGAddon-Fassung, `git diff` dagegen zeigt also jede Änderung.
+
+## Bilder
+
+![Cockpit der -200 mit HD-Texturen](docs/images/cockpit.jpg)
+*Cockpit der -200 mit HD-Texturen*
+
+![Neue Pilotensitze](docs/images/seats.jpg)
+*Neue Pilotensitze*
+
+![Dunklere, matte Steuerhörner](docs/images/yokes.jpg)
+*Dunklere, matte Steuerhörner*
+
+![EHSI-Heading-Marke korrigiert](docs/images/ehsi-heading-bug.jpg)
+*EHSI-Heading-Marke korrigiert*
 
 ## Installation
 
