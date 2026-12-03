@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:
+	https://www.airinuit.com/en/charter/fleet/de-havilland-dash-8-combi-300
+	https://www.airinuit.com/uploads/aircrafts/Dash_300_Combi/AI-WWW-ParcAerien-Dash8_300-crop-563x164.png
+	https://www.jetphotos.com/photo/11088607-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Inuit (C-FEAI)</name>
+				<texture>Liveries/dhc-8-300-jsb/aie.png</texture>
+				<callsign type="string">C-FEAI</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

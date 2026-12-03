@@ -1,0 +1,65 @@
+<!--	Common FCS Channels for all models	-->
+<system name="DHC8: FCS">
+	
+	<channel name="Steering">
+		
+		<!--	Steering Switch (Pilot Side Panel):
+				ON:	powered steering ( 8 degrees with rudder, 70 degrees with tiller )		IF:	nose wheel on ground
+				OFF:	castor mode ( 120 degrees )
+		
+			not yet modelled, thus "automatic" here
+		-->
+		
+		<switch name="fcs/steering-switch">
+			<default value="0"/>
+			<test value="1" logic="AND">
+				gear/unit[0]/WOW eq 1
+				/sim/model/autopush/connected ne 1
+			</test>
+		</switch>
+		
+		<pure_gain>
+			<input>fcs/castor-norm</input>
+			<gain>120.0</gain>
+			<output>fcs/castor-deg</output>
+		</pure_gain>
+		
+		<fcs_function name="hydraulics/tiller/steer-cmd-deg">
+			<function>
+				<table>
+					<independentVar lookup="row">/velocities/groundspeed-kt</independentVar>
+					<independentVar lookup="column">/controls/flight/rudder</independentVar>
+					<tableData>
+						       -1     0  1
+						30.000 -70.0  0  70.0
+						30.001  -8.0  0   8.0
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		
+		<actuator>
+			<input>hydraulics/tiller/steer-cmd-deg</input>
+			<rate_limit>70</rate_limit>
+			<output>hydraulics/tiller/steer-pos-deg</output>
+		</actuator>
+		
+		<switch>
+			<default value="fcs/castor-deg"/>
+			<test value="hydraulics/tiller/steer-pos-deg">
+				fcs/steering-switch eq 1
+			</test>
+			<output>fcs/steer-cmd-deg</output>
+			<output>fcs/steer-pos-deg</output>
+		</switch>
+		
+		<pure_gain>
+			<input>fcs/steer-cmd-deg</input>
+			<gain>0.0083333</gain>	<!-- 1 / 120 -->
+			<output>fcs/steer-cmd-norm</output>
+			<output>fcs/steer-pos-norm</output>
+		</pure_gain>
+	
+	</channel>
+
+</system>

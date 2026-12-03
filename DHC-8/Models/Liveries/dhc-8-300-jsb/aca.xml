@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--based on https://flyjazz.ca/en/operations/air-canada-express/#fleet-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Canada express (C-FJXZ)</name>
+				<texture>Liveries/dhc-8-300-jsb/aca.png</texture>
+				<callsign type="string">C-FJXZ</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

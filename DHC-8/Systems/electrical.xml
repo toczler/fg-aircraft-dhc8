@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PropertyList>
+	<!--	Calculations inside the electrical system that should be made as property rules	-->
+	
+	<!--	Light Voltage Normalization	-->
+	<filter>
+		<name>Navigation Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/nav-lights</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/nav-lights-norm</output>
+	</filter>
+	<filter>
+		<input>
+			<expression>
+				<product>
+					<property>/systems/electrical/outputs/anti-coll/strobe</property>
+					<property>/sim/model/lights/strobe/state</property>
+				</product>
+			</expression>
+		</input>
+		<type>gain</type>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/anti-coll/strobe-norm</output>
+	</filter>
+	<filter>
+		<input>
+			<expression>
+				<product>
+					<property>/systems/electrical/outputs/anti-coll/beacon</property>
+					<property>/sim/model/lights/beacon/state</property>
+				</product>
+			</expression>
+		</input>
+		<type>gain</type>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/anti-coll/beacon-norm</output>
+	</filter>
+	<filter>
+		<name>Landing Lights (Approach) Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/landing-lights-app</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/landing-lights-app-norm</output>
+	</filter>
+	<filter>
+		<name>Landing Lights (Flare) Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/landing-lights-flr</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/landing-lights-flr-norm</output>
+	</filter>
+	<filter>
+		<name>Taxi Light Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/taxi-light</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/taxi-light-norm</output>
+	</filter>
+	<filter>
+		<name>Logo Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/logo-lights</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/logo-lights-norm</output>
+	</filter>
+	<filter>
+		<name>Overhead Panel Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/overhead</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/overhead-norm</output>
+	</filter>
+	<filter>
+		<name>Glareshield Panel Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/glareshield</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/glareshield-norm</output>
+	</filter>
+	<filter>
+		<name>Engine Instruments Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/engineinstr</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/engineinstr-norm</output>
+	</filter>
+	<filter>
+		<name>Center Panel Instruments Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/center-panel</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/center-panel-norm</output>
+	</filter>
+	<filter>
+		<name>Pilot Instruments Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/plt-flt</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/pltflt-norm</output>
+	</filter>
+	<filter>
+		<name>Copilot Instruments Lights Norm</name>
+		<type>gain</type>
+		<input>/systems/electrical/outputs/cop-flt</input>
+		<gain>0.0357</gain>	<!--	1/28	-->
+		<output>/systems/electrical/outputs/copflt-norm</output>
+	</filter>
+	
+	<filter>
+		<name>Advisory Lights Dim</name>
+		<type>gain</type>
+		<input>
+			<expression>
+				<sum>
+					<property>/controls/panel/annun-dim</property>
+					<value>2</value>
+				</sum>
+			</expression>
+		</input>
+		<gain>0.33</gain>
+		<output>/instrumentation/advisory/dim</output>
+	</filter>
+	
+	
+	<filter>
+		<name>DC Bus Indication Selector</name>
+		<type>gain</type>
+		<gain>1.0</gain>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>0</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/lsecondary-bus/volts</property>
+		</input>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>1</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/lmain-bus/volts</property>
+		</input>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>2</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/lessential-bus/volts</property>
+		</input>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>3</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/ressential-bus/volts</property>
+		</input>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>4</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/rmain-bus/volts</property>
+		</input>
+		<input>
+			<condition>
+				<equals>
+					<property>/controls/electric/dc-bus-select</property>
+					<value>5</value>
+				</equals>
+			</condition>
+			<property>/systems/electrical/DC/rsecondary-bus/volts</property>
+		</input>
+		<output>/systems/electrical/DC/indicated-bus-volts</output>
+	</filter>
+	
+	<!-- Generator Control Unit (GCU) -->
+	<!-- set generator property on for engine start -->
+	<filter>
+		<name>GCU LH Engine</name>
+		<type>gain</type>
+		<input>/controls/engines/engine[0]/starter</input>
+		<gain>1.0</gain>
+		<output>controls/electric/engine[0]/generator</output>
+	</filter>
+	<filter>
+		<name>GCU RH Engine</name>
+		<type>gain</type>
+		<input>/controls/engines/engine[1]/starter</input>
+		<gain>1.0</gain>
+		<output>controls/electric/engine[1]/generator</output>
+	</filter>
+	
+</PropertyList>

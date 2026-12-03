@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--	Reference:
+		https://www.airplane-pictures.net/photo/528202/c-gkqd-porter-airlines-de-havilland-canada-dhc-8-400q-dash-8/
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Porter Airlines C-GKQD</name>
+				<texture>Liveries/dhc-8-400-jsb/poe.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">C-GKQD</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

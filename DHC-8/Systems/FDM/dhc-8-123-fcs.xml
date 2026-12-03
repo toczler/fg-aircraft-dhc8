@@ -1,0 +1,511 @@
+<!--
+##############################################
+# Copyright (c) Joshua Davidson (it0uchpods) #
+##############################################
+-->
+
+<system name="DHC8 100-300 variants: FCS">
+	
+	<channel name="Engine Controls">
+
+
+		<!-- Power Lever Control Lock -->
+		<fcs_function>
+			<function>
+				<product>
+					<table>
+						<independentVar lookup="row">/controls/engines/throttle-lock-position</independentVar>
+						<independentVar lookup="column">/engines/engine[0]/reversed</independentVar> <!--1000 SHP available for reverse-->
+						<tableData>
+								0	1
+							0	1.0	0.963
+							1	0.15	0.963
+						</tableData>
+					</table>
+					<property>/controls/engines/engine[0]/throttle</property>
+				</product>
+			</function>
+			<output>/controls/engines/engine[0]/throttle-int</output>
+		</fcs_function>
+		<fcs_function>
+			<function>
+				<product>
+					<table>
+						<independentVar lookup="row">/controls/engines/throttle-lock-position</independentVar>
+						<independentVar lookup="column">/engines/engine[1]/reversed</independentVar> <!--1000 SHP available for reverse-->
+						<tableData>
+								0	1
+							0	1.0	0.963
+							1	0.15	0.963
+						</tableData>
+					</table>
+					<property>/controls/engines/engine[1]/throttle</property>
+				</product>
+			</function>
+			<output>/controls/engines/engine[1]/throttle-int</output>
+		</fcs_function>
+
+		<fcs_function name="fcs/condition-lever-pos[0]" >
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/engines/engine[0]/condition-lever-state</independentVar>
+					<independentVar lookup="column">/controls/engines/engine[0]/condition-lever-set</independentVar>
+					<tableData>
+							0	1
+						0	0	0
+						1	14	14
+						2	51	73
+					</tableData>
+				</table>
+			</function>
+			<output>/controls/engines/engine[0]/condition-lever-pos</output>
+		</fcs_function>
+		<fcs_function name="fcs/condition-lever-pos[1]" >
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/engines/engine[1]/condition-lever-state</independentVar>
+					<independentVar lookup="column">/controls/engines/engine[1]/condition-lever-set</independentVar>
+					<tableData>
+							0	1
+						0	0	0
+						1	14	14
+						2	51	73
+					</tableData>
+				</table>
+			</function>
+			<output>/controls/engines/engine[1]/condition-lever-pos</output>
+		</fcs_function>
+		<fcs_function name="fcs/prop-pitch[0]" >
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/engines/engine[0]/condition-lever-state</independentVar>
+					<independentVar lookup="column">/controls/engines/engine[0]/condition-lever-set</independentVar>
+					<tableData>
+							0	1
+						1	0	0
+						2	0	1
+					</tableData>
+				</table>
+			</function>
+			<output>/controls/engines/engine[0]/propeller-pitch</output>
+		</fcs_function>
+		<fcs_function name="fcs/prop-pitch[1]" >
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/engines/engine[1]/condition-lever-state</independentVar>
+					<independentVar lookup="column">/controls/engines/engine[1]/condition-lever-set</independentVar>
+					<tableData>
+							0	1
+						1	0	0
+						2	0	1
+					</tableData>
+				</table>
+			</function>
+			<output>/controls/engines/engine[1]/propeller-pitch</output>
+		</fcs_function>
+		
+		
+		<fcs_function name="rubbish/throttle[0]">
+			<function>
+				<property>/controls/engines/engine[0]/throttle-int</property>
+			</function>
+			<output>fcs/throttle-cmd-norm[0]</output>
+			<output>fcs/throttle-pos-norm[0]</output>
+		</fcs_function>
+		<fcs_function name="rubbish/throttle[1]">
+			<function>
+				<property>/controls/engines/engine[1]/throttle-int</property>
+			</function>
+			<output>fcs/throttle-cmd-norm[1]</output>
+			<output>fcs/throttle-pos-norm[1]</output>
+		</fcs_function>
+
+	</channel>
+	
+	<channel name="Thrust">
+		
+		<summer name="Thrust Coefficient">
+			<input>propulsion/engine[0]/thrust-coefficient</input>
+			<input>propulsion/engine[1]/thrust-coefficient</input>
+			<output>systems/propulsion/thrust-coefficient</output>
+		</summer>
+
+	</channel>
+	
+	<channel name="Roll">
+		
+		<summer name="fcs/roll-sum">
+			<input>/controls/flight/aileron</input>
+			<input>/controls/flight/aileron-trim</input>
+			<clipto>
+				<min>-1</min>
+				<max>1</max>
+			</clipto>
+		</summer>
+		
+		<lag_filter name="hydraulics/ailerons/final">
+			<input>fcs/roll-sum</input>
+			<c1>14.5</c1>
+		</lag_filter>
+		
+		<aerosurface_scale name="fcs/roll-pos-rad">
+			<input>hydraulics/ailerons/final</input>
+			<range>
+				<min>-0.296706</min>
+				<max>0.296706</max>
+			</range>
+		</aerosurface_scale>
+
+		<!-- ROLL SPOILER -->
+		<fcs_function name="fcs/spoiler-left">
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/flight/aileron</independentVar>
+					<tableData>
+						-1.0	1.0
+						0.0	0.0
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<fcs_function name="fcs/spoiler-right">
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/flight/aileron</independentVar>
+					<tableData>
+						0.0	0.0
+						1.0	1.0
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<switch name="fcs/spoiler-inbd-left">
+			<default value="0" />
+			<test value="fcs/spoiler-left">
+				/systems/hydraulic/psi-main-1 gt 2900
+			</test>
+		</switch>
+		<switch name="fcs/spoiler-outbd-left">
+			<default value="0" />
+			<test value="fcs/spoiler-left">
+				/systems/hydraulic/psi-main-1 gt 2900
+				velocities/vc-kts le 140
+			</test>
+		</switch>
+		<switch name="fcs/spoiler-inbd-right">
+			<default value="0" />
+			<test value="fcs/spoiler-right">
+				/systems/hydraulic/psi-main-1 gt 2900
+			</test>
+		</switch>
+		<switch name="fcs/spoiler-outbd-right">
+			<default value="0" />
+			<test value="fcs/spoiler-right">
+				/systems/hydraulic/psi-main-1 gt 2900
+				velocities/vc-kts le 140
+			</test>
+		</switch>
+
+	</channel>
+	
+	<channel name="Pitch">
+		
+		<summer name="fcs/pitch-sum">
+			<input>/controls/flight/elevator</input>
+			<input>/controls/flight/elevator-trim</input>
+			<clipto>
+				<min>-1</min>
+				<max>1</max>
+			</clipto>
+		</summer>
+		
+		<lag_filter name="hydraulics/elevators/final">
+			<input>fcs/pitch-sum</input>
+			<c1>14.5</c1>
+		</lag_filter>
+		
+		<aerosurface_scale name="fcs/pitch-pos-rad">
+			<input>hydraulics/elevators/final</input>
+			<range>
+				<min>-0.349066</min>
+				<max>0.349066</max>
+			</range>
+		</aerosurface_scale>
+		
+		<scheduled_gain name="fcs/pitch-pos-geared">
+			<input>fcs/pitch-pos-rad</input>
+			<table>
+				<independentVar lookup="row">velocities/mach</independentVar>
+				<independentVar lookup="column">atmosphere/density-altitude</independentVar>
+				<tableData>
+					0     43000
+					0.0  1.00  0.850
+					0.9  0.05  0.750
+				</tableData>
+			</table>
+		</scheduled_gain>
+
+	</channel>
+	
+	<channel name="Yaw">
+		
+		<fcs_function name="hydraulics/rudder/max-deg-scale">
+			<function>
+				<table>
+					<independentVar lookup="row">fcs/flap-pos-deg</independentVar>
+					<tableData>
+						0  0.666667
+						35  1.000000
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		
+		<pure_gain name="hydraulics/rudder/max-deg-scale-neg">
+			<input>hydraulics/rudder/max-deg-scale</input>
+			<gain>-1.0</gain>
+		</pure_gain>
+		
+		<pure_gain name="hydraulics/rudder/final">
+			<input>/controls/flight/rudder-int</input>
+			<gain>1.0</gain>
+			<clipto>
+				<min>hydraulics/rudder/max-deg-scale-neg</min>
+				<max>hydraulics/rudder/max-deg-scale</max>
+			</clipto>
+		</pure_gain>
+		
+		<switch name="fcs/ap-enabled">
+			<default value="0"/>
+			<test logic="OR" value="1">
+				/it-autoflight/output/ap1 eq 1
+				/it-autoflight/output/ap2 eq 1
+			</test>
+		</switch>
+		
+		<switch name="fcs/yaw-autoland-switch">
+			<default value="0"/>
+			<test logic="AND" value="1">
+				fcs/ap-enabled eq 1
+				/it-autoflight/output/lat eq 4
+			</test>
+		</switch>
+		
+		<fcs_function name="fcs/yaw-rudder-nul">
+			<function>
+				<table>
+					<independentVar lookup="row">/controls/flight/rudder</independentVar>
+					<independentVar lookup="column">fcs/ap-enabled</independentVar>
+					<tableData>
+						0  1
+						-1.00 -1  0
+						-0.04  0  0
+						0.04  0  0
+						1.00  1  0
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		
+		<switch name="position/wow">
+			<default value="0"/>
+			<test logic="OR" value="1">
+				gear/unit[0]/WOW eq 1
+				gear/unit[1]/WOW eq 1
+				gear/unit[2]/WOW eq 1
+			</test>
+		</switch>
+		
+		<switch name="fcs/yaw-gain-switch">
+			<default value="0"/>
+			<test logic="OR" value="1">
+				position/wow eq 1
+				/it-autoflight/input/yd ne 1
+			</test>
+		</switch>
+		
+		<washout_filter name="fcs/yaw-r-washout">
+			<input>velocities/r-rad_sec</input>
+			<c1>0.5</c1>
+		</washout_filter>
+
+		<switch name="fcs/yaw-r-r_s-s">
+			<default value="fcs/yaw-r-washout"/>
+			<test logic="OR" value="0">
+				position/wow eq 1
+				fcs/yaw-rudder-nul gt 0
+				fcs/yaw-rudder-nul lt 0
+				/position/gear-agl-ft lt 50
+				fcs/yaw-autoland-switch eq 1
+			</test>
+		</switch>
+		
+		<scheduled_gain name="fcs/yaw-yd-f">
+			<input>fcs/yaw-r-r_s-s</input>
+			<table>
+				<independentVar lookup="row">velocities/mach</independentVar>
+				<independentVar lookup="column">fcs/yaw-gain-switch</independentVar>
+				<tableData>
+					0    1
+					0.2 -4.5  0.0
+					0.9 -1.5  0.0
+				</tableData>
+			</table>
+			<clipto>
+				<min>-0.1</min>
+				<max>0.1</max>
+			</clipto>
+		</scheduled_gain>
+		
+		<summer name="fcs/yaw-sum">
+			<input>hydraulics/rudder/final</input>
+			<input>fcs/yaw-yd-f</input>
+			<clipto>
+				<min>-1</min>
+				<max>1</max>
+			</clipto>
+		</summer>
+		
+		<lag_filter name="fcs/yaw-sum-lag">
+			<input>fcs/yaw-sum</input>
+			<c1>13.5</c1>
+		</lag_filter>
+		
+		<aerosurface_scale name="rubbish/rudder-pos-rad">
+			<input>fcs/yaw-sum-lag</input>
+			<range>
+				<min>-0.628319</min>
+				<max>0.628319</max>
+			</range>
+			<output>fcs/rudder-pos-rad</output>
+		</aerosurface_scale>
+
+	</channel>
+	
+	<channel name="Flaps">
+		
+		<kinematic name="Flaps Control">
+			<input>/controls/flight/flaps-int</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>35</position>
+					<time>30</time>
+				</setting>
+			</traverse>
+			<output>fcs/flap-pos-deg</output>
+		</kinematic>
+		
+		<aerosurface_scale name="Flap position normalized">
+			<input>fcs/flap-pos-deg</input>
+			<domain>
+				<min>0</min>
+				<max>35</max>
+			</domain>
+			<range>
+				<min>0</min>
+				<max>1</max>
+			</range>
+			<output>fcs/flap-pos-norm</output>
+		</aerosurface_scale>
+
+	</channel>
+	
+	<channel name="Slats">
+		
+		<kinematic name="Slats Control">
+			<input>/controls/flight/slats</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>27</position>
+					<time>30</time>
+				</setting>
+			</traverse>
+			<output>fcs/slat-pos-deg</output>
+		</kinematic>
+		
+		<aerosurface_scale name="Slat position normalized">
+			<input>fcs/slat-pos-deg</input>
+			<domain>
+				<min>0</min>
+				<max>27</max>
+			</domain>
+			<range>
+				<min>0</min>
+				<max>1</max>
+			</range>
+			<output>fcs/slat-pos-norm</output>
+		</aerosurface_scale>
+
+	</channel>
+	
+	<channel name="Landing Gear">
+		
+		<kinematic name="Gear Control">
+			<input>/controls/gear/gear-down-int</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>1</position>
+					<time>6</time>
+				</setting>
+			</traverse>
+			<output>gear/gear-pos-norm</output>
+		</kinematic>
+
+	</channel>
+	
+	<channel name="Spoilers">
+		
+		<kinematic name="Spoilers">
+			<input>/controls/flight/spoilers-int</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>1</position>
+					<time>1</time>
+				</setting>
+			</traverse>
+			<output>fcs/speedbrake-pos-norm</output>
+		</kinematic>
+
+	</channel>
+	
+	<channel name="Tiller">
+		
+		<fcs_function name="hydraulics/tiller/function">
+			<function>
+				<table>
+					<independentVar lookup="row">/velocities/groundspeed-kt</independentVar>
+					<independentVar lookup="column">/controls/flight/rudder</independentVar>
+					<tableData>
+						-1     0  1
+						30.000 -70.0  0  70.0
+						30.001 -10.0  0  10.0
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		
+		<actuator name="fcs/steer-deg">
+			<input>hydraulics/tiller/function</input>
+			<rate_limit>70</rate_limit>
+			<output>fcs/steer-pos-deg[0]</output>
+		</actuator>
+
+	</channel>
+
+</system>

@@ -1,0 +1,989 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<!--	Properties	-->
+	<params>
+		<beacon type="string">systems/electrical/outputs/anti-coll/beacon-norm</beacon>
+		<strobe type="string">systems/electrical/outputs/anti-coll/strobe-norm</strobe>
+		<nav-lights type="string">systems/electrical/outputs/nav-lights-norm</nav-lights>
+		<landing-lights-app type="string">systems/electrical/outputs/landing-lights-app-norm</landing-lights-app>
+		<landing-lights-flr type="string">systems/electrical/outputs/landing-lights-flr-norm</landing-lights-flr>
+		<taxi-light type="string">systems/electrical/outputs/taxi-light-norm</taxi-light>
+		<logo-lights type="string">systems/electrical/outputs/logo-lights-norm</logo-lights>
+	</params>
+	
+	<!--	Light attenuation tuned using http://wiki.ogre3d.org/tiki-index.php?page=-Point+Light+Attenuation	-->
+	
+	<!-- LIGHTS reference: http://www.smartcockpit.com/docs/Dash8-200-300-Airplane_General.pdf -->
+	<!-- Taxi Lights: 1 located on the front gear, only on if front gear is completely down-->
+	<light>
+		<name>taxi-light</name>
+		<type>spot</type>
+		<position>
+			<x-m>-6.15</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m>-1.4</z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y> 0.0  </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.022</l>
+			<q>0.0019</q>
+		</attenuation>
+		<spot-exponent>25</spot-exponent>
+		<spot-cutoff>30</spot-cutoff>
+		<range-m>200</range-m>
+		<dim-factor>
+			<property alias="/params/taxi-light"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/taxilight.xml</path>
+		<name>taxilight</name>
+		<offsets>
+			<x-m>-6.10934</x-m>
+			<y-m>0.0</y-m>
+			<z-m>-1.3308</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/taxilight.xml</path>
+		<name>taxilight-ALS</name>
+		<offsets>
+			<x-m>-6.10934</x-m>
+			<y-m>0.0</y-m>
+			<z-m>-1.3308</z-m>
+		</offsets>
+	</model>
+	<!--Landing Lights-->
+	<!--Approach (Outboard)-->
+	<light>
+		<name>landing-light-approach-left</name>
+		<type>spot</type>
+		<position>
+			<x-m> 0.8 </x-m>
+			<y-m>-4.99</y-m>
+			<z-m> 1.34</z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y> 0.0  </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.006</l>
+			<q>0.0002</q>
+		</attenuation>
+		<spot-exponent>45</spot-exponent>
+		<spot-cutoff>23</spot-cutoff>
+		<range-m>700</range-m>
+		<dim-factor>
+			<property alias="/params/landing-lights-app"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>landing-light-approach-right</name>
+		<type>spot</type>
+		<position>
+			<x-m> 0.8 </x-m>
+			<y-m> 4.99</y-m>
+			<z-m> 1.34</z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y> 0.0  </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.006</l>
+			<q>0.0002</q>
+		</attenuation>
+		<spot-exponent>45</spot-exponent>
+		<spot-cutoff>23</spot-cutoff>
+		<range-m>700</range-m>
+		<dim-factor>
+			<property alias="/params/landing-lights-app"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/landinglightAPP.xml</path>
+		<name>landinglightLapp</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>-4.98792</y-m>
+			<z-m>1.33834</z-m>
+			<heading-deg>-30</heading-deg>
+			<pitch-deg>0</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>standard/landinglightAPP.xml</path>
+		<name>landinglightRapp</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>4.98792</y-m>
+			<z-m>1.33834</z-m>
+			<heading-deg>30</heading-deg>
+			<pitch-deg>0</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/landinglightAPP.xml</path>
+		<name>landinglightLapp-ALS</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>-4.98792</y-m>
+			<z-m>1.33834</z-m>
+			<heading-deg>-30</heading-deg>
+			<pitch-deg>0</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/landinglightAPP.xml</path>
+		<name>landinglightRapp-ALS</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>4.98792</y-m>
+			<z-m>1.33834</z-m>
+			<heading-deg>30</heading-deg>
+			<pitch-deg>0</pitch-deg>
+		</offsets>
+	</model>
+	<!--Flare (Inboard)-->
+	<light>
+		<name>landing-light-flare-left</name>
+		<type>spot</type>
+		<position>
+			<x-m> 0.8 </x-m>
+			<y-m>-4.78</y-m>
+			<z-m> 1.35</z-m>
+		</position>
+		<direction>
+			<x>-1.0 </x>
+			<y> 0.0 </y>
+			<z>-0.1 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.014</l>
+			<q>0.0007</q>
+		</attenuation>
+		<spot-exponent>25</spot-exponent>
+		<spot-cutoff>50</spot-cutoff>
+		<range-m>300</range-m>
+		<dim-factor>
+			<property alias="/params/landing-lights-flr"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>landing-light-flare-right</name>
+		<type>spot</type>
+		<position>
+			<x-m> 0.8 </x-m>
+			<y-m> 4.78</y-m>
+			<z-m> 1.35</z-m>
+		</position>
+		<direction>
+			<x>-1.0 </x>
+			<y> 0.0 </y>
+			<z>-0.1 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.014</l>
+			<q>0.0007</q>
+		</attenuation>
+		<spot-exponent>25</spot-exponent>
+		<spot-cutoff>50</spot-cutoff>
+		<range-m>300</range-m>
+		<dim-factor>
+			<property alias="/params/landing-lights-flr"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/landinglightFLR.xml</path>
+		<name>landinglightLflr</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>-4.77577</y-m>
+			<z-m>1.34521</z-m>
+			<heading-deg>0</heading-deg>
+			<pitch-deg>-10</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>standard/landinglightFLR.xml</path>
+		<name>landinglightRflr</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>4.77577</y-m>
+			<z-m>1.34521</z-m>
+			<heading-deg>0</heading-deg>
+			<pitch-deg>-10</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/landinglightFLR.xml</path>
+		<name>landinglightLflr-ALS</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>-4.77577</y-m>
+			<z-m>1.34521</z-m>
+			<heading-deg>0</heading-deg>
+			<pitch-deg>-10</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/landinglightFLR.xml</path>
+		<name>landinglightRflr-ALS</name>
+		<offsets>
+			<x-m>0.8</x-m>
+			<y-m>4.77577</y-m>
+			<z-m>1.34521</z-m>
+			<heading-deg>0</heading-deg>
+			<pitch-deg>-10</pitch-deg>
+		</offsets>
+	</model>
+	
+	<!--	NAVIGATION LIGHTS	-->
+	<!--	Red	(left wingtip)
+		Green	(right wintip)
+		White	(tail)
+	-->
+	<light>
+		<name>red-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m>  1.81</x-m>
+			<y-m>-12.98</y-m>
+			<z-m>  1.64</z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y> -1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/nav-lights"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>green-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m>  1.81</x-m>
+			<y-m> 12.98</y-m>
+			<z-m>  1.64</z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y>  1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/nav-lights"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>tail-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m>13.10</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 1.01</z-m>
+		</position>
+		<direction>
+			<x>  1.0  </x>
+			<y>  0.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/nav-lights"/>
+		</dim-factor>
+	</light>
+	<!--Navigation Lights: Red (left) Green (right) and white (tail)-->
+	<model>
+		<path>standard/RedLight.xml</path>
+		<name>navRe</name>
+		<offsets>
+			<x-m>1.81151</x-m>
+			<y-m>-12.98</y-m>
+			<z-m>1.637</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/red-navlight.xml</path>
+		<name>navRe-ALS</name>
+		<offsets>
+			<x-m>1.81151</x-m>
+			<y-m>-12.98</y-m>
+			<z-m>1.637</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>standard/GreenLight.xml</path>
+		<name>navGr</name>
+		<offsets>
+			<x-m>1.81151</x-m>
+			<y-m>12.98</y-m>
+			<z-m>1.637</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/green-navlight.xml</path>
+		<name>navGr-ALS</name>
+		<offsets>
+			<x-m>1.81151</x-m>
+			<y-m>12.98</y-m>
+			<z-m>1.637</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>standard/TailNavLight.xml</path>
+		<name>navT</name>
+		<offsets>
+			<x-m>13.0964</x-m>
+			<y-m>0.0</y-m>
+			<z-m>1.00889</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/tail-navlight.xml</path>
+		<name>navT-ALS</name>
+		<offsets>
+			<x-m>13.0964</x-m>
+			<y-m>0.0</y-m>
+			<z-m>1.00889</z-m>
+		</offsets>
+	</model>
+	
+	<!--	ANTI-COLLISION LIGHTS	-->
+	
+	<!--	WHITE (STROBE)	-->
+	<!--	Wings	-->
+	<light>
+		<name>left-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>  1.52</x-m>
+			<y-m>-12.87</y-m>
+			<z-m>  1.85</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y>-1.0 </y>
+			<z> 0.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>right-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m> 1.52</x-m>
+			<y-m>12.87</y-m>
+			<z-m> 1.85</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 1.0 </y>
+			<z> 0.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/strobe.xml</path>
+		<name>strobeRHW</name>
+		<offsets>
+			<x-m>1.52249</x-m>
+			<y-m>12.8704</y-m>
+			<z-m>1.85455</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/right-strobe.xml</path>
+		<name>strobeRHW-ALS</name>
+		<offsets>
+			<x-m>1.52249</x-m>
+			<y-m>12.8704</y-m>
+			<z-m>1.85455</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>standard/strobe.xml</path>
+		<name>strobeLHW</name>
+		<offsets>
+			<x-m>1.52249</x-m>
+			<y-m>-12.8704</y-m>
+			<z-m>1.85455</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/left-strobe.xml</path>
+		<name>strobeLHW-ALS</name>
+		<offsets>
+			<x-m>1.52249</x-m>
+			<y-m>-12.8704</y-m>
+			<z-m>1.85455</z-m>
+		</offsets>
+	</model>
+	<!--	Tail top	-->
+	<light>
+		<name>tail-top-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>12.38</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 5.80</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 0.0 </y>
+			<z> 1.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>2.0</l>
+			<q>4.0</q>
+		</attenuation>
+		<spot-exponent>0.1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/strobe.xml</path>
+		<name>strobeTT</name>
+		<offsets>
+			<x-m>12.3819</x-m>
+			<y-m>0.000</y-m>
+			<z-m>5.80468</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/tail-strobe.xml</path>
+		<name>strobeTT-ALS</name>
+		<offsets>
+			<x-m>12.3819</x-m>
+			<y-m>0.000</y-m>
+			<z-m>5.80468</z-m>
+		</offsets>
+	</model>
+	<!--	Tail lower	-->
+	<light>
+		<name>tail-lower-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>12.95</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 0.63</z-m>
+		</position>
+		<direction>
+			<x> 1.0 </x>
+			<y> 0.0 </y>
+			<z> 0.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>70</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/strobe.xml</path>
+		<name>strobeTL</name>
+		<offsets>
+			<x-m>12.9488</x-m>
+			<y-m>0.0</y-m>
+			<z-m>0.629694</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/tail-strobe.xml</path>
+		<name>strobeTL-ALS</name>
+		<offsets>
+			<x-m>12.9488</x-m>
+			<y-m>0.0</y-m>
+			<z-m>0.629694</z-m>
+		</offsets>
+	</model>
+	<!--	Fuselage bottom - on the bottom of the fuselage, approx. under the beginning of the wing fairing	-->
+	<light>
+		<name>fuselage-bottom-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>-1.26</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m>-1.25</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 0.0 </y>
+			<z>-1.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/strobe.xml</path>
+		<name>strobeFB</name>
+		<offsets>
+			<x-m>-1.26386</x-m>
+			<y-m>0.000</y-m>
+			<z-m>-1.25</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/strobe.xml</path>
+		<name>strobeFB-ALS</name>
+		<offsets>
+			<x-m>-1.26386</x-m>
+			<y-m>0.000</y-m>
+			<z-m>-1.25</z-m>
+		</offsets>
+	</model>
+	<!--	RED (Recognition light/beacon)	-->
+	<light>
+		<name>tail-beacon</name>
+		<type>spot</type>
+		<position>
+			<x-m>12.06</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 5.79</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 0.0 </y>
+			<z> 1.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>2.0</l>
+			<q>4.0</q>
+		</attenuation>
+		<spot-exponent>0.1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/beacon"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>standard/beacon.xml</path>
+		<overlay>
+			<light-property alias="/params/beacon"/>
+		</overlay>
+		<name>beacon1</name>
+		<offsets>
+			<x-m>12.0617</x-m>
+			<y-m>0.000</y-m>
+			<z-m>5.78894</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>ALS/beacon.xml</path>
+		<overlay>
+			<params>
+				<light-property alias="/params/beacon"/>
+			</params>
+		</overlay>
+		<name>beacon1-ALS</name>
+		<offsets>
+			<x-m>12.0617</x-m>
+			<y-m>0.000</y-m>
+			<z-m>5.78894</z-m>
+		</offsets>
+	</model>
+	<animation>
+		<type>select</type>
+		<condition>
+			<not>
+				<property>sim/rendering/shaders/skydome</property>
+			</not>
+		</condition>
+		<object-name>navRe</object-name>
+		<object-name>navGr</object-name>
+		<object-name>navT</object-name>
+		<object-name>strobeLHW</object-name>
+		<object-name>strobeRHW</object-name>
+		<object-name>strobeTT</object-name>
+		<object-name>strobeTL</object-name>
+		<object-name>strobeFB</object-name>
+		<object-name>beacon1</object-name>
+		<object-name>taxilight</object-name>
+		<object-name>landinglightLflr</object-name>
+		<object-name>landinglightRflr</object-name>
+		<object-name>landinglightLapp</object-name>
+		<object-name>landinglightRapp</object-name>
+	</animation>
+	<animation>
+		<type>select</type>
+		<condition>
+			<property>sim/rendering/shaders/skydome</property>
+		</condition>
+		<object-name>navRe-ALS</object-name>
+		<object-name>navGr-ALS</object-name>
+		<object-name>navT-ALS</object-name>
+		<object-name>strobeLHW-ALS</object-name>
+		<object-name>strobeRHW-ALS</object-name>
+		<object-name>strobeTT-ALS</object-name>
+		<object-name>strobeTL-ALS</object-name>
+		<object-name>strobeFB-ALS</object-name>
+		<object-name>beacon1-ALS</object-name>
+		<object-name>taxilight-ALS</object-name>
+		<object-name>landinglightLflr-ALS</object-name>
+		<object-name>landinglightRflr-ALS</object-name>
+		<object-name>landinglightLapp-ALS</object-name>
+		<object-name>landinglightRapp-ALS</object-name>
+	</animation>
+	<animation>
+		<type>noshadow</type>
+		<object-name>navRe</object-name>
+		<object-name>navGr</object-name>
+		<object-name>navT</object-name>
+		<object-name>strobeLHW</object-name>
+		<object-name>strobeRHW</object-name>
+		<object-name>strobeTT</object-name>
+		<object-name>strobeTL</object-name>
+		<object-name>strobeFB</object-name>
+		<object-name>beacon1</object-name>
+		<object-name>taxilight</object-name>
+		<object-name>landinglightLflr</object-name>
+		<object-name>landinglightRflr</object-name>
+		<object-name>landinglightLapp</object-name>
+		<object-name>landinglightRapp</object-name>
+		<object-name>navRe-ALS</object-name>
+		<object-name>navGr-ALS</object-name>
+		<object-name>navT-ALS</object-name>
+		<object-name>strobeLHW-ALS</object-name>
+		<object-name>strobeRHW-ALS</object-name>
+		<object-name>strobeTT-ALS</object-name>
+		<object-name>strobeTL-ALS</object-name>
+		<object-name>strobeFB-ALS</object-name>
+		<object-name>beacon1-ALS</object-name>
+		<object-name>taxilight-ALS</object-name>
+		<object-name>landinglightLflr-ALS</object-name>
+		<object-name>landinglightRflr-ALS</object-name>
+		<object-name>landinglightLapp-ALS</object-name>
+		<object-name>landinglightRapp-ALS</object-name>
+	</animation>
+</PropertyList>

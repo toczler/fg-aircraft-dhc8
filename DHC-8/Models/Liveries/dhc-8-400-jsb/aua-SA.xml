@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- 	References:
+	https://cdn.jetphotos.com/full/6/88843_1462386800.jpg
+	https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Austrian_Airlines%2C_De_Havilland_Canada_DHC-8-402Q_Dash_8%2C_OE-LGO_%2818050959074%29.jpg/1280px-Austrian_Airlines%2C_De_Havilland_Canada_DHC-8-402Q_Dash_8%2C_OE-LGO_%2818050959074%29.jpg
+	https://cdn.jetphotos.com/full/6/98586_1524338223.jpg
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Austrian (Star Alliance) OE-LGO</name>
+				<texture>Liveries/dhc-8-400-jsb/aua-SA.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">OE-LGO</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

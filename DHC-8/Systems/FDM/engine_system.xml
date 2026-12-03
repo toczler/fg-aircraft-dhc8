@@ -1,0 +1,84 @@
+<system name="DHC8: Engine System">
+	
+	<channel name="Unit Conversion">
+		<pure_gain>
+			<input>/engines/engine[0]/thruster/rpm</input>
+			<gain>0.09804</gain> <!-- 100 (percent) / 1200 (max RPM) -->
+			<output>/engines/engine[0]/n2</output>
+		</pure_gain>
+		<pure_gain>
+			<input>/engines/engine[1]/thruster/rpm</input>
+			<gain>0.09804</gain> <!-- 100 (percent) / 1200 (max RPM) -->
+			<output>/engines/engine[1]/n2</output>
+		</pure_gain>
+	</channel>
+	
+	<channel name="Engine System Left">
+		<switch name="propulsion/engine[0]/ignition-auto">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[0]/ignition eq 1
+				/engines/engine[0]/running eq 0
+				/controls/engines/engine[0]/starter eq 1
+			</test>
+		</switch>
+		<!--<switch name="propulsion/engine[0]/cutoff-cmd-running">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[0]/cutoff-cmd eq 0
+				/engines/engine[0]/running eq 1
+			</test>
+		</switch>
+		<switch name="propulsion/engine[0]/cutoff-cmd-starting">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[0]/cutoff-cmd eq 0
+				/controls/engines/engine[0]/starter eq 1
+				/engines/engine[0]/n2 ge 15
+				propulsion/engine[0]/ignition-auto eq 1
+			</test>
+		</switch>
+		<switch name="/controls/engines/engine[0]/cutoff">
+			<default value="1" />
+			<test value="0" logic="OR">
+				propulsion/engine[0]/cutoff-cmd-running eq 1
+				propulsion/engine[0]/cutoff-cmd-starting eq 1
+			</test>
+		</switch>-->
+	</channel>
+	<channel name="Engine System Right">
+		<switch name="propulsion/engine[1]/ignition-auto">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[1]/ignition eq 1
+				/engines/engine[1]/running eq 0
+				/controls/engines/engine[1]/starter eq 1
+			</test>
+		</switch>
+		<!--<switch name="propulsion/engine[1]/cutoff-cmd-running">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[1]/cutoff-cmd eq 0
+				/engines/engine[1]/running eq 1
+			</test>
+		</switch>
+		<switch name="propulsion/engine[1]/cutoff-cmd-starting">
+			<default value="0" />
+			<test value="1" logic="AND">
+				/controls/engines/engine[1]/cutoff-cmd eq 0
+				/controls/engines/engine[1]/starter eq 1
+				/engines/engine[1]/n2 ge 15
+				propulsion/engine[1]/ignition-auto eq 1
+			</test>
+		</switch>
+		<switch name="/controls/engines/engine[1]/cutoff-2">
+			<default value="1" />
+			<test value="0" logic="OR">
+				propulsion/engine[1]/cutoff-cmd-running eq 1
+				propulsion/engine[1]/cutoff-cmd-starting eq 1
+			</test>
+		</switch>-->
+	</channel>
+	
+	
+</system>

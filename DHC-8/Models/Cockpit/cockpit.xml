@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--	Cockpit Measurements
+		from Thalass or estimated from his photos and measurements
+	
+	Designation			Length (m)		Method
+	Display Unit Width		0.18			extracted from image: ~0.81 * 0.2225m (half pedestal width) = 0.180225m	OR ~0.40 * 0.445 m (pedestal width) = 0.178m
+	ISI Panel Width			0.108			extracted from image: ~0.48 * 0.2225m (half pedestal width)
+	Vertical Main Pedestal Height	0.373			extracted from image: ~1.68 * 0.2225m (half pedestal width) = 0.3738m    OR ~0.827 * 0.445m (pedestal width) = 0.368m
+	Glareshield Panel Height	0.115			extracted from image: ~0.2037 * 0.5625m (half glareshield panel width) = 0.115m
+	Vertical Distance from
+	lower window sill to floor	0.86			measured
+	Pedestal Width			0.445			measured
+	Main Panel Width		1.560			measured
+	Vertical Space between main
+	panel and floor			0.385			measured
+	Glareshield Panel Width		1.125
+	Pedestal Height						measured
+			aft end		0.325
+			forward end	0.458
+							note: aft end of the forwardmost part of the pedestal has the same height as the pedestal's aft end
+	Pedestal Rubber Fence height	0.05			measured
+	Side Panel						measured
+		width at aft end	0.24
+		height			0.50
+	Step height (cabin to cockpit)	0.31			measured
+	
+	-->
+<PropertyList>
+	<path>cockpit.ac</path>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>hud.glass</object-name>
+	</effect>
+	
+	<!--	Variant Selection	-->
+	<animation>
+		<type>select</type>
+		<object-name>details.400</object-name>
+		<object-name>glareshield.400</object-name>
+		<object-name>panel.400</object-name>
+		<condition>
+			<equals>
+				<property>sim/aero</property>
+				<value>dhc-8-400-jsb</value>
+			</equals>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>glareshield.100</object-name>
+		<object-name>panel.123</object-name>
+		<condition>
+			<not-equals>
+				<property>sim/aero</property>
+				<value>dhc-8-400-jsb</value>
+			</not-equals>
+		</condition>
+	</animation>
+	
+	<!--	PANELS	-->
+	
+	<!--	Overhead Panel	-->
+	<model>
+		<path>Overhead/overhead.xml</path>
+		<offsets>
+			<x-m>  0.92 </x-m>
+			<y-m>  0.0 </y-m>
+			<z-m>  0.45 </z-m>
+			<heading-deg>90</heading-deg>
+			<roll-deg>158.35</roll-deg>
+		</offsets>
+	</model>
+	<!--	Control Yokes	-->
+	<model>
+		<path>Yoke/yoke.xml</path>
+		<name>yoke</name>
+		<offsets>
+			<x-m>  0.7 </x-m>
+			<y-m>  0.0 </y-m>
+			<z-m> -0.9 </z-m>
+		</offsets>
+	</model>
+	
+	
+	<!--Tiller Steering-->
+	<animation>
+		<type>rotate</type>
+		<object-name>tillersteerL</object-name>
+		<property>gear/gear/caster-angle-deg</property>
+		<factor>-0.15</factor>
+		<axis>
+			<x1-m>-11.67347</x1-m>
+			<y1-m>-0.87988</y1-m>
+			<z1-m>1.85555</z1-m>
+			<x2-m>-11.61158</x2-m>
+			<y2-m>-0.87988</y2-m>
+			<z2-m>1.89348</z2-m>
+		</axis>
+	</animation>
+	<!--	Head Up Display	-->
+	<animation>
+		<type>pick</type>
+		<object-name>HUD1.glass</object-name>
+		<object-name>HUD1.screen</object-name>
+		<action>
+			<button>0</button>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/switches/hud</property>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>slider</type>
+		<object-name>hud</object-name>
+		<drag-direction>vertical</drag-direction>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/switches/hud-flip</property>
+				<factor>-0.05</factor>
+				<min>0</min>
+				<max>1</max>
+				<wrap>0</wrap>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<label>Hud Flip: %3d%%</label>
+				<measure-text>Hud Flip: 100%</measure-text>
+				<tooltip-id>hud-flip</tooltip-id>
+				<mapping>percent</mapping>
+				<property>controls/switches/hud-flip</property>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>hud</object-name>
+		<object-name>HUD1.glass</object-name>
+		<object-name>HUD1.screen</object-name>
+		<property>controls/switches/hud-flip</property>
+		<factor>-80</factor>
+		<center>
+			<x-m> 0.745657</x-m>
+			<y-m>-0.3781  </y-m>
+			<z-m> 0.400808</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>hud</object-name>
+		<object-name>HUD1.glass</object-name>
+		<object-name>HUD1.screen</object-name>
+		<condition>
+			<or>
+				<property>sim/model/livery/enable-hud</property>
+				<property>sim/model/always-show-hud</property>
+			</or>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>flightdeckdoor</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>dhc_8.doors.flightdeck.toggle();</script>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>flightdeckdoor</object-name>
+		<property>sim/model/door-positions/fd/position-norm</property>
+		<interpolation>
+			<entry><ind> 0 </ind><dep>  0 </dep></entry>
+			<entry><ind> 1 </ind><dep>-80 </dep></entry>
+		</interpolation>
+		<center>
+			<x-m> 1.905 </x-m>
+			<y-m>-0.312 </y-m>
+		</center>
+		<axis>
+			<x> 0 </x>
+			<y> 0 </y>
+			<z> 1 </z>
+		</axis>
+	</animation>
+</PropertyList>

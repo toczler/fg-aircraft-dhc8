@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--	References:	https://www.jetphotos.com/photo/9770790	
+https://www.jetphotos.com/photo/9759432	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Berlin (LGW - Luftfahrtgesellschaft Walter) (D-ABQB)</name>
+				<texture>Liveries/dhc-8-400-jsb/ber.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">D-ABQB</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

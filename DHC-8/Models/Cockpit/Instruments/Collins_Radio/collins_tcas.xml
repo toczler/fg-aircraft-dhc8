@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>collins_tcas.ac</path>
+
+	<params>
+		<lighting_norm type="string">systems/electrical/outputs/center-panel-norm</lighting_norm>
+	</params>
+
+	<animation>
+		<type>material</type>
+		<object-name>tcas.lit</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop alias="/params/lighting_norm" />
+		</emission>
+	</animation>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>tcas.lit</object-name>
+	</effect>
+	
+</PropertyList>

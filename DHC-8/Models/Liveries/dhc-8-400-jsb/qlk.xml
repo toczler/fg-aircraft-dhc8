@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--	References:	
+		https://www.jetphotos.com/photo/9733219
+		https://www.jetphotos.com/photo/9666197
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Qantas Link (VH-LQB)</name>
+				<texture>Liveries/dhc-8-400-jsb/qlk.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">VH-LQB</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

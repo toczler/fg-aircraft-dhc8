@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--	References:
+		https://live.staticflickr.com/4537/26705487209_6eb51e72e1_b.jpg
+		https://cdn.jetphotos.com/full/6/45780_1498011580.jpg
+		-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Flugfelag Islands (Air Iceland) TF-FXB</name>
+				<texture>Liveries/dhc-8-400-jsb/fxi.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">TF-FXB</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

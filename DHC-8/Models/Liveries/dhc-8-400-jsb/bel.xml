@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--	References:	https://www.jetphotos.com/photo/9189735
+			https://www.jetphotos.com/photo/8859047
+			https://www.jetphotos.com/photo/8815053	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Brussels Airlines (Operated by FlyBe, G-JECY)</name>
+				<texture>Liveries/dhc-8-400-jsb/bel.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">G-JECY</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

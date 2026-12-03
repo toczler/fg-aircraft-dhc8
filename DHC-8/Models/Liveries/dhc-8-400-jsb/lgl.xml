@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:	
+		https://www.jetphotos.com/photo/9948545
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Luxair (LX-LGF)</name>
+				<texture>Liveries/dhc-8-400-jsb/lgl.png</texture>
+				<enable-hud type="bool">true</enable-hud>
+				<callsign type="string">LX-LGF</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

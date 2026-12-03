@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	
+	<!--	Common	-->
+	<model>
+		<path>cockpit.xml</path>
+	</model>
+
+	<!--	PANELS	-->
+	<!--	Version-Specific	-->
+	
+	<!--Glareshield Panel-->
+	<model>
+		<path>Glareshield/glareshieldpanel-400.xml</path>
+		<offsets>
+			<x-m>.418</x-m>
+		</offsets>
+	</model>
+
+	<!--	EIS Electronic Instrument System	-->
+	<!--	Primary Flight Display	-->
+	<model>
+		<path>Instruments/EIS/du1.xml</path>
+		<offsets>
+			<x-m>  0.3744  </x-m>
+			<y-m> -0.495   </y-m>
+			<z-m> -0.20743 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EIS/du5.xml</path>
+		<offsets>
+			<x-m>  0.3744  </x-m>
+			<y-m>  0.495   </y-m>
+			<z-m> -0.20743 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	<!--	Engine Display	-->
+	<model>
+		<path>Instruments/EIS/du3.xml</path>
+		<offsets>
+			<x-m>  0.376   </x-m>
+			<y-m>  0.0     </y-m>
+			<z-m> -0.21022 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	<!--	Multi Functional Display (System pages/Nav Display)	-->
+	<model>
+		<path>Instruments/EIS/du2.xml</path>
+		<offsets>
+			<x-m>  0.3744  </x-m>
+			<y-m> -0.3     </y-m>
+			<z-m> -0.21022 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EIS/du4.xml</path>
+		<offsets>
+			<x-m>  0.3744  </x-m>
+			<y-m>  0.3     </y-m>
+			<z-m> -0.21022 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+
+	<!--	Landing Gear Panel and IESI	-->
+	<model>
+		<path>MainPanel/lg/lg.xml</path>
+		<offsets>
+			<x-m>  0.38  </x-m>
+			<y-m>  0.0     </y-m>
+			<z-m> -0.21022 </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	
+	<!--Pilot's/Copilot's side panel-->
+	<model>
+		<path>MainPanel/baropanel/baropanel.xml</path>
+		<offsets>
+			<x-m>  0.36  </x-m>
+			<y-m> -0.64 </y-m>
+			<z-m> -0.183 </z-m>
+			<pitch-deg>-18</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>MainPanel/baropanel/baropanel.xml</path>
+		<offsets>
+			<x-m>  0.36  </x-m>
+			<y-m>  0.64 </y-m>
+			<z-m> -0.183 </z-m>
+			<pitch-deg>-18</pitch-deg>
+		</offsets>
+	</model>
+	
+	<!--Side Panels-->
+	<model>
+		<path>SidePanel/400/sidepanel.pilot.xml</path>
+		<offsets>
+			<x-m>  0.7 </x-m>
+			<y-m> -0.92 </y-m>
+			<z-m> -0.4 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>SidePanel/400/sidepanel.copilot.xml</path>
+		<offsets>
+			<x-m>  0.7 </x-m>
+			<y-m>  0.9 </y-m>
+			<z-m> -0.4 </z-m>
+		</offsets>
+	</model>
+
+
+	<!--	Pedestal	-->
+	<model>
+		<path>Pedestal/Front/front-pedestal-400.xml</path>
+		<offsets>
+			<x-m>  0.545614 </x-m>
+			<y-m>  0.0      </y-m>
+			<z-m> -0.42861 </z-m>
+			<pitch-deg>30</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Pedestal/Center/enginecontrols.xml</path>
+		<offsets>
+			<x-m>  0.837939 </x-m>
+			<y-m>	 0.0	    </y-m>
+			<z-m>	-0.533346 </z-m> <!-- offset to panel base: 0.019692 m -->
+			<pitch-deg>5</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Pedestal/Rear/rear-pedestal-400.xml</path>
+		<offsets>
+			<x-m>   1.14244  </x-m>
+			<y-m>   0.0      </y-m>
+			<z-m>  -0.540573 </z-m>
+			<pitch-deg>5</pitch-deg>
+		</offsets>
+	</model>
+	
+	<!--Circuit Breaker Panels-->
+	<model>
+		<path>CBPanels/400/cb_panel.pilot_lower.xml</path>
+		<offsets>
+			<x-m>  1.555  </x-m>
+			<y-m> -0.94 </y-m>
+			<z-m> -0.16 </z-m>
+			<pitch-deg>37.5</pitch-deg>
+			<heading-deg>180</heading-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/400/cb_panel.copilot_lower.xml</path>
+		<offsets>
+			<x-m>  1.555  </x-m>
+			<y-m>  0.94 </y-m>
+			<z-m> -0.16 </z-m>
+			<pitch-deg>-37.5</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/400/cb_panel.pilot_upper.xml</path>
+		<offsets>
+			<x-m>  1.74  </x-m>
+			<y-m> -0.915 </y-m>
+			<z-m>  0.18  </z-m>
+			<heading-deg>-90</heading-deg>
+			<roll-deg>90</roll-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/400/cb_panel.copilot_upper.xml</path>
+		<offsets>
+			<x-m>  1.74  </x-m>
+			<y-m>  0.915 </y-m>
+			<z-m>  0.18  </z-m>
+			<heading-deg>-90</heading-deg>
+			<roll-deg>90</roll-deg>
+		</offsets>
+	</model>
+</PropertyList>

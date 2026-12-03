@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>interior-200.ac</path>
+	
+	<effect>
+		<inherits-from>Models/Effects/interior/cockpit-shadow</inherits-from>
+		<object-name>cockpit</object-name>
+		<object-name>cockpit_wall</object-name>
+	</effect>
+  
+</PropertyList>
+

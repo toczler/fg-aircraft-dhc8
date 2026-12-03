@@ -1,0 +1,73 @@
+<PropertyList>
+
+	<path>EADI.ac</path>
+	
+	<params>
+		<display-property type="string">systems/electrical/outputs/eadi[0]</display-property>
+		<brightness-property type="string">instrumentation/pfd[0]/brt</brightness-property>
+		<slipskid type="string">instrumentation/slip-skid-ball[0]/indicated-slip-skid</slipskid>
+	</params>
+	
+	<!--	Effects	-->
+	<effect>
+		<inherits-from>../../../Effects/interior/display-crt</inherits-from>
+		<parameters>
+			<display-enabled type="int">
+				<use alias="/params/display-property" />
+			</display-enabled>
+			<brightness type="float">
+				<use alias="/params/brightness-property" />
+			</brightness>
+		</parameters>
+		<object-name>EADI.screen</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>EADI.ball</object-name>
+		<condition>
+			<greater-than>
+				<use alias="/params/display-property" />
+				<value>10</value>
+			</greater-than>		
+		</condition>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+		</emission>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>EADI.screen</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>canvas_eadi.showEADI();</script>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>EADI.ball</object-name>
+		<condition>
+			<greater-than>
+				<property alias="/params/slipskid" />
+				<value>-3</value>
+			</greater-than>
+			<less-than>
+				<property alias="/params/slipskid" />
+				<value>3</value>
+			</less-than>
+		</condition>
+		<property alias="/params/slipskid" />
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>-12.45</factor>
+	</animation>
+    
+</PropertyList>

@@ -1,0 +1,561 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="http://jsbsim.sourceforge.net/JSBSim.xsl"?>
+
+<!--
+##############################################
+# Copyright (c) Joshua Davidson (Octal450) #
+##############################################
+-->
+
+<fdm_config name="Q400" version="2.0" release="BETA"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
+
+	<fileheader>
+		<author>Joshua Davidson (Octal450)</author>
+		<version>Pre V1.0</version>
+		<description>DHC-8-400 FDE</description>
+	</fileheader>
+
+	<!--	Reference: [C.1] p.27ff.	-->
+	<metrics>
+		<wingarea  unit="M2"> 63.1  </wingarea>
+		<wingspan  unit="M" > 28.4  </wingspan>
+		<wing_incidence     >  1.03 </wing_incidence>	<!--	TODO: reference??	-->
+		<chord     unit="FT" >  13.76 </chord>		<!--	TODO: reference??	-->
+		<htailarea unit="FT2">  32.80 </htailarea>	<!--	TODO: reference??	-->
+		<htailarm  unit="FT" >  13.28 </htailarm>	<!--	TODO: reference??	-->
+		<vtailarea unit="FT2">  49.21 </vtailarea>	<!--	TODO: reference??	-->
+		<vtailarm  unit="FT" >  16.07 </vtailarm>	<!--	TODO: reference??	-->
+
+		<location name="AERORP" unit="M">		<!--	TODO: reference??	-->
+			<x> 0.55265 </x>
+			<y> 0 </y>
+			<z> 1.71115 </z>
+		</location>
+
+		<location name="EYEPOINT" unit="M">
+			<x> 0 </x>
+			<y> 0 </y>
+			<z> 0 </z>
+		</location>
+
+		<location name="VRP" unit="M">
+			<x> 0 </x>
+			<y> 0 </y>
+			<z> 0 </z>
+		</location>
+	</metrics>
+
+	<mass_balance>
+		<ixx unit="SLUG*FT2"> 186839 </ixx>
+		<iyy unit="SLUG*FT2"> 392184 </iyy>
+		<izz unit="SLUG*FT2"> 622455 </izz>
+
+		<ixy unit="SLUG*FT2">       0 </ixy>
+		<ixz unit="SLUG*FT2">       0 </ixz>
+		<iyz unit="SLUG*FT2">       0 </iyz>
+		<emptywt unit="LBS" >   39284 </emptywt>	<!--	ref. [4.3]	-->
+
+		<location name="CG" unit="M">
+			<x> 0.54265 </x>
+			<y> 0 </y>
+			<z> 1.71115 </z>
+		</location>
+
+		<pointmass name="Cockpit Crew">
+			<weight unit="LBS">400</weight>
+			<location name="POINTMASS" unit="M">
+				<x> -11.55 </x>
+				<y> 0 </y>
+				<z> 2.2 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="PAX Front">
+			<weight unit="LBS">300</weight>
+			<location name="POINTMASS" unit="M">
+				<x> -4.5 </x>
+				<y> 0 </y>
+				<z> 2.2 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="PAX Rear">
+			<weight unit="LBS">300</weight>
+			<location name="POINTMASS" unit="M">
+				<x> 3.2 </x>
+				<y> 0 </y>
+				<z> 2.4 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="Cargo">
+			<weight unit="LBS">0</weight>
+			<location name="POINTMASS" unit="M">
+				<x> 9.2 </x>
+				<y> 0 </y>
+				<z> 2.4 </z>
+			</location>
+		</pointmass>
+	</mass_balance>
+
+	<ground_reactions>
+		<contact type="BOGEY" name="NOSE_LG">
+			<location unit="M">
+				<x> -12.54159 </x>
+				<y> 0 </y>
+				<z> -0.0059 </z> 
+			</location>
+			<static_friction> 1.4 </static_friction>
+			<dynamic_friction> 0.6 </dynamic_friction>
+			<rolling_friction> 0.02 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 30935.5 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 16978.5 </damping_coeff>
+			<max_steer unit="DEG"> 120 </max_steer>
+			<brake_group> NOSE </brake_group>
+			<retractable>1</retractable>
+			<table name="CORNERING_COEFF" type="internal">
+				<tableData> <!-- jsbsim-pacejka.py 3.0 0.03 2.85 1.4 1.03 1.4 -->
+					-90.0 -0.64429852792097750
+					-85.0 -0.65803784878515970
+					-80.0 -0.67367546323532410
+					-75.0 -0.69148835376736980
+					-70.0 -0.71179130570975040
+					-65.0 -0.73493212105552120
+					-60.0 -0.76127441823995780
+					-55.0 -0.79115479580170660
+					-50.0 -0.82478835297656280
+					-45.0 -0.86207184328003720
+					-40.0 -0.90218731471298370
+					-35.0 -0.94282786495867110
+					-30.0 -0.97874912755212280
+					-25.0 -0.99927325792190310
+					-20.0 -0.98471983766820350
+					-15.0 -0.90363984864415470
+					-10.0 -0.71770750752441240
+					-5.0 -0.40543502538657494
+					0.0  0.00000000000000000
+					5.0  0.40543502538657494
+					10.0  0.71770750752441240
+					15.0  0.90363984864415470
+					20.0  0.98471983766820350
+					25.0  0.99927325792190310
+					30.0  0.97874912755212280
+					35.0  0.94282786495867110
+					40.0  0.90218731471298370
+					45.0  0.86207184328003720
+					50.0  0.82478835297656280
+					55.0  0.79115479580170660
+					60.0  0.76127441823995780
+					65.0  0.73493212105552120
+					70.0  0.71179130570975040
+					75.0  0.69148835376736980
+					80.0  0.67367546323532410
+					85.0  0.65803784878515970
+					90.0  0.64429852792097750
+				</tableData>
+			</table>
+		</contact>
+		<contact type="BOGEY" name="LEFT_MLG">
+			<location unit="M">
+				<x> 1.11067 </x>
+				<y> -4.6128 </y>
+				<z> -0.012 </z> 
+			</location>
+			<static_friction> 0.4 </static_friction>
+			<dynamic_friction> 0.6 </dynamic_friction>
+			<rolling_friction> 0.02 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 59785 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 23957 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> LEFT </brake_group>
+			<retractable>1</retractable>
+		</contact>
+		<contact type="BOGEY" name="RIGHT_MLG">
+			<location unit="M">
+				<x> 1.11067 </x>
+				<y> 4.6128 </y>
+				<z> -0.012 </z>
+			</location>
+			<static_friction> 0.4 </static_friction>
+			<dynamic_friction> 0.6 </dynamic_friction>
+			<rolling_friction> 0.02 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 59785 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 23957 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> RIGHT </brake_group>
+			<retractable>1</retractable>
+		</contact>
+
+		<contact type="STRUCTURE" name="NOSE_1">
+			<location unit="M">
+				<x> -14.3831 </x>
+				<y> 0 </y>
+				<z> 1.18355 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="NOSE_2">
+			<location unit="M">
+				<x> -11.724 </x>
+				<y> 0 </y>
+				<z> 3.17653 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		
+		<contact type="STRUCTURE" name="BOTTOM_1">
+			<location unit="M">
+				<x> -11.1607 </x>
+				<y> 0 </y>
+				<z> 0.75394 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="BOTTOM_2">
+			<location unit="M">
+				<x> 7.38987 </x>
+				<y> 0 </y>
+				<z> 1.07175 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		
+		<contact type="STRUCTURE" name="TOP_1">
+			<location unit="M">
+				<x> -7.67275 </x>
+				<y> 0 </y>
+				<z> 3.38003 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="TOP_2">
+			<location unit="M">
+				<x> 8.35559 </x>
+				<y> 0 </y>
+				<z> 3.99113 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+
+		<contact type="STRUCTURE" name="ENG_1_FAN_BOTTOM">
+			<location unit="M">
+				<x> -3.33331 </x>
+				<y> -4.37881 </y>
+				<z> 1.08987 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_2_FAN_BOTTOM">
+			<location unit="M">
+				<x> -3.33331 </x>
+				<y> 4.37881 </y>
+				<z> 1.08987 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_1_BOTTOM">
+			<location unit="M">
+				<x> 0.80508 </x>
+				<y> -4.73245 </y>
+				<z> 2.0868 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_2_BOTTOM">
+			<location unit="M">
+				<x> 0.80508 </x>
+				<y> 4.73245 </y>
+				<z> 2.0868 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		
+		<contact type="STRUCTURE" name="ENG_1_FAN_TOP">
+			<location unit="M">
+				<x> -3.33331 </x>
+				<y> -4.37881 </y>
+				<z> 5.31077 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_2_FAN_TOP">
+			<location unit="M">
+				<x> -3.33331 </x>
+				<y> 4.37881 </y>
+				<z> 5.31077 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_1_TOP">
+			<location unit="M">
+				<x> -0.98556 </x>
+				<y> -4.48552 </y>
+				<z> 3.78763 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="ENG_2_TOP">
+			<location unit="M">
+				<x> -0.98556 </x>
+				<y> 4.48552 </y>
+				<z> 3.78763 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+
+		<contact type="STRUCTURE" name="TAIL_1">
+			<location unit="M">
+				<x> 16.4773 </x>
+				<y> 0 </y>
+				<z> 3.2654 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="TAIL_2">
+			<location unit="M">
+				<x> 16.7289 </x>
+				<y> 0 </y>
+				<z> 8.26156 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		
+		<contact type="STRUCTURE" name="WING_TIP_1">
+			<location unit="M">
+				<x> 0.7223 </x>
+				<y> -14.2253 </y>
+				<z> 4.13349 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 0.4 </dynamic_friction>
+			<rolling_friction> 0.4 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+		<contact type="STRUCTURE" name="WING_TIP_2">
+			<location unit="M">
+				<x> 0.7223 </x>
+				<y> 14.2253 </y>
+				<z> 4.13349 </z>
+			</location>
+			<static_friction> 1.0 </static_friction>
+			<dynamic_friction> 1 </dynamic_friction>
+			<rolling_friction> 1 </rolling_friction>
+			<spring_coeff unit="LBS/FT"> 50000 </spring_coeff>
+			<damping_coeff unit="LBS/FT/SEC"> 50000 </damping_coeff>
+			<max_steer unit="DEG"> 0.0 </max_steer>
+			<brake_group> NONE </brake_group>
+			<retractable>0</retractable>
+		</contact>
+	</ground_reactions>
+
+	<propulsion>
+		<!--	Ref. [C.1], p.28f.:
+				Engines:	PW150A
+				Propellers:	Dowty R408/5-123-F/17		-->
+		
+		<engine file="PW150A">
+			<feed>0</feed>
+			<feed>1</feed>
+			<thruster file="R408">
+				<location unit="M">
+					<x> -3.39427 </x>
+					<y> -4.36282 </y>
+					<z> 1.80629 </z>
+				</location>
+				<orient unit="DEG">
+					<roll> 0.0 </roll>
+					<pitch> 0.0 </pitch>
+					<yaw> 0.0 </yaw>
+				</orient>
+			</thruster>
+		</engine>
+
+		<engine file="PW150A">
+			<feed>0</feed>
+			<feed>1</feed>
+			<thruster file="R408">
+				<location unit="M">
+					<x> -3.39427 </x>
+					<y> 4.36282 </y>
+					<z> 1.80629 </z>
+				</location>
+				<orient unit="DEG">
+					<roll> 0.0 </roll>
+					<pitch> 0.0 </pitch>
+					<yaw> 0.0 </yaw>
+				</orient>
+			</thruster>
+		</engine>
+
+		<!--	Ref. [4.4], p.25:
+				Fuel capacity per tank: 5862 lbs at 6.8lb/us gal	-->
+		<tank type="FUEL"> <!-- Left Wing Tank -->
+			<location unit="M">
+				<x> 0.37127 </x>
+				<y> 0 </y>
+				<z> 1.71115 </z>
+			</location>
+			<capacity unit="LBS"> 5862 </capacity>
+			<contents unit="LBS"> 5000 </contents>
+			<temperature>59</temperature>
+			<priority>1</priority>
+			<type>JET-A1</type>
+		</tank>
+
+		<tank type="FUEL"> <!-- Right Wing Tank -->
+			<location unit="M">
+				<x> 0.37127 </x>
+				<y> 0 </y>
+				<z> 1.71115 </z>
+			</location>
+			<capacity unit="LBS"> 5862 </capacity>
+			<contents unit="LBS"> 5000 </contents>
+			<temperature>59</temperature>
+			<priority>1</priority>
+			<type>JET-A1</type>
+		</tank>
+	</propulsion>
+
+	<system file="FDM/dhc-8-400-fcs" />
+	<system file="FDM/dhc-8-fcs" />
+	<system file="FDM/fadec" />
+	<system file="FDM/engine_system" />
+	<system file="FDM/fuelpayload.xml" />
+
+	<flight_control name="none"/>
+		
+	<aerodynamics file="Systems/FDM/dhc-8-400-aerodynamics.xml" />
+
+	<external_reactions>
+		<force name="tractor" frame="BODY">
+			<location unit="M">
+				<x> -12.4539 </x>
+				<y> 0 </y>
+				<z> 1.35625 </z>
+			</location>
+			<direction>
+				<x>1.0</x>
+				<y>0.0</y>
+				<z>0.0</z>
+			</direction>
+		</force>
+	</external_reactions>
+</fdm_config>

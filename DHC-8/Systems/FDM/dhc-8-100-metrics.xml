@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<!--	Ref. [2.1]	-->
+<metrics>
+	<wingarea  unit="FT2"> 585.00 </wingarea>
+	<wingspan  unit="FT" >  85.00 </wingspan>
+	<wing_incidence      >   1.03 </wing_incidence>
+	<chord     unit="FT" >  13.76 </chord>
+	<htailarea unit="FT2">  32.80 </htailarea>
+	<htailarm  unit="FT" >  13.28 </htailarm>
+	<vtailarea unit="FT2">  49.21 </vtailarea>
+	<vtailarm  unit="FT" >  16.07 </vtailarm>
+	
+	<location name="AERORP" unit="M">
+		<x> 1.66075 </x>
+		<y> 0 </y>
+		<z> 1.36556 </z>
+	</location>
+	
+	<location name="EYEPOINT" unit="M">
+		<x> 0 </x>
+		<y> 0 </y>
+		<z> 0 </z>
+	</location>
+	
+	<location name="VRP" unit="M">
+		<x> 0 </x>
+		<y> 0 </y>
+		<z> 0 </z>
+	</location>
+</metrics>

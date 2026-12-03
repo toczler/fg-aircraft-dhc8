@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--	References:
+		https://www.planespotters.net/photo/946196/sp-eql-lot-polish-airlines-bombardier-dhc-8-402q-dash-8
+		https://www.planespotters.net/photo/956710/sp-eql-lot-polish-airlines-bombardier-dhc-8-402q-dash-8
+		original livery
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">EuroLOT SP-EQL</name>
+				<texture>Liveries/dhc-8-400-jsb/elo.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">SP-EQL</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

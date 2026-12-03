@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:	
+		https://www.jetphotos.com/photo/8058398
+		https://www.jetphotos.com/photo/9703034
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Biman Bangladesh Airlines (S2-AGR)</name>
+				<texture>Liveries/dhc-8-400-jsb/bbc.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">S2-AGR</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

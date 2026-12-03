@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Baltic</name>
+				<texture>Liveries/dhc-8-400-jsb/bti.png</texture>
+				<enable-hud type="bool">true</enable-hud>
+				<callsign type="string">YL-BAX</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

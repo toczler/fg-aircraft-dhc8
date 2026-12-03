@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Reference:
+	https://cdn.planespotters.net/20118/g-jecl-flybe-bombardier-dhc-8-402q-dash-8_PlanespottersNet_1006620_6cb6c58951_o.jpg
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Flybe G-JECL</name>
+				<texture>Liveries/dhc-8-400-jsb/bee-GJECL.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">G-JECL</callsign> 
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

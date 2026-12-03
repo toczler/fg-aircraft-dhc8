@@ -1,0 +1,162 @@
+<system name="Q400: FADEC">
+	
+	<channel name="FADEC L">
+		<fcs_function name="fcs/fadec/throttle-input-fwd[0]">
+			<function>
+				<table>
+					<independentVar lookup="column">/controls/engines/engine[0]/throttle</independentVar>
+					<independentVar lookup="row">/controls/engines/throttle-lock-position</independentVar>
+					<tableData>
+							0	1
+						0	0	1
+						1	0	0.15
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<fcs_function name="fcs/fadec/throttle-input-rvs[0]">
+			<function>
+				<product>
+					<property>/controls/engines/engine[0]/throttle</property>
+					<value>0.963</value> <!--1000 SHP available for reverse-->
+				</product>
+			</function>
+		</fcs_function>
+		<switch name="fcs/fadec/throttle-input[0]">
+			<default value="fcs/fadec/throttle-input-fwd[0]"/>
+			<test value="fcs/fadec/throttle-input-rvs[0]">
+				/engines/engine[0]/reversed eq 1
+			</test>
+			<output>/controls/engines/engine[0]/throttle-int</output>
+		</switch>
+		<switch name="fcs/fadec/power-factor[0]">
+			<default value="0.0"/>
+			<test value="1.0">
+				fcs/fadec/throttle-input[0] gt 0.8
+			</test>
+			<test value="0.825" logic="AND">
+				/controls/engines/mtop-discrete eq 1
+				<test logic="OR">
+					/controls/engines/engine[0]/condition-lever-state eq 1
+					/controls/engines/engine[0]/condition-lever-state eq 4
+				</test>
+			</test>
+			<test value="0.8" logic="AND">
+				/controls/engines/mtop-discrete eq 0
+				<test logic="OR">
+					/controls/engines/engine[0]/condition-lever-state eq 1
+					/controls/engines/engine[0]/condition-lever-state eq 4
+				</test>
+			</test>
+			<test value="0.75">
+				/controls/engines/engine[0]/condition-lever-state eq 3
+			</test>
+			<test value="0.7">
+				/controls/engines/engine[0]/condition-lever-state eq 2
+			</test>
+		</switch>
+		<fcs_function name="fcs/fadec/throttle-cmd[0]">
+			<function>
+				<table>
+					<independentVar lookup="column">fcs/fadec/throttle-input[0]</independentVar>
+					<independentVar lookip="row">fcs/fadec/power-factor[0]</independentVar>
+					<tableData>
+							0	0.7	0.8	1
+						0.825	0	1	1	1
+						1.0	0	0.8	0.8	1
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<fcs_function name="fcs/fadec/throttle-cmd-final[0]">
+			<function>
+				<product>
+					<property>fcs/fadec/throttle-cmd</property>
+					<property>fcs/fadec/power-factor[0]</property>
+				</product>
+			</function>
+			<output>fcs/throttle-cmd-norm[0]</output>
+			<output>fcs/throttle-pos-norm[0]</output>
+		</fcs_function>
+	</channel>
+	
+	<channel name="FADEC R">
+		<fcs_function name="fcs/fadec/throttle-input-fwd[1]">
+			<function>
+				<table>
+					<independentVar lookup="column">/controls/engines/engine[1]/throttle</independentVar>
+					<independentVar lookup="row">/controls/engines/throttle-lock-position</independentVar>
+					<tableData>
+							0	1
+						0	0	1
+						1	0	0.15
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<fcs_function name="fcs/fadec/throttle-input-rvs[1]">
+			<function>
+				<product>
+					<property>/controls/engines/engine[1]/throttle</property>
+					<value>0.963</value> <!--1000 SHP available for reverse-->
+				</product>
+			</function>
+		</fcs_function>
+		<switch name="fcs/fadec/throttle-input[1]">
+			<default value="fcs/fadec/throttle-input-fwd[1]"/>
+			<test value="fcs/fadec/throttle-input-rvs[1]">
+				/engines/engine[1]/reversed eq 1
+			</test>
+			<output>/controls/engines/engine[1]/throttle-int</output>
+		</switch>
+		<switch name="fcs/fadec/power-factor[1]">
+			<default value="0.0"/>
+			<test value="1.0">
+				fcs/fadec/throttle-input[1] gt 0.8
+			</test>
+			<test value="0.825" logic="AND">
+				/controls/engines/mtop-discrete eq 1
+				<test logic="OR">
+					/controls/engines/engine[1]/condition-lever-state eq 1
+					/controls/engines/engine[1]/condition-lever-state eq 4
+				</test>
+			</test>
+			<test value="0.8" logic="AND">
+				/controls/engines/mtop-discrete eq 0
+				<test logic="OR">
+					/controls/engines/engine[1]/condition-lever-state eq 1
+					/controls/engines/engine[1]/condition-lever-state eq 4
+				</test>
+			</test>
+			<test value="0.75">
+				/controls/engines/engine[1]/condition-lever-state eq 3
+			</test>
+			<test value="0.7">
+				/controls/engines/engine[1]/condition-lever-state eq 2
+			</test>
+		</switch>
+		<fcs_function name="fcs/fadec/throttle-cmd[1]">
+			<function>
+				<table>
+					<independentVar lookup="column">fcs/fadec/throttle-input[1]</independentVar>
+					<independentVar lookip="row">fcs/fadec/power-factor[1]</independentVar>
+					<tableData>
+							0	0.7	0.8	1
+						0.825	0	1	1	1
+						1.0	0	0.8	0.8	1
+					</tableData>
+				</table>
+			</function>
+		</fcs_function>
+		<fcs_function name="fcs/fadec/throttle-cmd-final[1]">
+			<function>
+				<product>
+					<property>fcs/fadec/throttle-cmd[1]</property>
+					<property>fcs/fadec/power-factor[1]</property>
+				</product>
+			</function>
+			<output>fcs/throttle-cmd-norm[1]</output>
+			<output>fcs/throttle-pos-norm[1]</output>
+		</fcs_function>
+	</channel>
+</system>

@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<!--	PFD Pilot (DU1)	-->
+<PropertyList>
+
+	<path>DU1.ac</path>
+	
+	<model>
+		<path>eis.xml</path>
+	</model>
+	
+	<effect>
+		<inherits-from>Models/Effects/interior/display-lcd</inherits-from>
+		<object-name>du1.screen</object-name>
+		<object-name>du1.avail_screen</object-name>
+		<object-name>du1.test_screen</object-name>
+	</effect>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du1.test_screen</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/eis/du[0]/status</property>
+				<value>1</value>
+			</equals>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>du1.avail_screen</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/mfd[0]/inputs/main-page</property>
+				<value>pfd</value>
+			</equals>
+			<equals>
+				<property>instrumentation/eis/du[0]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>du1.screen</object-name>
+		<condition>
+			<not-equals>
+				<property>instrumentation/mfd[0]/inputs/main-page</property>
+				<value>pfd</value>
+			</not-equals>
+			<equals>
+				<property>instrumentation/eis/du[0]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>du1.screen</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>canvas_eis.showDU( 1 );</script>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>material</type>
+		<object-name>du1.screen</object-name>
+		<object-name>du1.avail_screen</object-name>
+		<object-name>du1.test_screen</object-name>
+		<ambient>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/pfd[0]/brt</factor-prop>
+		</ambient>
+		<diffuse>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/pfd[0]/brt</factor-prop>
+		</diffuse>
+		<emission>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/pfd[0]/brt</factor-prop>
+		</emission>
+	</animation>
+    
+</PropertyList>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Blank Livery</name>
+				<texture>dhc-8-400.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">N/A</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

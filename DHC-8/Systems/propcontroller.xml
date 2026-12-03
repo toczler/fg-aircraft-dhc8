@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+	<!--pid-controller>
+		<name>FADEC: Advance</name>
+		<debug>false</debug>
+		<enable>
+			<condition>
+				<not-equals>
+					<property>/disable-fadec-pid</property>
+					<value>1</value>
+				</not-equals>
+			</condition>
+		</enable>
+		<input>
+			<property>/fdm/jsbsim/propulsion/engine/propeller-rpm</property>
+		</input>
+		<reference>
+			<property>/fdm/jsbsim/fadec/prop-rpm</property>
+		</reference>
+		<output>
+			<property>/fdm/jsbsim/propulsion/engine/blade-angle</property>
+		</output>
+		<config>
+			<Kp>-1.05</Kp>
+			<Ti>5</Ti>
+			<Td>0.001</Td>
+			<u_min>1</u_min>
+			<u_max>77</u_max>
+		</config>
+	</pid-controller-->
+
+</PropertyList>

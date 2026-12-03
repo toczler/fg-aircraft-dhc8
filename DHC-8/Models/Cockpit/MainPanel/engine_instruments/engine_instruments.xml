@@ -1,0 +1,1173 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PropertyList>
+	<path>engine_instruments.ac</path>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>eng.glass</object-name>
+		<object-name>L.door</object-name>
+		<object-name>N.door</object-name>
+		<object-name>R.door</object-name>
+		<object-name>leftgreen</object-name>
+		<object-name>nosegreen</object-name>
+		<object-name>rightgreen</object-name>
+		<object-name>leftred</object-name>
+		<object-name>nosered</object-name>
+		<object-name>rightred</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>L.door</object-name>
+		<object-name>N.door</object-name>
+		<object-name>R.door</object-name>
+		<object-name>leftgreen</object-name>
+		<object-name>nosegreen</object-name>
+		<object-name>rightgreen</object-name>
+		<object-name>leftred</object-name>
+		<object-name>nosered</object-name>
+		<object-name>rightred</object-name>
+		<emission>
+			<red>   1.0 </red>
+			<green> 1.0 </green>
+			<blue>  1.0 </blue>
+			<factor-prop>instrumentation/advisory/dim</factor-prop>
+		</emission>
+	</animation>
+	<animation>
+		<type>material</type>
+		<object-name>instrument_faces</object-name>
+		<object-name>trq1.needle</object-name>
+		<object-name>trq2.needle</object-name>
+		<object-name>prop1.needle</object-name>
+		<object-name>prop2.needle</object-name>
+		<object-name>itt1.needle</object-name>
+		<object-name>itt2.needle</object-name>
+		<object-name>nh1.needle</object-name>
+		<object-name>nh2.needle</object-name>
+		<object-name>ff1.needle</object-name>
+		<object-name>ff2.needle</object-name>
+		<object-name>nl1.needle</object-name>
+		<object-name>nl2.needle</object-name>
+		<object-name>fuel1.needle</object-name>
+		<object-name>fuel2.needle</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop>systems/electrical/outputs/engineinstr-norm</factor-prop>
+		</emission>
+	</animation>
+	<animation>
+		<type>material</type>
+		<object-name>base.lit</object-name>
+		<emission>
+			<red>   0.5 </red>
+			<green> 0.4 </green>
+			<blue>  0.4 </blue>
+			<factor-prop>systems/electrical/outputs/engineinstr-norm</factor-prop>
+		</emission>
+	</animation>
+	
+	<!--	Landing Gear Panel	-->
+	<animation>
+		<type>pick</type>
+		<object-name>handle</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>true</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/gear/gear-down</property>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>handle</object-name>
+		<property>controls/gear/gear-down</property>
+		<factor>35</factor>
+		<center>
+			<x-m>-0.006697</x-m>
+			<z-m>0.025</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>hornmutetest.switch</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/gear/warn-horn-test-mute-switch</property>
+				<value>1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/gear/warn-horn-test-mute-switch</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<action>
+			<button>1</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/gear/warn-horn-test-mute-switch</property>
+				<value>-1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/gear/warn-horn-test-mute-switch</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>hornmutetest.switch</object-name>
+		<property>controls/gear/warn-horn-test-mute-switch</property>
+		<factor>-20</factor>
+		<center>
+			<x-m>0.019435</x-m>
+			<z-m>-0.006502</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+
+
+	<!--Illuminate Indicators-->
+	<!--Gear Doors-->
+	<animation>
+		<type>select</type>
+		<object-name>L.door</object-name>
+		<condition>
+			<and>
+				<greater-than>
+					<property>gear/gear[1]/position-norm</property>
+					<value>0.05</value>
+				</greater-than>
+				<less-than>
+					<property>gear/gear[1]/position-norm</property>
+					<value>0.95</value>
+				</less-than>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>N.door</object-name>
+		<condition>
+			<and>
+				<greater-than>
+					<property>gear/gear[0]/position-norm</property>
+					<value>0.05</value>
+				</greater-than>
+				<less-than>
+					<property>gear/gear[0]/position-norm</property>
+					<value>0.95</value>
+				</less-than>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>R.door</object-name>
+		<condition>
+			<and>
+				<greater-than>
+					<property>gear/gear[2]/position-norm</property>
+					<value>0.05</value>
+				</greater-than>
+				<less-than>
+					<property>gear/gear[2]/position-norm</property>
+					<value>0.95</value>
+				</less-than>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+	<!--Gear Fully Down-->
+	<animation>
+		<type>select</type>
+		<object-name>leftgreen</object-name>
+		<condition>
+			<equals>
+				<property>gear/gear[1]/position-norm</property>
+				<value>1</value>
+			</equals>
+			<or>
+				<greater-than>
+					<property>systems/electrical/DC/lessential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+				<greater-than>
+					<property>systems/electrical/DC/ressential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+			</or>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>nosegreen</object-name>
+		<condition>
+			<equals>
+				<property>gear/gear[0]/position-norm</property>
+				<value>1</value>
+			</equals>
+			<or>
+				<greater-than>
+					<property>systems/electrical/DC/lessential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+				<greater-than>
+					<property>systems/electrical/DC/ressential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+			</or>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>rightgreen</object-name>
+		<condition>
+			<equals>
+				<property>gear/gear[2]/position-norm</property>
+				<value>1</value>
+			</equals>
+			<or>
+				<greater-than>
+					<property>systems/electrical/DC/lessential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+				<greater-than>
+					<property>systems/electrical/DC/ressential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+			</or>
+		</condition>
+	</animation>
+
+	<!--Gear Not Fully Down-->
+	<animation>
+		<type>select</type>
+		<object-name>leftred</object-name>
+		<condition><and>
+				<not-equals>
+					<property>gear/gear[1]/position-norm</property>
+					<value>1</value>
+				</not-equals>
+				<not-equals>
+					<property>gear/gear[1]/position-norm</property>
+					<value>0</value>
+				</not-equals>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>nosered</object-name>
+		<condition><and>
+				<not-equals>
+					<property>gear/gear[0]/position-norm</property>
+					<value>1</value>
+				</not-equals>
+				<not-equals>
+					<property>gear/gear[0]/position-norm</property>
+					<value>0</value>
+				</not-equals>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>rightred</object-name>
+		<condition><and>
+				<not-equals>
+					<property>gear/gear[2]/position-norm</property>
+					<value>1</value>
+				</not-equals>
+				<not-equals>
+					<property>gear/gear[2]/position-norm</property>
+					<value>0</value>
+				</not-equals>
+				<or>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+					<greater-than>
+						<property>systems/electrical/DC/ressential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</or>
+			</and>
+		</condition>
+	</animation>
+
+	<!---->
+	<!--Main six instruments (center)-->
+	<animation>
+		<type>rotate</type>
+		<object-name>trq1.needle</object-name>
+		<property>engines/engine/thruster/torque</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  -8000 </ind>
+				<dep>  200</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.027365</y-m>
+			<z-m>0.066963</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>trq2.needle</object-name>
+		<property>engines/engine[1]/thruster/torque</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  -8000 </ind>
+				<dep>  200</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.027365</y-m>
+			<z-m>0.066963</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>prop1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/np-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine/thruster/rpm</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1500 </ind>
+				<dep>  232</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.027365</y-m>
+			<z-m>0.010736</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>prop2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/np-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[1]/thruster/rpm</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1500 </ind>
+				<dep>  232</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.027365</y-m>
+			<z-m>0.010736</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>itt1.needle</object-name>
+		<property>engines/engine/itt_degc</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1100 </ind>
+				<dep>  248</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.027365</y-m>
+			<z-m>-0.045205</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>itt2.needle</object-name>
+		<property>engines/engine[1]/itt_degc</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1100 </ind>
+				<dep>  248</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.027365</y-m>
+			<z-m>-0.045205</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<!--Side ones-->
+	<animation>
+		<type>rotate</type>
+		<object-name>nh1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nh-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine/n2</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  110 </ind>
+				<dep>  220</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.082121</y-m>
+			<z-m>0.05565</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>nh2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nh-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[1]/n2</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  110 </ind>
+				<dep>  220</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.082121</y-m>
+			<z-m>0.05565</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>ff1.needle</object-name>
+		<property>engines/engine/fuel-flow_pph</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1103.75 </ind>
+				<!--500 kg/h-->
+				<dep>  200</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.082121</y-m>
+			<z-m>0.000272</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>ff2.needle</object-name>
+		<property>engines/engine[1]/fuel-flow_pph</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1103.75 </ind>
+				<!--500 kg/h-->
+				<dep>  200</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.082121</y-m>
+			<z-m>0.000272</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>nl1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nl-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine/n1</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  110 </ind>
+				<dep>  220</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.082121</y-m>
+			<z-m>-0.05516</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>nl2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nl-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[1]/n1</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  110 </ind>
+				<dep>  220</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.082121</y-m>
+			<z-m>-0.05516</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<!--Combined Instruments-->
+	<animation>
+		<type>rotate</type>
+		<object-name>ot1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/ot-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[0]/oil-temperature-degc</property>
+		<interpolation>
+			<entry>
+				<ind>   -50 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  150 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.131435</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>op1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/op-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[0]/oil-pressure-psi-actual</property>
+		<interpolation>
+			<entry>
+				<ind>   0 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  100 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.131435</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> 1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>ot2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/ot-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[1]/oil-temperature-degc</property>
+		<interpolation>
+			<entry>
+				<ind>   -50 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  150 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.131435</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>op2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/op-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>engines/engine[1]/oil-pressure-psi-actual</property>
+		<interpolation>
+			<entry>
+				<ind>   0 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  100 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.131435</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> 1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>ft1.needle</object-name>
+		<property>consumables/fuel/tank[0]/temperature_degC</property>
+		<interpolation>
+			<entry>
+				<ind>   -40 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  80 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.176992</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>ft2.needle</object-name>
+		<property>consumables/fuel/tank[1]/temperature_degC</property>
+		<interpolation>
+			<entry>
+				<ind>   -40 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  80 </ind>
+				<dep>  100</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.176992</y-m>
+			<z-m>-0.055296</z-m>
+		</center>
+		<axis>
+			<x> 1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<!--Standby altimeter-->
+	<animation>
+		<type>knob</type>
+		<object-name>stby.alt.qnh.knob</object-name>
+		<property>instrumentation/altimeter[2]/setting-hpa</property>
+		<center>
+			<y-m>-0.164145</y-m>
+			<z-m>0.014318</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z>  0 </z>
+		</axis>
+		<factor>5</factor>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>instrumentation/altimeter[2]/setting-hpa</property>
+				<min>950</min>
+				<max>1050</max>
+				<factor>-1</factor>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>stby.alt.needle</object-name>
+		<property>instrumentation/altimeter[2]/indicated-altitude-ft</property>
+		<factor>0.36</factor>
+		<center>
+			<y-m>-0.149544</y-m>
+			<z-m>0.034697</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z>  0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.alt.1000</object-name>
+		<property>instrumentation/altimeter[2]/indicated-altitude-ft</property>
+		<factor>0.0001</factor>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>stby.alt.10000.cover</object-name>
+		<condition>
+			<less-than>
+				<property>instrumentation/altimeter[2]/indicated-altitude-ft</property>
+				<value>10000</value>
+			</less-than>
+		</condition>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.alt.10000</object-name>
+		<property>instrumentation/altimeter[2]/indicated-altitude-ft</property>
+		<condition>
+			<greater-than-equals>
+				<property>instrumentation/altimeter[2]/indicated-altitude-ft</property>
+				<value>10000</value>
+			</greater-than-equals>
+		</condition>
+		<factor>0.00001</factor>
+		<step>10000</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.qnh.1000</object-name>
+		<property>instrumentation/altimeter[2]/setting-hpa</property>
+		<factor>0.0001</factor>
+		<step>1000</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.qnh.100</object-name>
+		<property>instrumentation/altimeter[2]/setting-hpa</property>
+		<factor>0.001</factor>
+		<step>100</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.qnh.10</object-name>
+		<property>instrumentation/altimeter[2]/setting-hpa</property>
+		<factor>0.01</factor>
+		<step>10</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>stby.qnh.1</object-name>
+		<property>instrumentation/altimeter[2]/setting-hpa</property>
+		<factor>0.1</factor>
+		<step>1</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<!--Altitude Preselector-->
+	<animation>
+		<type>knob</type>
+		<object-name>alt.presel.knob</object-name>
+		<property>it-autoflight/input/alt</property>
+		<center>
+			<y-m>-0.128129</y-m>
+			<z-m>0.072615</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z>  0 </z>
+		</axis>
+		<factor>5</factor>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>it-autoflight/input/alt</property>
+				<min>0</min>
+				<max>40000</max>
+				<factor>500</factor>
+			</binding>
+		</action>
+	</animation>
+	<!--Fuel Quantity indicators-->
+	<animation>
+		<type>rotate</type>
+		<object-name>fuel1.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/fq-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>consumables/fuel/tank[0]/level-kg</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1500 </ind>
+				<dep>  309</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>-0.073993</y-m>
+			<z-m>-0.110797</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>fuel2.needle</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/fq-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<property>consumables/fuel/tank[1]/level-kg</property>
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  1500 </ind>
+				<dep>  309</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<y-m>0.070062</y-m>
+			<z-m>-0.110797</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z> 0 </z>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/np-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>rpm0.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nl-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>nl0.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nh-ind[0]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>nh0.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/np-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>rpm1.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nl-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>nl1.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/nh-ind[1]</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+		<object-name>nh1.display</object-name>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<or>
+				<greater-than>
+					<property>systems/electrical/DC/lessential-bus/volts</property>
+					<value>10</value>
+				</greater-than>				
+				<greater-than>
+					<property>systems/electrical/DC/ressential-bus/volts</property>
+					<value>10</value>
+				</greater-than>
+			</or>
+		</condition>
+		<object-name>altset.display</object-name>
+		<object-name>trq0.display</object-name>
+		<object-name>trq1.display</object-name>
+		<object-name>itt0.display</object-name>
+		<object-name>itt1.display</object-name>
+		<object-name>ff0.display</object-name>
+		<object-name>ff1.display</object-name>
+	</animation>
+</PropertyList>

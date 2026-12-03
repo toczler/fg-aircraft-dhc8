@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--	References:
+		https://www.jetphotos.com/photo/9617887
+		https://www.jetphotos.com/photo/9548363
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">LOT Polish Airlines SP-EQD</name>
+				<texture>Liveries/dhc-8-400-jsb/lot.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">SP-EQD</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

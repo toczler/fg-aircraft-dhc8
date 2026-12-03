@@ -1,0 +1,630 @@
+<?xml version="1.0"?>
+<PropertyList include="dhc-8-common.xml">
+	<limits>
+		<!--	Ref. [C.1]	-->
+		<max-flap-extension-speed>
+			<flaps>0.143</flaps>	<!--	Flaps 5 deg	-->
+			<speed>200</speed>
+		</max-flap-extension-speed>
+		<max-flap-extension-speed>
+			<flaps>0.286</flaps>	<!--	Flaps 10 deg	-->
+			<speed>181</speed>
+		</max-flap-extension-speed>
+		<max-flap-extension-speed>
+			<flaps>0.429</flaps>	<!--	Flaps 15 deg	-->
+			<speed>172</speed>
+		</max-flap-extension-speed>
+		<max-flap-extension-speed>
+			<flaps>1</flaps>	<!--	Flaps 35 deg	-->
+			<speed>158</speed>
+		</max-flap-extension-speed>
+        
+		<vne>245</vne>	<!--	Vmo below 8000ft	-->
+        
+		<max-gear-extension-speed>200</max-gear-extension-speed>	<!--	Vlo	-->
+        
+		<max-positive-g>2.5</max-positive-g>	<!--	Ref. [4.2]	-->
+		<max-negative-g>-1.0</max-negative-g>	<!--	Ref. [4.2]	-->
+		
+		<mass-and-balance>
+			<mtow-lbs>61700</mtow-lbs>
+		</mass-and-balance>
+	</limits>
+	<sim>
+		<description>De Havilland Canada DHC-8-402 (JSB)</description>
+		<long-description>The De Havilland Canada DHC-8 is a series of turboprop regional airliners, manufactured
+		by De Havilland Canada, Bombardier Aerospace and since 2019, Longview Aviation - back under the "De Havilland Canada" brand. 
+		Over 1300 aircraft have been manufactured since the first flight in 1983. 
+		The DHC-8-400 is the newester variant, stretched to seat 78 up to 90 passengers, powered by PW150A engines. Its production started in 1999.
+		</long-description> <!-- Ref. https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 -->
+		<flight-model>jsb</flight-model>
+		<aero>dhc-8-400-jsb</aero>
+		<primary-set type="bool">true</primary-set>
+		<previews>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior1.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior2.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior3.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior4.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior5.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior6.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior7.jpg</path>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/exterior8.jpg</path>
+			</preview>
+			<preview>
+				<type>cockpit</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/cockpit1.jpg</path>
+			</preview>
+			<preview>
+				<type>cockpit</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/cockpit2.jpg</path>
+			</preview>
+			<preview>
+				<type>cockpit</type>
+				<splash type="bool">true</splash>
+				<path>Splash/400/cockpit3.jpg</path>
+			</preview>
+		</previews>
+		<systems>
+			<autopilot n="2">
+				<path>Systems/flight-controls.xml</path>
+			</autopilot>
+			<!--	100-110 reserved for common property rules	-->
+			<property-rule n="111">
+				<name>Electrical System 400 variant</name>
+				<path>Systems/electrical-400.xml</path>
+			</property-rule>
+		</systems>
+		
+		<sound>
+			<path>Sounds/dhc-8-400-sound.xml</path>
+		</sound>
+
+		<checklists include="Checklists/checklists-400.xml"/>
+		
+		<model>
+			<path>Models/DH8D.xml</path>
+			<livery> 
+				<file type="string"/>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string"/>
+			</livery> 
+			<start-idling type="bool">0</start-idling>
+			<variant type="int">1</variant>
+			<interior>
+				<seats type="double">74</seats>
+			</interior>
+			<always-show-hud type="bool">0</always-show-hud>
+		</model>
+		
+		<view n="0">
+			<name>Cockpit</name>
+			<type>lookfrom</type>
+			<internal type="bool">true</internal>
+			<config>
+				<default-field-of-view-deg>90</default-field-of-view-deg>
+				<x-offset-m type="double">-0.44</x-offset-m>
+				<y-offset-m type="double">2.682</y-offset-m>
+				<z-offset-m type="double">-11.4083</z-offset-m>
+				<pitch-offset-deg>-14</pitch-offset-deg>
+			</config>
+		</view>
+		<view n="101">
+			<name>Cabin View</name>
+			<type>lookfrom</type>
+			<internal type="bool">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<from-model-idx type="int">0</from-model-idx>
+				<ground-level-nearplane-m type="double">0.5</ground-level-nearplane-m>
+				<default-field-of-view-deg type="double">80.0</default-field-of-view-deg>
+				<default-pitch-deg type="double">0</default-pitch-deg>
+				<default-heading-deg type="double">0</default-heading-deg>
+				<front-direction-deg type="double">0</front-direction-deg>
+				<front-left-direction-deg type="double">45</front-left-direction-deg>
+				<left-direction-deg type="double">90</left-direction-deg>
+				<back-left-direction-deg type="double">135</back-left-direction-deg>
+				<back-direction-deg type="double">180</back-direction-deg>
+				<back-right-direction-deg type="double">225</back-right-direction-deg>
+				<right-direction-deg type="double">270</right-direction-deg>
+				<front-right-direction-deg type="double">315</front-right-direction-deg>
+				<x-offset-m type="double">-0.90</x-offset-m>
+				<y-offset-m type="double">2.8</y-offset-m>
+				<z-offset-m type="double">3.6</z-offset-m>
+				<pitch-offset-deg>0</pitch-offset-deg>
+			</config>
+		</view>
+		<view n="102">
+			<name>Tail Camera View</name>
+			<type>lookfrom</type>
+			<internal type="bool">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<from-model-idx type="int">0</from-model-idx>
+				<ground-level-nearplane-m type="double">0.5</ground-level-nearplane-m>
+				<default-field-of-view-deg type="double">120.0</default-field-of-view-deg>
+				<default-pitch-deg type="double">0</default-pitch-deg>
+				<default-heading-deg type="double">0</default-heading-deg>
+				<front-direction-deg type="double">0</front-direction-deg>
+				<x-offset-m type="double">0.0</x-offset-m>
+				<y-offset-m type="double">5.82</y-offset-m>
+				<z-offset-m type="double">11.9037</z-offset-m>
+				<pitch-offset-deg>-14</pitch-offset-deg>
+			</config>
+		</view>
+		<view n="103">
+			<name>Copilot View</name>
+			<type>lookfrom</type>
+			<internal type="bool">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<from-model-idx type="int">0</from-model-idx>
+				<ground-level-nearplane-m type="double">0.5</ground-level-nearplane-m>
+				<default-field-of-view-deg type="double">80.0</default-field-of-view-deg>
+				<default-pitch-deg type="double">0</default-pitch-deg>
+				<default-heading-deg type="double">0</default-heading-deg>
+				<front-direction-deg type="double">0</front-direction-deg>
+				<front-left-direction-deg type="double">45</front-left-direction-deg>
+				<left-direction-deg type="double">90</left-direction-deg>
+				<back-left-direction-deg type="double">135</back-left-direction-deg>
+				<back-direction-deg type="double">180</back-direction-deg>
+				<back-right-direction-deg type="double">225</back-right-direction-deg>
+				<right-direction-deg type="double">270</right-direction-deg>
+				<front-right-direction-deg type="double">315</front-right-direction-deg>
+				<default-field-of-view-deg>90</default-field-of-view-deg>
+				<x-offset-m type="double">0.4577</x-offset-m>
+				<y-offset-m type="double">2.682</y-offset-m>
+				<z-offset-m type="double">-11.4083</z-offset-m>
+				<pitch-offset-deg>-14</pitch-offset-deg>
+			</config>
+		</view>
+		<view n="1">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="2">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="3">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="4">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="5">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="6">
+			<config>
+				<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+		<view n="7">
+			<config>
+			<target-y-offset-m archive="y" type="double">3.5</target-y-offset-m>
+			</config>
+		</view>
+
+		<menubar>
+			<default>
+				<menu n="10">
+					<label>De Havilland Canada DHC-8-400</label>
+					<enabled type="bool">true</enabled>
+					<item n="5">
+						<label>Failures</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>system-failures-400</dialog-name>
+						</binding>
+					</item>
+				</menu>
+			</default>
+		</menubar>
+		
+		<tutorials include="Tutorials/tutorials.xml"/>
+		<instrumentation>
+			<path>Systems/instrumentation-400.xml</path>
+		</instrumentation>
+		
+		<aircraft-data>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/vhf[0]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/vhf[1]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/vhf[2]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/vor[0]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/vor[1]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/adf[0]/channel[7]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[0]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[1]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[2]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[3]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[4]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[5]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[6]</path>
+			<path>/instrumentation/arcdu/memory/adf[1]/channel[7]</path>
+		</aircraft-data>
+	</sim>
+	
+	<controls>
+		<engines>
+			<mtop-discrete type="bool">false</mtop-discrete>
+		</engines>
+		<lighting>
+			<cdu type="float">0.8</cdu>
+		</lighting>
+	</controls>
+	
+	<FADEC>
+		<thrust-mode n="0" type="string"></thrust-mode>
+		<thrust-mode n="1" type="string"></thrust-mode>
+	</FADEC>
+	
+	<payload>
+		<weight n="0">
+			<name>Cockpit Crew</name>
+			<weight-lb alias="/fdm/jsbsim/inertia/pointmass-weight-lbs[0]" />
+			<min-lb type="double">200</min-lb>
+			<max-lb type="double">440</max-lb>
+		</weight>
+		<weight n="1">
+			<name>PAX Front (43 seats)</name>
+			<weight-lb alias="/fdm/jsbsim/inertia/pointmass-weight-lbs[1]" />
+			<min-lb type="double">300</min-lb>
+			<max-lb type="double">9460</max-lb>
+		</weight>
+		<weight n="2">
+			<name>PAX Rear (43 seats)</name>
+			<weight-lb alias="/fdm/jsbsim/inertia/pointmass-weight-lbs[2]" />
+			<min-lb type="double">300</min-lb>
+			<max-lb type="double">9460</max-lb>
+		</weight>
+		<weight n="3">
+			<name>Cargo</name>
+			<weight-lb alias="/fdm/jsbsim/inertia/pointmass-weight-lbs[3]" />
+			<min-lb type="double">0</min-lb>
+			<max-lb type="double">4710</max-lb>
+		</weight>
+	</payload>
+	
+	<instrumentation>
+		<IESI>
+			<brightness-norm type="float">0.8</brightness-norm>
+			<std-pressed type="bool">0</std-pressed>
+			<plus-pressed type="bool">0</plus-pressed>
+			<minus-pressed type="bool">0</minus-pressed>
+			<cage-pressed type="bool">0</cage-pressed>
+		</IESI>
+		<PFD>
+			<ias-bugs>
+				<active-bug type="int">0</active-bug>
+			</ias-bugs>
+		</PFD>
+		<ed>
+			<brt type="float">0.8</brt>
+		</ed>
+		<efis n="0">
+			<serviceable>1</serviceable>
+		</efis>
+		<efis n="1">
+			<serviceable>1</serviceable>
+		</efis>
+		<mfd n="0">
+			<brt type="float">0.8</brt>
+			<serviceable type="bool">1</serviceable>
+		</mfd>
+		<mfd n="1">
+			<brt type="float">0.8</brt>
+			<serviceable type="bool">1</serviceable>
+		</mfd>
+		<pfd n="0">
+			<brt type="float">0.8</brt>
+			<serviceable type="bool">1</serviceable>
+		</pfd>
+		<pfd n="1">
+			<brt type="float">0.8</brt>
+			<serviceable type="bool">1</serviceable>
+		</pfd>
+		<nav n="2">
+			<frequencies>
+				<selected-mhz type="float">109.00</selected-mhz>
+			</frequencies>
+		</nav>
+		<nav n="3">
+			<frequencies>
+				<selected-mhz type="float">109.00</selected-mhz>
+			</frequencies>
+		</nav>
+		<mk-viii>
+			<inputs>
+				<minimum-landing-flaps type="float">0.426</minimum-landing-flaps>
+			</inputs>
+			<serviceable type="bool">1</serviceable>
+		</mk-viii>
+		
+		<radar-altimeter n="0"><!--
+			<antenna>
+				<x-offset-m type="double">-1</x-offset-m>
+				<y-offset-m type="double">0</y-offset-m>
+				<z-offset-m type="double">2.52</z-offset-m>
+			</antenna>
+			<az-step-deg type="int">10</az-step-deg>
+			<az-limit-deg type="int">30</az-limit-deg>
+			<elev-step-deg type="int">10</elev-step-deg>
+			<elev-limit type="int">30</elev-limit>
+			<max-range-m type="int">1525</max-range-m>-->
+			<serviceable type="bool">true</serviceable><!--
+			<radar-altitude-ft type="double">0</radar-altitude-ft>-->
+			<tilt type="double">0.0</tilt>
+		</radar-altimeter>
+		
+		<arcdu n="0">
+			<memory>
+				<vhf n="0">
+					<channel type="float" n="0">118.0</channel>
+					<channel type="float" n="1">118.0</channel>
+					<channel type="float" n="2">118.0</channel>
+					<channel type="float" n="3">118.0</channel>
+					<channel type="float" n="4">118.0</channel>
+					<channel type="float" n="5">118.0</channel>
+					<channel type="float" n="6">118.0</channel>
+					<channel type="float" n="7">118.0</channel>
+				</vhf>
+				<vhf n="1">
+					<channel type="float" n="0">118.0</channel>
+					<channel type="float" n="1">118.0</channel>
+					<channel type="float" n="2">118.0</channel>
+					<channel type="float" n="3">118.0</channel>
+					<channel type="float" n="4">118.0</channel>
+					<channel type="float" n="5">118.0</channel>
+					<channel type="float" n="6">118.0</channel>
+					<channel type="float" n="7">118.0</channel>
+				</vhf>
+				<vhf n="2">
+					<channel type="float" n="0">118.0</channel>
+					<channel type="float" n="1">118.0</channel>
+					<channel type="float" n="2">118.0</channel>
+					<channel type="float" n="3">118.0</channel>
+					<channel type="float" n="4">118.0</channel>
+					<channel type="float" n="5">118.0</channel>
+					<channel type="float" n="6">118.0</channel>
+					<channel type="float" n="7">118.0</channel>
+				</vhf>
+				<vor n="0">
+					<channel type="float" n="0">108.0</channel>
+					<channel type="float" n="1">108.0</channel>
+					<channel type="float" n="2">108.0</channel>
+					<channel type="float" n="3">108.0</channel>
+					<channel type="float" n="4">108.0</channel>
+					<channel type="float" n="5">108.0</channel>
+					<channel type="float" n="6">108.0</channel>
+					<channel type="float" n="7">108.0</channel>
+				</vor>
+				<vor n="1">
+					<channel type="float" n="0">108.0</channel>
+					<channel type="float" n="1">108.0</channel>
+					<channel type="float" n="2">108.0</channel>
+					<channel type="float" n="3">108.0</channel>
+					<channel type="float" n="4">108.0</channel>
+					<channel type="float" n="5">108.0</channel>
+					<channel type="float" n="6">108.0</channel>
+					<channel type="float" n="7">108.0</channel>
+				</vor>
+				<adf n="0">
+					<channel type="float" n="0">190</channel>
+					<channel type="float" n="1">190</channel>
+					<channel type="float" n="2">190</channel>
+					<channel type="float" n="3">190</channel>
+					<channel type="float" n="4">190</channel>
+					<channel type="float" n="5">190</channel>
+					<channel type="float" n="6">190</channel>
+					<channel type="float" n="7">190</channel>
+				</adf>
+				<adf n="1">
+					<channel type="float" n="0">190</channel>
+					<channel type="float" n="1">190</channel>
+					<channel type="float" n="2">190</channel>
+					<channel type="float" n="3">190</channel>
+					<channel type="float" n="4">190</channel>
+					<channel type="float" n="5">190</channel>
+					<channel type="float" n="6">190</channel>
+					<channel type="float" n="7">190</channel>
+				</adf>
+			</memory>
+		</arcdu>
+	</instrumentation>
+	
+	<!--Version-specific part of the key settings-->
+	<input>
+		<keyboard>
+			<key n="77">
+				<name>M</name>
+				<desc>Condition Lever Backward</desc>
+				<repeatable type="bool">true</repeatable>
+				<binding>
+					<command>property-cycle</command>
+					<property>controls/engines/engine[0]/condition-lever-state</property>
+					<value>0</value><!--FUEL OFF-->
+					<value>4</value><!--MAX 1020-->
+					<value>3</value><!--900-->
+					<value>2</value><!--MIN 850-->
+					<value>1</value><!--START&FEATHER-->
+				</binding>
+				<binding>
+					<command>property-cycle</command>
+					<property>controls/engines/engine[1]/condition-lever-state</property>
+					<value>0</value><!--FUEL OFF-->
+					<value>4</value><!--MAX 1020-->
+					<value>3</value><!--900-->
+					<value>2</value><!--MIN 850-->
+					<value>1</value><!--START&FEATHER-->
+				</binding>
+			</key>
+			<key n="109">
+				<name>m</name>
+				<desc>Condition Lever Forward</desc>
+				<repeatable type="bool">true</repeatable>
+				<binding>
+					<command>property-cycle</command>
+					<property>controls/engines/engine[0]/condition-lever-state</property>
+					<value>1</value><!--START&FEATHER-->
+					<value>2</value><!--MIN 850-->
+					<value>3</value><!--900-->
+					<value>4</value><!--MAX 1020-->
+					<value>0</value><!--FUEL OFF-->
+				</binding>
+				<binding>
+					<command>property-cycle</command>
+					<property>controls/engines/engine[1]/condition-lever-state</property>
+					<value>1</value><!--START&FEATHER-->
+					<value>2</value><!--MIN 850-->
+					<value>3</value><!--900-->
+					<value>4</value><!--MAX 1020-->
+					<value>0</value><!--FUEL OFF-->
+				</binding>
+			</key>
+		</keyboard>
+	</input>
+	
+	<it-autoflight>
+		<settings>
+		<!-- ref. 	https://www.smartcockpit.com/my-aircraft/bombardier-dash-8-400/ (Q400-Autoflight.pdf, p. 24) -->
+			<fd-takeoff-deg type="double">10.0</fd-takeoff-deg> <!-- Adjust Flight Director pitch bar in T/O CLB on ground -->
+		</settings>
+	</it-autoflight>
+	
+	<nasal>
+		<dhc_8_400>
+			<file>Nasal/electrical-common.nas</file>
+			<file>Nasal/400/fadec.nas</file>
+			<file>Nasal/400/cautionlights.nas</file>
+			<file>Nasal/400/spm.nas</file>
+			<file>Nasal/400/gpws.nas</file>
+			<file>Nasal/400/electrical.nas</file>
+			<file>Nasal/400/hydraulics.nas</file>
+			<file>Nasal/autoflight-helpers.nas</file>
+			<file>Nasal/fuel.nas</file>
+			<file>Nasal/pneumatics.nas</file>
+		</dhc_8_400>
+		<procedures>
+			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsDB.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsWP.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsTP.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsTransition.nas</file>
+		</procedures>
+		<displaypages>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/CduStart.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltPlan.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltList.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltDeparture.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltDestination.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/NavPages.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/Performance.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/Progress.nas</file>
+		</displaypages>
+		<cdu>
+			<file>Models/Cockpit/Pedestal/Front/CDU/CDU.nas</file>
+		</cdu>
+		<!--	Call Instruments last as they may rely on other systems being available	-->
+		<canvas_eis>
+			<file>Models/Cockpit/Instruments/EIS/canvas/eis-setup.nas</file>
+			<file>Models/Cockpit/Instruments/EIS/canvas/pfd/PFD.nas</file><!--
+			<file>Models/Cockpit/Instruments/EIS/canvas/mfd/MFD.common.nas</file>-->
+			<file>Models/Cockpit/Instruments/EIS/canvas/mfd/MFD.nas</file><!--
+			<file>Models/Cockpit/Instruments/EIS/canvas/mfd/MFD.copilot.nas</file>-->
+			<file>Models/Cockpit/Instruments/EIS/canvas/nd/ND.nas</file>
+			<file>Models/Cockpit/Instruments/EIS/canvas/ed/ED.nas</file>
+		</canvas_eis>
+		<canvas_arcdu>
+			<file>Models/Cockpit/Instruments/ARCDU/ARCDU.nas</file>
+			<file>Models/Cockpit/Pedestal/Front/comm1.nas</file>
+		</canvas_arcdu>
+		<canvas_iesi>
+			<file>Models/Cockpit/Instruments/IESI/IESI.nas</file>
+		</canvas_iesi>
+		<canvas_hud>
+			<file>Models/Cockpit/Instruments/HUD/HUD.nas</file>
+		</canvas_hud>
+	</nasal>
+</PropertyList>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--	References:
+		https://www.jetphotos.com/photo/11119740
+		https://www.jetphotos.com/photo/11276724
+		https://www.jetphotos.com/photo/11277195
+		https://wideroe.no/en/about-wideroe/fleet
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Wideroe (LN-WSB, new livery 2023)</name>
+				<texture>Liveries/dhc-8-200-jsb/wif-new.png</texture>
+				<callsign type="string">LN-WSB</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

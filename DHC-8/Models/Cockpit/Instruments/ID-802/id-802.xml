@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--	This simulates the ID-802 Advisory Display
+	
+	References
+			https://wwwapps2.tc.gc.ca/saf-sec-sur/2/MEL-LEM/tcbbs/mmels/DHC_8.pdf, (p.35: This is the display used in the DHC-8)
+			https://www.ftav.com/products/part-7003652-602.html (Description, Pictures, Dimensions)
+			https://duncanaviationparts.com/p/honeywell-id-802/7003652-631 (Pictures)
+			https://www.tsb.gc.ca/sites/default/files/rapports-reports/aviation/A05A0059/eng/A05A0059.pdf, p.6:
+				" An ID-802 advisory display in front of both pilots shows, inter alia, the selected vertical mode (either IAS or VS), its value (in KIAS or hundreds of feet per minute), and the outside air temperature (in degrees Celsius) "
+			https://www.smartcockpit.com/my-aircraft/bombardier-dash-8-200-300/ (Dash8-200-300-Automatic_Flight.pdf, p. 9-11, p. 16-23, detailed description)
+-->
+<PropertyList>
+	<path>id-802.ac</path>
+
+	<params>
+		<lighting-property type="string">systems/electrical/outputs/pltflt-norm</lighting-property>
+		<display-property type="string">systems/electrical/outputs/advsy[0]</display-property>
+		<brightness-property type="string">instrumentation/id-802[0]/brightness</brightness-property>
+		<brightness-cmd-property type="string">instrumentation/id-802[0]/brightness-cmd</brightness-cmd-property>
+	</params>
+	
+	<!--	Effects	-->
+	<effect>
+		<inherits-from>../../../Effects/interior/display-crt</inherits-from>
+		<parameters>
+			<display-enabled type="int">
+				<use alias="/params/display-property" />
+			</display-enabled>
+			<brightness type="float">
+				<use alias="/params/brightness-property" />
+			</brightness>
+		</parameters>
+		<object-name>id_802.display</object-name>
+	</effect>
+	
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>id_802.lit</object-name>
+		<object-name>id_802.l_afcs_btn.lit</object-name>
+		<object-name>id_802.r_afcs_btn.lit</object-name>
+		<object-name>id_802.reset_btn.lit</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>id_802.lit</object-name>
+		<object-name>id_802.l_afcs_btn.lit</object-name>
+		<object-name>id_802.r_afcs_btn.lit</object-name>
+		<object-name>id_802.reset_btn.lit</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop alias="/params/lighting-property" />
+		</emission>
+	</animation>
+	<animation>
+		<type>material</type>
+		<object-name>id_802.display</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop alias="/params/brightness-property" />
+		</emission>
+	</animation>
+	
+	<animation>
+		<type>knob</type>
+		<object-name>id_802.brt_knob</object-name>
+		<property alias="/params/brightness-cmd-property" />
+		<center>
+			<y-m> 0.063254 </y-m>
+			<z-m> 0.0075   </z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+		</axis>
+		<factor>360</factor>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="/params/brightness-cmd-property" />
+				<min>0.1</min>
+				<max>1.0</max>
+				<factor>0.05</factor>
+			</binding>
+		</action>
+	</animation>
+</PropertyList>

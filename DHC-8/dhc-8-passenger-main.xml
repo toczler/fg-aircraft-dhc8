@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!--
+  2019 adapted by Bea Wolf (D-ECHO) for DHC-8
+  dhc8-400 multiplayer passenger view.Adapted by Alex Park, original
+  Copyright (C) 2009  Anders Gidenstam  (anders(at)gidenstam.org)
+  This file is licensed under the GPL license version 2 or later.
+-->
+<!--
+  Usage: fgfs - -prop:/sim/remote/pilot-callsign="remote pilot callsign" - -aircraft=dhc8-400-passenger
+-->
+<PropertyList>
+
+	<sim>
+		<author>Alex Park (MaverickAlex), Florian K, Bea Wolf (D-ECHO), Joshua Davidson (Octal450), Sven Seipp (D-SVEN), Thalass (C-THAL), legoboyvdlp, rjrm, Andreas Spiekermann, icalder</author>
+		<authors>
+			<author n="0">
+				<name>Alex Park</name>
+				<nick>MaverickAlex</nick>
+			</author>
+			<author n="1">
+				<name>Florian K</name>
+			</author>
+			<author n="2">
+				<name>Bea Wolf</name>
+				<nick>D-ECHO</nick>
+			</author>
+			<author n="3">
+				<name>Joshua Davidson</name>
+				<nick>Octal450</nick>
+			</author>
+			<author n="4">
+				<name>Sven Seipp</name>
+				<nick>D-SVEN</nick>
+			</author>
+			<author n="5">
+				<name>Thalass</name>
+				<nick>C-THAL</nick>
+			</author>
+			<author n="6">
+				<name>Jonathan Redpath</name>
+				<nick>legoboyvdlp</nick>
+			</author>
+			<author n="7">
+				<name>rjrm</name>
+			</author>
+			<author n="8">
+				<name>Andreas Spiekermann</name>
+			</author>
+			<author n="9">
+				<name>icalder</name>
+			</author>
+		</authors>
+		<maintainers>
+			<maintainer n="0">
+				<name>Bea Wolf</name>
+				<nick>D-ECHO</nick>
+				<email>theecho@t-online.de</email>
+			</maintainer>
+		</maintainers >
+		<urls>
+			<home-page>https://wiki.flightgear.org/De_Havilland_Canada_DHC-8</home-page>
+			<support>http://forum.flightgear.org</support>
+			<wikipedia>https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8</wikipedia>
+			<code-repository>https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/</code-repository>
+		</urls>
+		
+		<status>beta</status>
+		
+		<rating>
+			<FDM type="int">2</FDM>
+			<systems type="int">4</systems>
+			<cockpit type="int">3</cockpit><!--thanks to FlorianK!!-->
+			<model type="int">4</model><!--thanks to FlorianK!!-->
+		</rating>
+		
+		<tags>
+			<tag>transport</tag>
+			<tag>bombardier</tag>
+			<tag>1980s</tag>
+			<tag>1990s</tag>
+			<tag>2000s</tag>
+			<tag>2010s</tag>
+			<tag>ifr</tag>
+			<tag>retractable-gear</tag>
+			<tag>glass-cockpit</tag>
+			<tag>pressurised</tag>
+			<tag>turboprop</tag>
+			<tag>2-engine</tag>
+		</tags>
+  
+		<flight-model>null</flight-model>
+
+		<presets>
+			<onground type="bool">false</onground>
+			<altitude-agl-ft type="double">30.0</altitude-agl-ft>
+		</presets>
+
+		<!-- 3d model -->
+		<model>
+			<path>Models/Geometry/null.ac</path>
+		</model>
+
+		<chase-distance-m type="double">-18.0</chase-distance-m>
+
+		<sound>
+			<audible>false</audible>
+			<path/>
+		</sound>
+
+		<!-- Aircraft specific help. -->
+		<!-- help include="help.xml"/ -->
+
+		<!-- systems>
+			<electrical>
+				<path/>
+			</electrical>
+		</systems>
+		
+		<instrumentation>
+			<path/>
+		</instrumentation -->
+
+		<menubar>
+			<default>
+				<menu n="100">
+					<item>
+						<label>Select MP-pilot</label>
+						<binding>
+							<command>nasal</command>
+							<script>
+								dual_control_tools.copilot_dialog.show(aircraft_dual_control.pilot_type);
+							</script>
+						</binding>
+					</item>
+				</menu>
+			</default>
+		</menubar>
+
+	</sim>
+
+	<nasal>
+		<dual_control_tools>
+			<file>Nasal/dual-control-tools.nas</file>
+		</dual_control_tools>
+		<aircraft_dual_control>
+			<file>Nasal/dhc8-400-dual-control.nas</file>
+		</aircraft_dual_control>
+		<dual_control>
+			<file>Nasal/copilot-dual-control.nas</file>
+		</dual_control>
+	</nasal>
+</PropertyList>

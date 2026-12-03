@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	
+	<model>
+		<path>Instruments/AnnunPanel/annun_panel.xml</path>
+		<offsets>
+			<x-m>0.0  </x-m>
+			<y-m>0.0  </y-m>
+			<z-m>0.075</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/Flaps/flaps.xml</path>
+		<offsets>
+			<x-m>0.005</x-m>
+			<y-m>-0.205</y-m>
+			<z-m>-0.05</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ASI/ASI.xml</path>
+		<overlay>
+			<params>
+				<lighting type="string">systems/electrical/outputs/copflt-norm</lighting>
+				<bug type="string">instrumentation/airspeed-indicator[1]/red-bug-kt</bug>
+				<speed type="string">instrumentation/airspeed-indicator[1]/indicated-speed-kt</speed>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 0.0  </x-m>
+			<y-m>-0.115</y-m>
+			<z-m> 0.004</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/RMI/RMI.xml</path>
+		<overlay>
+			<params>
+				<lighting type="string">systems/electrical/outputs/copflt-norm</lighting>
+				<selector n="0" type="string">instrumentation/rmi[1]/selector[0]</selector>
+				<selector n="1" type="string">instrumentation/rmi[1]/selector[1]</selector>
+				<needle n="0" type="string">instrumentation/rmi[1]/needle-deg[0]</needle>
+				<needle n="1" type="string">instrumentation/rmi[1]/needle-deg[1]</needle>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 0.0  </x-m>
+			<y-m>-0.115</y-m>
+			<z-m>-0.086</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/Hydraulics/hydraulic_instruments.xml</path>
+		<offsets>
+			<x-m> 0.005</x-m>
+			<y-m>-0.15</y-m>
+			<z-m>-0.18</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EADI/EADI.xml</path>
+		<overlay>
+			<params>
+				<display-property type="string">systems/electrical/outputs/eadi[1]</display-property>
+				<brightness-property type="string">instrumentation/pfd[1]/brt</brightness-property>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.0</y-m>
+			<z-m>0.0</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EHSI/EHSI.xml</path>
+		<overlay>
+			<params>
+				<display-property type="string">systems/electrical/outputs/ehsi[1]</display-property>
+				<brightness-property type="string">instrumentation/mfd[1]/brt</brightness-property>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.0</y-m>
+			<z-m>-0.11</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ALT/ALT.xml</path>
+		<overlay>
+			<params>
+				<lighting type="string">systems/electrical/outputs/copflt-norm</lighting>
+				<qnh_hpa type="string">instrumentation/altimeter[1]/setting-hpa</qnh_hpa>
+				<qnh_inhg type="string">instrumentation/altimeter[1]/setting-inhg</qnh_inhg>
+				<alt_ft type="string">instrumentation/altimeter[1]/indicated-altitude-ft</alt_ft>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.115</y-m>
+			<z-m>0.004</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/VSI/VSI.xml</path>
+		<offsets>
+			<x-m> 0.0</x-m>
+			<y-m> 0.115</y-m>
+			<z-m>-0.086</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ID-802/id-802.xml</path>
+		<overlay>
+			<params>
+				<lighting-property type="string">systems/electrical/outputs/copflt-norm</lighting-property>
+				<display-property type="string">systems/electrical/outputs/advsy[1]</display-property>
+				<brightness-property type="string">instrumentation/id-802[1]/brightness</brightness-property>
+				<brightness-cmd-property type="string">instrumentation/id-802[1]/brightness-cmd</brightness-cmd-property>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 0.0 </x-m>
+			<y-m>-0.14</y-m>
+			<z-m> 0.08</z-m>
+		</offsets>
+	</model>
+
+</PropertyList>

@@ -1,0 +1,1372 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:osb="http://www.openswatchbook.org/uri/2009/osb"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   sodipodi:docname="ED.svg"
+   inkscape:version="0.92.4 (5da689c313, 2019-01-14)"
+   version="1.1"
+   id="svg4136"
+   viewBox="0 0 0 4.7657481"
+   height="638"
+   width="512">
+  <defs
+     id="defs4138">
+    <linearGradient
+       osb:paint="solid"
+       id="linearGradient5829">
+      <stop
+         id="stop5831"
+         offset="0"
+         style="stop-color:#ff0000;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       gradientUnits="userSpaceOnUse"
+       y2="-228.34283"
+       x2="528.85126"
+       y1="-228.34283"
+       x1="500.97787"
+       id="linearGradient5833"
+       xlink:href="#linearGradient5829"
+       inkscape:collect="always" />
+  </defs>
+  <sodipodi:namedview
+     inkscape:guide-bbox="true"
+     showguides="true"
+     inkscape:document-rotation="0"
+     inkscape:pagecheckerboard="true"
+     inkscape:window-maximized="1"
+     inkscape:window-y="-8"
+     inkscape:window-x="-8"
+     inkscape:window-height="705"
+     inkscape:window-width="1366"
+     units="px"
+     showgrid="false"
+     inkscape:current-layer="layer1"
+     inkscape:document-units="px"
+     inkscape:cy="401.95586"
+     inkscape:cx="347.31558"
+     inkscape:zoom="1.4142136"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#000000"
+     id="base">
+    <sodipodi:guide
+       inkscape:color="rgb(0,0,255)"
+       inkscape:locked="false"
+       inkscape:label=""
+       id="guide1044"
+       orientation="0,1"
+       position="0,638" />
+    <sodipodi:guide
+       inkscape:color="rgb(0,0,255)"
+       inkscape:locked="false"
+       inkscape:label=""
+       id="guide1046"
+       orientation="0,1"
+       position="1024,-898" />
+    <sodipodi:guide
+       inkscape:color="rgb(0,0,255)"
+       inkscape:locked="false"
+       inkscape:label=""
+       id="guide1050"
+       orientation="0,1"
+       position="512,0" />
+    <sodipodi:guide
+       id="guide1052"
+       orientation="1,0"
+       position="512,0"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata4141">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     transform="translate(0,483.63785)"
+     id="layer1"
+     inkscape:groupmode="layer"
+     inkscape:label="Layer 1">
+    <path
+       inkscape:connector-curvature="0"
+       id="path6121"
+       d="m 289.28722,-201.42553 1.61347,-0.62575 c -6.79615,-17.52731 -3.65803,-37.35032 8.2192,-51.92174 11.87721,-14.57141 30.65977,-21.64136 49.19744,-18.51899 l 0.28729,-1.70746 c -19.14866,-3.22527 -38.55751,4.08178 -50.82618,19.13346 -12.26868,15.05168 -15.51136,35.53547 -8.49122,53.64048 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6123"
+       d="m 391.90617,-221.00785 1.73119,-0.003 c -0.003,-2.37001 -0.16173,-4.73704 -0.47547,-7.08619 l -1.71585,0.22879 c 0.30368,2.27387 0.4575,4.56603 0.46013,6.86007 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6125"
+       d="m 391.46584,-227.71764 1.71661,-0.22467 c -3.07595,-23.54957 -21.18659,-42.33108 -44.60858,-46.26219 l -0.28614,1.70681 c 22.67838,3.8063 40.19981,21.97816 43.17811,44.78005 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6127"
+       d="m 389.57189,-200.39406 c 2.68704,-6.52823 4.06876,-13.51977 4.06543,-20.57937 l -1.73155,4.8e-4 c 0.003,6.83333 -1.33348,13.60122 -3.93441,19.92021 l 1.60053,0.65854 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5264"
+       d="m 230.00613,-351.11535 c 4.59228,-8.71729 7.01573,-18.41357 7.06427,-28.26637 l -1.96406,-0.01 c -0.047,9.53705 -2.39331,18.92238 -6.83841,27.36031 l 1.73821,0.91567 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.96465;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5266"
+       inkscape:transform-center-y="25.520845"
+       inkscape:transform-center-x="62.040871"
+       sodipodi:nodetypes="cccc"
+       inkscape:connector-curvature="0"
+       id="TRQL.target"
+       d="m 111.89601,-348.90538 6.82234,-9.03692 -11.09343,-2.08378 z"
+       style="fill:none;fill-rule:evenodd;stroke:#00ffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:label="#path5268"
+       inkscape:transform-center-y="8.6967192"
+       inkscape:transform-center-x="25.672355"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="TRQL.needle"
+       d="m 176.15501,-376.74477 -2.30563,-5.89497 -42.971,16.70197 -7.70512,6.32658 10.00113,-0.43014 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       inkscape:label="#text5270"
+       transform="scale(0.9615416,1.0399966)"
+       id="TRQL.percent"
+       y="-332.61261"
+       x="154.00876"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.5178px;line-height:1.25;stroke-width:0.480115px"
+         y="-332.61261"
+         x="154.00876"
+         id="tspan5272"
+         sodipodi:role="line">000</tspan></text>
+    <text
+       transform="scale(1.0456063,0.95638292)"
+       id="text5274"
+       y="-446.35815"
+       x="229.30457"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.6166px;line-height:1.25;stroke-width:0.480115px"
+         y="-446.35815"
+         x="229.30457"
+         id="tspan5276"
+         sodipodi:role="line">TRQ</tspan><tspan
+         style="font-size:16.6166px;line-height:1.25;stroke-width:0.480115px"
+         id="tspan5278"
+         y="-425.5874"
+         x="229.30457"
+         sodipodi:role="line"> </tspan></text>
+    <text
+       transform="scale(0.99893803,1.0010631)"
+       id="text5280"
+       y="-410.89966"
+       x="249.92938"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.9344px;line-height:1.25;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px"
+         y="-410.89966"
+         x="249.92938"
+         id="tspan5282"
+         sodipodi:role="line">%</tspan></text>
+    <text
+       inkscape:label="#text5270-5"
+       transform="scale(0.9615416,1.0399966)"
+       id="TRQR.percent"
+       y="-332.7027"
+       x="323.79291"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.5178px;line-height:1.25;stroke-width:0.480115px"
+         y="-332.7027"
+         x="323.79291"
+         id="tspan5272-5"
+         sodipodi:role="line">000</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5302"
+       d="m 230.77109,-379.1933 14.34357,-0.16975"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 393.74002,-379.1933 14.34357,-0.16975"
+       id="path6005"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6007"
+       d="m 339.72608,-441.43584 c -7.92003,-0.14342 -15.99676,1.25637 -23.80787,4.37917 -31.24443,12.4912 -46.56475,47.88163 -34.29163,79.21236 l 1.7873,-0.70048 c -11.89629,-30.36875 2.93191,-64.62066 33.217,-76.72833 30.28509,-12.10767 64.63961,2.4816 76.95807,32.68156 l 1.77792,-0.7258 c -9.5315,-23.36745 -31.88067,-37.68823 -55.64079,-38.11848 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.92046;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5268-8"
+       inkscape:transform-center-y="8.696715"
+       inkscape:transform-center-x="25.672352"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="TRQR.needle"
+       d="m 339.04139,-376.94406 -2.30563,-5.89498 -42.971,16.70198 -7.70513,6.32658 10.00113,-0.43014 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       transform="scale(1.0180389,0.98228073)"
+       id="text5357"
+       y="-266.50754"
+       x="229.15074"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:17.4947px;line-height:1.25;stroke-width:0.480115px"
+         y="-266.50754"
+         x="229.15074"
+         id="tspan5359"
+         sodipodi:role="line">PROP</tspan></text>
+    <text
+       transform="scale(1.0180389,0.98228073)"
+       id="text5357-8"
+       y="-249.97266"
+       x="234.44817"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:17.4947px;line-height:1.25;stroke-width:0.480115px"
+         y="-249.97266"
+         x="234.44817"
+         id="tspan5359-5"
+         sodipodi:role="line">RPM</tspan></text>
+    <text
+       transform="scale(0.99230428,1.0077554)"
+       id="text5379"
+       y="-130.07985"
+       x="246.10365"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.7694px;line-height:1.25;stroke-width:0.480115px"
+         y="-130.07985"
+         x="246.10365"
+         id="tspan5381"
+         sodipodi:role="line">ITT</tspan></text>
+    <text
+       transform="scale(0.98827355,1.0118656)"
+       id="text5383"
+       y="-114.84853"
+       x="251.57555"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.8426px;line-height:1.25;stroke-width:0.480115px"
+         y="-114.84853"
+         x="251.57555"
+         id="tspan5385"
+         sodipodi:role="line">°C</tspan></text>
+    <text
+       transform="scale(1.0334587,0.96762454)"
+       id="text5387"
+       y="3.1922061"
+       x="228.88914"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:17.1766px;line-height:1.25;stroke-width:0.480115px"
+         y="3.1922061"
+         x="228.88914"
+         id="tspan5389"
+         sodipodi:role="line">FUEL</tspan></text>
+    <text
+       transform="scale(1.0309252,0.97000247)"
+       id="text5391"
+       y="26.946556"
+       x="234.84315"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.8537px;line-height:1.25;stroke-width:0.480115px"
+         y="26.946556"
+         x="234.84315"
+         id="tspan5393"
+         sodipodi:role="line">LBS</tspan></text>
+    <text
+       transform="scale(0.98827355,1.0118656)"
+       id="text5383-2"
+       y="46.865753"
+       x="250.97823"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.8426px;line-height:1.25;stroke-width:0.480115px"
+         y="46.865753"
+         x="250.97823"
+         id="tspan5385-2"
+         sodipodi:role="line">°C</tspan></text>
+    <text
+       transform="scale(1.01929,0.98107506)"
+       id="text5417"
+       y="86.969353"
+       x="204.07004"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.1175px;line-height:1.25;stroke-width:0.480115px"
+         y="86.969353"
+         x="204.07004"
+         id="tspan5419"
+         sodipodi:role="line">SAT</tspan></text>
+    <text
+       inkscape:label="#text5421"
+       transform="scale(0.96523858,1.0360133)"
+       id="LeftQuantity"
+       y="27.3239"
+       x="190.67302"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;opacity:0.97;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3532px;line-height:1.25;stroke-width:0.480115px"
+         y="27.3239"
+         x="190.67302"
+         id="tspan5423"
+         sodipodi:role="line">0000</tspan></text>
+    <text
+       inkscape:label="#text5421"
+       transform="scale(0.96523858,1.0360133)"
+       id="RightQuantity"
+       y="27.286463"
+       x="287.12509"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;opacity:0.97;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3532px;line-height:1.25;stroke-width:0.480115px"
+         y="27.286463"
+         x="287.12509"
+         id="tspan5423-7"
+         sodipodi:role="line">0000</tspan></text>
+    <text
+       inkscape:label="#text5443"
+       id="FuelTemp_L"
+       y="48.06303"
+       x="196.43529"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="48.06303"
+         x="196.43529"
+         id="tspan5445"
+         sodipodi:role="line">+</tspan></text>
+    <text
+       inkscape:label="#text5443"
+       id="FuelTemp_R"
+       y="48.05204"
+       x="275.00723"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="48.05204"
+         x="275.00723"
+         id="tspan5445-3"
+         sodipodi:role="line">+</tspan></text>
+    <text
+       inkscape:label="#text5421"
+       transform="scale(0.96523858,1.0360133)"
+       id="FuelTempL"
+       y="46.868984"
+       x="218.23137"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;opacity:0.97;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3532px;line-height:1.25;stroke-width:0.480115px"
+         y="46.868984"
+         x="218.23137"
+         id="tspan5423-6"
+         sodipodi:role="line">00</tspan></text>
+    <text
+       inkscape:label="#text5421"
+       transform="scale(0.96523858,1.0360133)"
+       id="FuelTempR"
+       y="46.868984"
+       x="299.88486"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;opacity:0.97;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3532px;line-height:1.25;stroke-width:0.480115px"
+         y="46.868984"
+         x="299.88486"
+         id="tspan5423-6-6"
+         sodipodi:role="line">00</tspan></text>
+    <text
+       transform="scale(0.98827355,1.0118656)"
+       id="text5383-2-3"
+       y="72.972549"
+       x="296.00385"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.8426px;line-height:1.25;stroke-width:0.480115px"
+         y="72.972549"
+         x="296.00385"
+         id="tspan5385-2-3"
+         sodipodi:role="line">°C</tspan></text>
+    <text
+       inkscape:label="#text5421"
+       transform="scale(0.96523858,1.0360133)"
+       id="SAT"
+       y="82.095764"
+       x="303.18326"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;opacity:0.97;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.3532px;line-height:1.25;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';text-align:end;text-anchor:end;stroke-width:0.480115px"
+         y="82.095764"
+         x="303.18326"
+         id="tspan5423-6-6-9"
+         sodipodi:role="line">+00</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5264-7"
+       d="m 126.75067,-201.42517 1.61372,-0.62664 c -6.79614,-17.52732 -3.65828,-37.34942 8.21893,-51.92084 11.87722,-14.57142 30.66005,-21.64226 49.19772,-18.5199 l 0.28793,-1.70629 c -19.14866,-3.22528 -38.55816,4.08061 -50.82683,19.13229 -12.26869,15.05169 -15.51162,35.53636 -8.49147,53.64138 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5268-2"
+       inkscape:transform-center-y="7.6866349"
+       inkscape:transform-center-x="22.690637"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="RPML.needle"
+       d="m 177.44459,-217.87219 -2.03783,-5.2103 -37.98013,14.76213 -6.81022,5.59178 8.83955,-0.38019 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       inkscape:label="#text5270-58"
+       transform="scale(0.95953285,1.0421738)"
+       id="RPML"
+       y="-179.84889"
+       x="165.29041"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3477px;line-height:1.25;stroke-width:0.480115px"
+         y="-179.84889"
+         x="165.29041"
+         id="tspan5272-9"
+         sodipodi:role="line">000</tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 386.57439,-220.74485 15.91582,-0.18836"
+       id="path6129"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:label="#path5268-2-4"
+       inkscape:transform-center-y="7.6866362"
+       inkscape:transform-center-x="22.690634"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="RPMR.needle"
+       d="m 339.9655,-218.2028 -2.03784,-5.2103 -37.98011,14.76212 -6.81022,5.59177 8.83955,-0.38018 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       inkscape:label="#text5270-58-7"
+       transform="scale(0.95953285,1.0421738)"
+       id="RPMR"
+       y="-180.16612"
+       x="334.66544"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3477px;line-height:1.25;stroke-width:0.480115px"
+         y="-180.16612"
+         x="334.66544"
+         id="tspan5272-9-6"
+         sodipodi:role="line">000</tspan></text>
+    <text
+       id="text5609"
+       y="-181.19173"
+       x="35.956955"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="-181.19173"
+         x="35.956955"
+         id="tspan5611"
+         sodipodi:role="line">FF</tspan></text>
+    <text
+       transform="scale(1.0384761,0.96294946)"
+       id="text5613"
+       y="-173.20566"
+       x="34.241974"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.327px;line-height:1.25;stroke-width:0.480115px"
+         y="-173.20566"
+         x="34.241974"
+         id="tspan5615"
+         sodipodi:role="line">PPH</tspan></text>
+    <text
+       inkscape:label="#text5617"
+       transform="scale(0.97820941,1.022276)"
+       id="FFL"
+       y="-141.69363"
+       x="22.702845"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.649px;line-height:1.25;stroke-width:0.480115px"
+         y="-141.69363"
+         x="22.702845"
+         id="tspan5619"
+         sodipodi:role="line">0000</tspan></text>
+    <text
+       id="text5609-7"
+       y="-181.3757"
+       x="458.91589"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="-181.3757"
+         x="458.91589"
+         id="tspan5611-1"
+         sodipodi:role="line">FF</tspan></text>
+    <text
+       transform="scale(1.0384761,0.96294946)"
+       id="text5613-3"
+       y="-173.39671"
+       x="433.9595"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.327px;line-height:1.25;stroke-width:0.480115px"
+         y="-173.39671"
+         x="433.9595"
+         id="tspan5615-3"
+         sodipodi:role="line">PPH</tspan></text>
+    <text
+       inkscape:label="#text5617"
+       transform="scale(0.97820941,1.022276)"
+       id="FFR"
+       y="-141.87361"
+       x="449.19391"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.649px;line-height:1.25;stroke-width:0.480115px"
+         y="-141.87361"
+         x="449.19391"
+         id="tspan5619-8"
+         sodipodi:role="line">0000</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5264-7-5"
+       d="m 131.76127,-116.11623 c 11.48917,-20.97152 35.73132,-31.47043 58.88701,-25.5022 23.1557,5.96824 39.30376,26.87751 39.2244,50.789839 l 1.73089,0.0051 c 0.082,-24.695239 -16.60901,-46.307259 -40.52284,-52.470899 -23.91383,-6.16363 -48.97207,4.68826 -60.8374,26.34641 l 1.51794,0.8318 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5268-2-1"
+       inkscape:transform-center-y="7.6866335"
+       inkscape:transform-center-x="22.690638"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="ITTL.needle"
+       d="m 177.94776,-87.926417 -2.03783,-5.210301 -37.98012,14.762125 -6.81022,5.591776 8.83955,-0.380184 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       inkscape:label="#text5270-58-0"
+       transform="scale(0.95953285,1.0421738)"
+       id="ITTL"
+       y="-53.207111"
+       x="160.86148"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3477px;line-height:1.25;stroke-width:0.480115px"
+         y="-53.207111"
+         x="160.86148"
+         id="tspan5272-9-8"
+         sodipodi:role="line">000</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path6131"
+       d="m 294.41982,-116.1163 c 11.48916,-20.97152 35.73222,-31.47016 58.88791,-25.50193 23.15569,5.96823 39.30376,26.8775 39.22439,50.789831 l 1.7309,0.005 c 0.082,-24.695241 -16.60902,-46.307261 -40.52285,-52.470891 -23.91383,-6.16364 -48.97296,4.68799 -60.8383,26.34615 l 1.51795,0.83179 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6133"
+       d="m 289.91269,-71.479613 1.61462,-0.626377 c -5.58403,-14.401285 -4.51327,-30.53331 2.9255,-44.07005 l -1.51652,-0.83334 c -7.68455,13.98401 -8.79214,30.652654 -3.0236,45.529767 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5268-2-4-3"
+       inkscape:transform-center-y="7.6866334"
+       inkscape:transform-center-x="22.690633"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="ITTR.needle"
+       d="m 340.46868,-88.257039 -2.03784,-5.2103 -37.98011,14.762124 -6.81023,5.591776 8.83955,-0.380183 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6135"
+       d="m 377.89041,-52.269053 c 10.42447,-10.12704 16.32649,-24.029616 16.37226,-38.563177 l -1.73063,-0.006 c -0.0444,14.068426 -5.75734,27.524932 -15.84818,37.327856 l 1.20656,1.241279 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <text
+       inkscape:label="#text5270-58-7-5"
+       transform="scale(0.95953285,1.0421738)"
+       id="ITTR"
+       y="-53.198586"
+       x="332.35934"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:21.3477px;line-height:1.25;stroke-width:0.480115px"
+         y="-53.198586"
+         x="332.35934"
+         id="tspan5272-9-6-0"
+         sodipodi:role="line">000</tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 387.2006,-90.799083 15.91583,-0.188354"
+       id="path6137"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5710"
+       d="M 75.776077,81.806963 C 67.865904,76.458236 62.496868,68.098661 60.924224,58.680242 c -1.57265,-9.41841 0.789323,-19.069513 6.532613,-26.698036 l -0.767723,-0.577539 c -5.901286,7.838391 -8.327565,17.755889 -6.711652,27.433417 1.615907,9.677518 7.133083,18.268911 15.260872,23.764784 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5710-4"
+       d="m 123.00469,30.563179 0.74362,-0.614815 c 4.79026,5.876786 7.61726,13.177112 8.06783,20.828239 l -0.95574,0.06722 c -0.43876,-7.45041 -3.19277,-14.560054 -7.85571,-20.280611 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5733"
+       d="m 90.056873,55.98217 a 6.1214623,6.1214623 0 0 1 2.616274,-8.252163 6.1214623,6.1214623 0 0 1 8.252213,2.616106 6.1214623,6.1214623 0 0 1 -2.615935,8.252269 6.1214623,6.1214623 0 0 1 -8.252322,-2.61577"
+       style="opacity:0.97;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:0.960229;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:label="#path5735"
+       inkscape:transform-center-y="18.27459"
+       inkscape:transform-center-x="3.5754577"
+       inkscape:connector-curvature="0"
+       id="oiltempL.needle"
+       d="m 91.648722,57.720713 -4.591376,19.671077 0.878351,7.43882 4.226776,-6.160092 4.533502,-19.423117"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:label="#path5735-1"
+       inkscape:transform-center-y="18.020134"
+       inkscape:transform-center-x="-3.9746049"
+       inkscape:connector-curvature="0"
+       id="oilpressL.needle"
+       d="m 94.440829,58.692725 5.230936,19.510737 4.283575,6.144806 0.82106,-7.425512 -5.165005,-19.264813"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       transform="scale(1.0033514,0.99665979)"
+       id="text5752"
+       y="2.8682046"
+       x="82.958893"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.5668px;line-height:1.25;stroke-width:0.480115px"
+         y="2.8682046"
+         x="82.958893"
+         id="tspan5754"
+         sodipodi:role="line">OIL</tspan></text>
+    <text
+       transform="scale(0.98339701,1.0168833)"
+       id="text5756"
+       y="2.8111413"
+       x="36.822044"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.2373px;line-height:1.25;stroke-width:0.480115px"
+         y="2.8111413"
+         x="36.822044"
+         id="tspan5758"
+         sodipodi:role="line">°C</tspan></text>
+    <text
+       inkscape:label="#text5760"
+       transform="scale(0.94332797,1.0600767)"
+       id="OilTempL"
+       y="21.917755"
+       x="40.202007"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.1523px;line-height:1.25;stroke-width:0.480115px"
+         y="21.917755"
+         x="40.202007"
+         id="tspan5762"
+         sodipodi:role="line">00</tspan></text>
+    <text
+       transform="scale(1.0514802,0.95104025)"
+       id="text5764"
+       y="3.1216018"
+       x="123.658"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:17.4794px;line-height:1.25;stroke-width:0.480115px"
+         y="3.1216018"
+         x="123.658"
+         id="tspan5766"
+         sodipodi:role="line">PSI</tspan></text>
+    <text
+       inkscape:label="#text5760"
+       transform="scale(0.94332797,1.0600767)"
+       id="OilPressL"
+       y="21.868906"
+       x="147.76392"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.1523px;line-height:1.25;stroke-width:0.480115px"
+         y="21.868906"
+         x="147.76392"
+         id="tspan5762-3"
+         sodipodi:role="line">00</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5786"
+       d="m 176.75715,-441.43584 c -7.92004,-0.14342 -15.99677,1.25637 -23.80787,4.37917 -31.24443,12.4912 -46.56476,47.88163 -34.29164,79.21236 l 1.7873,-0.70048 c -11.89628,-30.36875 2.93191,-64.62066 33.21701,-76.72833 30.28509,-12.10767 64.6396,2.4816 76.95806,32.68156 l 1.77793,-0.7258 c -9.5315,-23.36745 -31.88068,-37.68823 -55.64079,-38.11848 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.40057;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5786-5"
+       d="m 232.29197,-403.60149 -1.77511,0.7333 c 3.04676,7.37101 4.57612,15.28101 4.49639,23.25649 l 1.92046,0.0188 c 0.0823,-8.23362 -1.49636,-16.39896 -4.64174,-24.00854 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.92046;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5819"
+       d="m 229.36988,-221.00838 1.73092,-0.002 c -0.003,-2.37002 -0.16172,-4.73705 -0.47547,-7.08621 l -1.71585,0.22881 c 0.30367,2.27386 0.45776,4.56512 0.4604,6.85916 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5821"
+       d="m 228.92953,-227.71818 1.71635,-0.22377 c -3.07594,-23.54957 -21.18568,-42.33082 -44.60768,-46.26192 l -0.28703,1.70655 c 22.67837,3.8063 40.20007,21.97725 43.17836,44.77914 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5823"
+       d="m 227.03649,-200.39434 c 2.68704,-6.52822 4.06787,-13.52003 4.06453,-20.57962 l -1.73066,9.6e-4 c 0.004,6.83334 -1.33437,13.60095 -3.9353,19.91994 l 1.60143,0.65881 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5302-0"
+       d="m 224.03816,-220.74485 15.91583,-0.18836"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5825"
+       d="m 127.25415,-71.479546 1.61347,-0.625734 c -5.58405,-14.401294 -4.51327,-30.53331 2.92549,-44.07005 l -1.51626,-0.83424 c -7.68454,13.984 -8.79124,30.652912 -3.0227,45.530024 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5827"
+       d="m 215.23097,-52.26925 c 10.42447,-10.127035 16.32649,-24.029615 16.37226,-38.563177 l -1.73089,-0.0051 c -0.0444,14.068422 -5.75708,27.524025 -15.84791,37.326954 l 1.20654,1.241274 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.73088;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5302-0-7"
+       d="m 224.54134,-90.799083 15.91582,-0.188354"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       id="text5835"
+       y="-90.589645"
+       x="35.031399"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="-90.589645"
+         x="35.031399"
+         id="tspan5837"
+         sodipodi:role="line">NL</tspan></text>
+    <text
+       transform="scale(0.99725614,1.0027514)"
+       id="text5839"
+       y="-76.008957"
+       x="34.357998"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.3471px;line-height:1.25;stroke-width:0.480115px"
+         y="-76.008957"
+         x="34.357998"
+         id="tspan5841"
+         sodipodi:role="line">%RPM</tspan></text>
+    <text
+       inkscape:label="#text5843"
+       id="NLL.percent"
+       y="-54.822582"
+       x="34.418674"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.6904px;line-height:1.25;stroke-width:0.480115px"
+         y="-54.822582"
+         x="34.418674"
+         id="tspan5845"
+         sodipodi:role="line">000</tspan></text>
+    <text
+       id="text5835-9"
+       y="-355.4079"
+       x="31.233421"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="-355.4079"
+         x="31.233421"
+         id="tspan5837-3"
+         sodipodi:role="line">NH</tspan></text>
+    <text
+       transform="scale(0.99725614,1.0027514)"
+       id="text5839-4"
+       y="-340.10056"
+       x="30.549574"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:15.3471px;line-height:1.25;stroke-width:0.480115px"
+         y="-340.10056"
+         x="30.549574"
+         id="tspan5841-1"
+         sodipodi:role="line">%RPM</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5264-7-50"
+       d="m 32.029858,-280.02333 1.209188,-0.46786 c -5.091058,-13.12989 -2.740591,-27.98008 6.156752,-38.89568 8.897343,-10.9156 22.967656,-16.21238 36.854416,-13.87338 l 0.215265,-1.2782 c -14.344459,-2.41609 -28.884307,3.05769 -38.074901,14.33306 -9.190594,11.27537 -11.619576,26.61941 -6.36072,40.18206 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:label="#path5268-2"
+       inkscape:transform-center-y="5.7581379"
+       inkscape:transform-center-x="16.997782"
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="NHL.needle"
+       d="m 70.005171,-292.34324 -1.526563,-3.90309 -28.451288,11.05846 -5.101602,4.18886 6.621793,-0.2848 z"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5819-3"
+       d="m 108.18625,-302.10673 1.27297,-0.24718 c -0.3022,-1.55728 -0.69588,-3.09506 -1.17873,-4.60612 l -1.23577,0.3947 c 0.46737,1.46263 0.84902,2.95124 1.14153,4.4586 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5821-5"
+       d="m 107.07267,-306.48005 1.2359,-0.39175 c -4.58747,-14.47118 -16.894889,-25.15771 -31.866387,-27.67049 l -0.214366,1.27846 c 14.494168,2.43268 26.403653,12.77397 30.844853,26.78378 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5823-6"
+       d="m 107.15506,-279.25 c 3.00603,-7.30322 3.80836,-15.32731 2.30831,-23.08122 l -1.27298,0.24718 c 1.45199,7.50548 0.67526,15.27077 -2.23447,22.34 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       sodipodi:nodetypes="cc"
+       inkscape:connector-curvature="0"
+       id="path5302-0-59"
+       d="m 102.32025,-301.03041 15.742,-2.26293"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       inkscape:label="#text5901"
+       transform="scale(0.97406275,1.0266279)"
+       id="NHL.percent"
+       y="-256.54211"
+       x="45.028248"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.8926px;line-height:1.25;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';stroke-width:0.480115px"
+         y="-256.54211"
+         x="45.028248"
+         id="tspan5903"
+         sodipodi:role="line">000.0</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path5913"
+       d="m 87.367462,86.872883 c -2.362976,-0.552026 -4.661597,-1.349064 -6.858899,-2.378747 l -0.407253,0.869497 c 2.257855,1.058067 4.619808,1.877143 7.047902,2.444379 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5915"
+       d="M 86.140174,19.319091 85.88748,18.392302 c -5.53591,1.507329 -10.62852,4.323412 -14.848944,8.210104 l 0.650392,0.705865 c 4.107266,-3.782478 9.063759,-6.522266 14.451246,-7.98918 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5917"
+       d="M 80.353049,84.420669 C 78.720798,83.645927 77.15101,82.74575 75.65842,81.7276 l -0.540993,0.793255 c 1.533726,1.046208 3.146772,1.971284 4.824,2.767371 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5729"
+       d="M 75.792843,91.852334 82.582687,81.073472"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5919"
+       d="M 71.488134,27.495669 70.831933,26.79426 c -1.569279,1.46821 -3.003439,3.075163 -4.28463,4.800513 l 0.770786,0.57246 c 1.246829,-1.679086 2.642844,-3.242733 4.170045,-4.671564 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5727"
+       d="m 66.117312,21.492536 6.874719,7.383972"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5921"
+       d="m 104.73894,86.88142 c 5.5358,-1.32915 10.65693,-4.068262 14.89356,-7.966322 l 0.64251,0.706921 c -4.35729,4.009072 -9.62691,6.827999 -15.32326,8.195692 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5923"
+       d="m 104.22023,18.890493 0.21746,-0.939618 c 7.70121,1.721081 14.60559,6.072797 19.58776,12.342393 l -0.7513,0.606001 C 118.4243,24.796186 111.70738,20.563731 104.22023,18.890493 Z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5925"
+       d="m 119.79051,78.768807 c 7.67973,-7.155582 11.75428,-17.533366 11.05446,-28.17072 l 0.95616,-0.07403 c 0.71863,10.923339 -3.46538,21.588828 -11.36323,28.947651 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path5731"
+       d="m 118.17659,77.23001 7.32175,7.561807"
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       id="OSGTest1"
+       y="-232.30293"
+       x="22.1569"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"
+       inkscape:label="#text5927"><tspan
+         style="font-size:19.136px;line-height:1.25;stroke-width:0.480115px"
+         y="-232.30293"
+         x="22.1569"
+         id="tspan5929"
+         sodipodi:role="line">OSG TEST</tspan></text>
+    <text
+       transform="scale(1.024335,0.97624312)"
+       id="OSGTestStatus1"
+       y="-217.57719"
+       x="29.343437"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"
+       inkscape:label="#text5931"><tspan
+         style="font-size:18.3715px;line-height:1.25;stroke-width:0.480115px"
+         y="-217.57719"
+         x="29.343437"
+         id="tspan5933"
+         sodipodi:role="line">IN PROG</tspan></text>
+    <text
+       inkscape:label="#text5935"
+       transform="scale(1.0174749,0.98282523)"
+       id="thrustdtL"
+       y="-456.26572"
+       x="42.915531"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#00ff00;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:23.4155px;line-height:1.25;stroke-width:0.480115px"
+         y="-456.26572"
+         x="42.915531"
+         id="tspan5937"
+         sodipodi:role="line">MCR</tspan></text>
+    <text
+       transform="scale(0.99229306,1.0077668)"
+       id="Bleed1"
+       y="-403.49652"
+       x="35.643799"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"
+       inkscape:label="#text5935-9"><tspan
+         style="font-size:21.5288px;line-height:1.25;stroke-width:0.480115px"
+         y="-403.49652"
+         x="35.643799"
+         id="tspan5937-0"
+         sodipodi:role="line">BLEED</tspan></text>
+    <text
+       transform="scale(0.9819877,1.0183427)"
+       id="text5957"
+       y="-419.87082"
+       x="81.354149"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:16.2094px;line-height:1.25;stroke-width:0.480115px"
+         y="-419.87082"
+         x="81.354149"
+         id="tspan5959"
+         sodipodi:role="line">%</tspan></text>
+    <text
+       inkscape:label="#text5961"
+       transform="scale(0.95379721,1.0484409)"
+       id="powerpctL"
+       y="-407.69196"
+       x="44.460445"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.993px;line-height:1.25;stroke-width:0.480115px"
+         y="-407.69196"
+         x="44.460445"
+         id="tspan5963"
+         sodipodi:role="line">000</tspan></text>
+    <text
+       inkscape:label="#text5965"
+       transform="scale(1.0312608,0.96968682)"
+       id="annun.iomsfail"
+       y="135.90103"
+       x="30.031071"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.4595px;line-height:1.25;stroke-width:0.480115px"
+         y="135.90103"
+         x="30.031071"
+         id="tspan5967"
+         sodipodi:role="line">IOMS FAIL</tspan></text>
+    <text
+       inkscape:label="#text5965-7"
+       transform="scale(1.0042821,0.99573615)"
+       id="annun.dubadconf"
+       y="132.46841"
+       x="338.82724"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:20.3751px;line-height:1.25;stroke-width:0.480115px"
+         y="132.46841"
+         x="338.82724"
+         id="tspan5967-6"
+         sodipodi:role="line">DU BAD CONF</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path6001"
+       d="m 392.97549,-351.11513 c 4.59227,-8.71729 7.01572,-18.41357 7.06426,-28.26637 l -1.96492,-0.01 c -0.047,9.53705 -2.39244,18.92273 -6.83756,27.36066 l 1.73822,0.91566 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.96465;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#00ffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 274.86494,-348.90538 6.82234,-9.03692 -11.09343,-2.08378 z"
+       id="TRQR.target"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cccc"
+       inkscape:transform-center-x="62.040871"
+       inkscape:transform-center-y="25.520845"
+       inkscape:label="#path5266" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6009"
+       d="m 395.2609,-403.60149 -1.77511,0.7333 c 3.04676,7.37101 4.57612,15.28101 4.49639,23.25649 l 1.92046,0.0188 c 0.0823,-8.23362 -1.49636,-16.39896 -4.64174,-24.00854 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.92046;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="455.29797"
+       y="-355.4079"
+       id="text6011"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6013"
+         x="455.29797"
+         y="-355.4079">NH</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="435.07916"
+       y="-340.10056"
+       id="text6015"
+       transform="scale(0.99725614,1.0027514)"><tspan
+         style="font-size:15.3471px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6017"
+         x="435.07916"
+         y="-340.10056">%RPM</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path6019"
+       d="m 404.96223,-280.0225 1.20854,-0.46902 c -5.09105,-13.1299 -2.73969,-27.97982 6.15765,-38.89542 8.89734,-10.9156 22.9674,-16.21147 36.85416,-13.87248 l 0.21553,-1.2791 c -14.34447,-2.41609 -28.88432,3.0577 -38.0749,14.33307 -9.19061,11.27536 -11.61984,26.62031 -6.36098,40.18295 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6021"
+       d="m 481.11797,-302.10706 1.27271,-0.24627 c -0.3022,-1.55728 -0.69562,-3.09596 -1.17846,-4.60703 l -1.23488,0.39496 c 0.46736,1.46263 0.84811,2.95098 1.14063,4.45834 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6023"
+       d="m 480.00439,-306.48039 1.23589,-0.39173 c -4.58745,-14.47119 -16.89397,-25.15746 -31.86548,-27.67025 l -0.21436,1.27847 c 14.49416,2.43268 26.40276,12.77371 30.84395,26.78351 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6025"
+       d="m 480.08678,-279.25033 c 3.00604,-7.30322 3.809,-15.32615 2.30895,-23.08005 l -1.2736,0.24601 c 1.45198,7.50548 0.67588,15.27194 -2.23384,22.34117 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.29662;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:1.44034;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 475.2526,-301.03041 15.74198,-2.26293"
+       id="path6027"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6041"
+       d="m 412.37003,81.806569 c -7.91017,-5.348737 -13.27829,-13.7081 -14.85094,-23.12652 -1.57264,-9.418409 0.78821,-19.068801 6.53149,-26.697334 l -0.76681,-0.577328 c -5.90128,7.838391 -8.32736,17.754977 -6.71144,27.432505 1.61591,9.677518 7.13217,18.2687 15.25996,23.764573 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6043"
+       d="m 459.59843,30.563919 0.74361,-0.614816 c 4.79027,5.876786 7.61817,13.176901 8.06875,20.828028 l -0.95593,0.06626 c -0.43876,-7.45041 -3.1935,-14.558921 -7.85643,-20.279478 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#00ff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 454.77084,77.23001 7.32175,7.561807"
+       id="path6045"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="418.42883"
+       y="2.8682201"
+       id="text6047"
+       transform="scale(1.0033514,0.99665979)"><tspan
+         style="font-size:16.5668px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6049"
+         x="418.42883"
+         y="2.8682201">OIL</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="379.09909"
+       y="2.8111422"
+       id="text6051"
+       transform="scale(0.98339701,1.0168833)"><tspan
+         style="font-size:16.2373px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6053"
+         x="379.09909"
+         y="2.8111422">°C</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="397.01773"
+       y="21.917755"
+       id="OilTempR"
+       transform="scale(0.94332797,1.0600767)"
+       inkscape:label="#text5760"><tspan
+         style="font-size:15.1523px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6057"
+         x="397.01773"
+         y="21.917755">00</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="443.77267"
+       y="3.1216099"
+       id="text6059"
+       transform="scale(1.0514802,0.95104025)"><tspan
+         style="font-size:17.4794px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6061"
+         x="443.77267"
+         y="3.1216099">PSI</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="504.57962"
+       y="21.868906"
+       id="OilPressR"
+       transform="scale(0.94332797,1.0600767)"
+       inkscape:label="#text5760"><tspan
+         style="font-size:15.1523px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6065"
+         x="504.57962"
+         y="21.868906">00</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="455.64572"
+       y="-90.589645"
+       id="text6067"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6069"
+         x="455.64572"
+         y="-90.589645">NL</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="435.9093"
+       y="-76.008957"
+       id="text6071"
+       transform="scale(0.99725614,1.0027514)"><tspan
+         style="font-size:15.3471px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6073"
+         x="435.9093"
+         y="-76.008957">%RPM</tspan></text>
+    <text
+       inkscape:label="#text6075"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="442.18991"
+       y="-54.822582"
+       id="NLR.percent"><tspan
+         style="font-size:20.6904px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6077"
+         x="442.18991"
+         y="-54.822582">000</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path6079"
+       d="m 423.96211,86.873604 c -2.36296,-0.552027 -4.66227,-1.350179 -6.8596,-2.379871 l -0.40725,0.869497 c 2.25786,1.058067 4.61959,1.878055 7.04771,2.445301 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6081"
+       d="m 422.73392,19.31961 -0.25178,-0.926583 c -5.53591,1.507329 -10.62831,4.322486 -14.84873,8.209177 l 0.65018,0.706787 c 4.10727,-3.782478 9.06285,-6.522473 14.45033,-7.989381 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6083"
+       d="m 416.947,84.420266 c -1.63222,-0.774733 -3.20204,-1.674919 -4.69463,-2.69306 l -0.54099,0.793246 c 1.53373,1.046208 3.14676,1.971274 4.82398,2.767371 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 412.38708,91.852334 6.78985,-10.778862"
+       id="path6085"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6087"
+       d="m 408.08209,27.495266 -0.65529,-0.701208 c -1.56929,1.46821 -3.00344,3.075173 -4.28463,4.800523 l 0.77078,0.57246 c 1.24683,-1.679086 2.64193,-3.242935 4.16914,-4.671775 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 402.71156,21.492536 6.87472,7.383972"
+       id="path6089"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6091"
+       d="m 441.33248,86.881247 c 5.5358,-1.329159 10.65784,-4.068473 14.89447,-7.966533 l 0.64251,0.706911 c -4.35729,4.009073 -9.6269,6.828008 -15.32325,8.195702 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6093"
+       d="m 440.81489,18.891026 0.21725,-0.940535 c 7.70121,1.721076 14.60467,6.072998 19.58684,12.342595 l -0.75038,0.60579 c -4.84985,-6.103074 -11.56658,-10.334612 -19.05371,-12.00785 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path6095"
+       d="m 456.38405,78.768634 c 7.67973,-7.155581 11.75519,-17.533577 11.05537,-28.170931 l 0.95544,-0.07288 c 0.71864,10.923339 -3.46557,21.587916 -11.36342,28.94673 z"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:0.97;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#ffff00;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.960268;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.7613802px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="400.52112"
+       y="-232.30293"
+       id="AFTest"
+       inkscape:label="#text6097"><tspan
+         style="font-size:19.13599968px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6099"
+         x="400.52112"
+         y="-232.30293"> A/F TEST</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="398.7189"
+       y="-217.57719"
+       id="AFTestStatus"
+       transform="scale(1.024335,0.97624312)"
+       inkscape:label="#text6101"><tspan
+         style="font-size:18.3715px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6103"
+         x="398.7189"
+         y="-217.57719">IN PROG</tspan></text>
+    <text
+       inkscape:label="#text6105"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#00ff00;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="411.4451"
+       y="-456.26572"
+       id="thrustdtR"
+       transform="scale(1.0174749,0.98282523)"><tspan
+         style="font-size:23.4155px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6107"
+         x="411.4451"
+         y="-456.26572">MCR</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="418.36411"
+       y="-403.49652"
+       id="Bleed2"
+       transform="scale(0.99229306,1.0077668)"
+       inkscape:label="#text6109"><tspan
+         style="font-size:21.5288px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6111"
+         x="418.36411"
+         y="-403.49652">BLEED</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0089ff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="463.93506"
+       y="-419.87082"
+       id="text6113"
+       transform="scale(0.9819877,1.0183427)"><tspan
+         style="font-size:16.2094px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6115"
+         x="463.93506"
+         y="-419.87082">%</tspan></text>
+    <text
+       inkscape:label="#text6117"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="438.65338"
+       y="-407.69196"
+       id="powerpctR"
+       transform="scale(0.95379721,1.0484409)"><tspan
+         style="font-size:20.993px;line-height:1.25;stroke-width:0.480115px"
+         sodipodi:role="line"
+         id="tspan6119"
+         x="438.65338"
+         y="-407.69196">000</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path6494"
+       d="m 426.79731,55.98217 a 6.1214623,6.1214623 0 0 1 2.61627,-8.252163 6.1214623,6.1214623 0 0 1 8.25222,2.616106 6.1214623,6.1214623 0 0 1 -2.61594,8.252269 6.1214623,6.1214623 0 0 1 -8.25232,-2.61577"
+       style="opacity:0.97;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:0.960229;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 428.38916,57.720713 -4.59137,19.671077 0.87835,7.43882 4.22677,-6.160092 4.53351,-19.423117"
+       id="oiltempR.needle"
+       inkscape:connector-curvature="0"
+       inkscape:transform-center-x="3.5754538"
+       inkscape:transform-center-y="18.27459"
+       inkscape:label="#path5735" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 431.18127,58.692725 5.23094,19.510737 4.28357,6.144806 0.82106,-7.425512 -5.165,-19.264813"
+       id="oilpressR.needle"
+       inkscape:connector-curvature="0"
+       inkscape:transform-center-x="-3.9746047"
+       inkscape:transform-center-y="18.020134"
+       inkscape:label="#path5735-1" />
+    <text
+       id="text4355"
+       y="-433.97211"
+       x="443.33426"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       xml:space="preserve"><tspan
+         style="font-size:19.2046px;line-height:1.25;stroke-width:0.480115px"
+         y="-433.97211"
+         x="443.33426"
+         id="tspan4357"
+         sodipodi:role="line"> </tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.960229;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 442.93252,-292.34324 -1.52657,-3.90309 -28.45127,11.05846 -5.10161,4.18886 6.62179,-0.2848 z"
+       id="NHR.needle"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cccccc"
+       inkscape:transform-center-x="16.997785"
+       inkscape:transform-center-y="5.7581379"
+       inkscape:label="#path5268-2" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.76138px;line-height:0%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.480115px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="429.89282"
+       y="-256.54211"
+       id="NHR.percent"
+       transform="scale(0.97406275,1.0266279)"
+       inkscape:label="#text5901"><tspan
+         sodipodi:role="line"
+         id="tspan1040"
+         x="429.89282"
+         y="-256.54211"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.8926px;line-height:1.25;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';stroke-width:0.480115px">000.0</tspan></text>
+  </g>
+</svg>

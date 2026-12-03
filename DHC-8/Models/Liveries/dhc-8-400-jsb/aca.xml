@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Canada express (2017)</name>
+				<texture>Liveries/dhc-8-400-jsb/aca.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">C-FSRZ</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

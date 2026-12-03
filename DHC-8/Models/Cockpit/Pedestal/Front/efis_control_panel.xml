@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>                                                                                                                                                                                                      
+<PropertyList>                                                                                                                                                                                                                              
+	<path>efis_control_panel.ac</path>
+	
+	<params>
+		<tfc type="string">instrumentation/efis[0]/inputs/tfc</tfc>
+		<centered type="string">instrumentation/efis[0]/inputs/nd-centered</centered>
+		<wxr type="string">instrumentation/efis[0]/inputs/wxr</wxr>
+		<terr type="string">instrumentation/efis[0]/inputs/terr</terr>
+		<data type="string">instrumentation/efis[0]/inputs/data-btn</data>
+		<pfd_brt type="string">instrumentation/pfd[0]/brt</pfd_brt>
+		<mfd_brt type="string">instrumentation/mfd[0]/brt</mfd_brt>
+		<range type="string">instrumentation/efis[0]/inputs/range-nm</range>
+		<wxterr_brt type="string">instrumentation/efis[0]/wx-terrain-brt</wxterr_brt>
+	</params>
+	
+	<!--	Panel illumination	-->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>efis_control_panel.lit</object-name>
+		<object-name>btn.tcas.lit</object-name>
+		<object-name>btn.format.lit</object-name>
+		<object-name>btn.wxterr.lit</object-name>
+		<object-name>btn.data.lit</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>efis_control_panel.lit</object-name>
+		<object-name>btn.tcas.lit</object-name>
+		<object-name>btn.format.lit</object-name>
+		<object-name>btn.wxterr.lit</object-name>
+		<object-name>btn.data.lit</object-name>
+		<emission>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>systems/electrical/outputs/center-panel-norm</factor-prop>
+		</emission>
+	</animation>
+	
+	<animation>                                                                                                                                                                                                                         
+		<type>pick</type>                                                                                                                                                                                                           
+		<object-name>btn.tcas</object-name>
+		<action>                                                                                                                                                                                                                    
+			<button>0</button>                                                                                                                                                                                                  
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property alias="../../../../params/tfc"/>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>btn.format</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property alias="../../../../params/centered"/>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>btn.wxterr</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property alias="../../../../params/wxr"/>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property alias="../../../../params/terr"/>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>btn.data</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-cycle</command>
+				<property alias="../../../../params/data"/>
+				<value>1</value>
+				<value>2</value>
+				<value>3</value>
+				<value>4</value>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>knob.pfd_brt</object-name>
+		<property alias="../../params/pfd_brt"/>
+		<factor>-286</factor>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.016493 </x-m>
+			<y-m> -0.04751  </y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="../../../../params/pfd_brt"/>
+				<factor>0.05</factor>
+				<min>0.0</min>
+				<max>1.0</max>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>knob.mfd_brt</object-name>
+		<property alias="../../params/mfd_brt"/>
+		<factor>-286</factor>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.016493 </x-m>
+			<y-m> -0.018398 </y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="../../../../params/mfd_brt"/>
+				<factor>0.05</factor>
+				<min>0.0</min>
+				<max>1.0</max>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>knob.wxterr_brt</object-name>
+		<property alias="../../params/wxterr_brt"/>
+		<factor>-286</factor>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.016493 </x-m>
+			<y-m>  0.046389 </y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="../../../../params/wxterr_brt"/>
+				<factor>0.05</factor>
+				<min>0.0</min>
+				<max>1.0</max>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>knob.range</object-name>
+		<property alias="../../params/range"/>
+		<interpolation>
+			<entry>
+				<ind> 10 </ind>
+				<dep>  0 </dep>
+			</entry>
+			<entry>
+				<ind> 20 </ind>
+				<dep> 27 </dep>
+			</entry>
+			<entry>
+				<ind> 40 </ind>
+				<dep> 54 </dep>
+			</entry>
+			<entry>
+				<ind> 80 </ind>
+				<dep> 81 </dep>
+			</entry>
+			<entry>
+				<ind> 160 </ind>
+				<dep> 108 </dep>
+			</entry>
+			<entry>
+				<ind> 240 </ind>
+				<dep> 135 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<z>-1</z>
+		</axis>
+		<center>
+			<x-m>0.005593</x-m>
+			<y-m>0.017601</y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-cycle</command>
+				<property alias="../../../../params/range"/>
+				<value>10</value>
+				<value>20</value>
+				<value>40</value>
+				<value>80</value>
+				<value>160</value>
+				<value>240</value>
+				<wrap>0</wrap>
+			</binding>
+		</action>
+	</animation>
+</PropertyList>

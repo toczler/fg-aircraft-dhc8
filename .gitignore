@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.orig
+*.vor_*
+*.blend1
+.directory

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 511.99999 511.99999"
+   id="svg2"
+   version="1.1"
+   inkscape:version="1.4 (1:1.4+202410161351+e7c3feb100)"
+   sodipodi:docname="atc_part.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#000000"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="2.8284271"
+     inkscape:cx="391.73716"
+     inkscape:cy="112.96031"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     units="px"
+     inkscape:window-width="1680"
+     inkscape:window-height="978"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:document-rotation="0"
+     inkscape:pagecheckerboard="false"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1">
+    <sodipodi:guide
+       position="256,0"
+       orientation="-1,0"
+       id="guide955"
+       inkscape:label=""
+       inkscape:locked="false"
+       inkscape:color="rgb(0,0,255)" />
+    <sodipodi:guide
+       position="0,383.99999"
+       orientation="0,1"
+       id="guide1"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="0,256"
+       orientation="0,1"
+       id="guide2"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="0,128"
+       orientation="0,1"
+       id="guide3"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="92.583642,291.57764"
+       orientation="0,-1"
+       id="guide14"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="482.45842,190"
+       orientation="1,0"
+       id="guide4"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="24.041629,403.02764"
+       orientation="1,0"
+       id="guide5"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="34.457622,408.31873"
+       orientation="1,0"
+       id="guide6"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="488.45843,266.70441"
+       orientation="1,0"
+       id="guide10"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-28.362161)">
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.978031;stroke-miterlimit:3.8"
+       id="above.box"
+       width="126.26473"
+       height="29.186663"
+       x="24.04163"
+       y="166.17551" />
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke:none;stroke-width:0.897191;stroke-miterlimit:3.8"
+       id="test.box"
+       width="96.862915"
+       height="28.284271"
+       x="391.59552"
+       y="84.55024" />
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke:none;stroke-width:0.861351;stroke-miterlimit:3.8"
+       id="rel.box"
+       width="81.317276"
+       height="28.284271"
+       x="24.04163"
+       y="58.05024" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';letter-spacing:5px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="81.043434"
+       id="rel"><tspan
+         sodipodi:role="line"
+         id="tspan4186"
+         x="34.457623"
+         y="81.043434"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';letter-spacing:5px;writing-mode:lr-tb;fill:#000000;fill-opacity:1;stroke-width:0.487341px">REL</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke:none;stroke-width:0.861351;stroke-miterlimit:3.8"
+       id="abs.box"
+       width="81.317276"
+       height="28.284271"
+       x="24.04163"
+       y="109.05024" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';letter-spacing:5px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="132.04343"
+       id="abs"><tspan
+         sodipodi:role="line"
+         id="tspan7"
+         x="34.457623"
+         y="132.04343"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';letter-spacing:5px;writing-mode:lr-tb;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ABS</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="399.87912"
+       y="107.54343"
+       id="test"><tspan
+         sodipodi:role="line"
+         id="tspan11"
+         x="399.87912"
+         y="107.54343"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">TEST</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.043301"
+       y="190.26883"
+       id="above"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         x="34.043301"
+         y="190.26883"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ABOVE</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.978031;stroke-miterlimit:3.8"
+       id="below.box"
+       width="126.26473"
+       height="29.186663"
+       x="24.04163"
+       y="244.47108" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="268.56439"
+       id="below"><tspan
+         sodipodi:role="line"
+         id="tspan14"
+         x="34.457623"
+         y="268.56439"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">BELOW</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.889091;stroke-miterlimit:3.8"
+       id="norm.box"
+       width="104.34442"
+       height="29.186663"
+       x="24.04163"
+       y="205.36217" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="229.45547"
+       id="norm"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         x="34.457623"
+         y="229.45547"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">NORM</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.872365;stroke-miterlimit:3.8"
+       id="alt1.box"
+       width="100.45534"
+       height="29.186663"
+       x="388.00308"
+       y="166.17551" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="477.31601"
+       y="190.26883"
+       id="alt1"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         x="482.31601"
+         y="190.26883"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ALT1</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.872365;stroke-miterlimit:3.8"
+       id="alt2.box"
+       width="100.45534"
+       height="29.186663"
+       x="388.00308"
+       y="244.47108" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="477.45844"
+       y="268.56439"
+       id="alt2"><tspan
+         sodipodi:role="line"
+         id="tspan8"
+         x="482.45844"
+         y="268.56439"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ALT2</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.793034;stroke-miterlimit:3.8"
+       id="alt_off.box"
+       width="83.015694"
+       height="29.186663"
+       x="405.44275"
+       y="205.36217" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="476.70535"
+       y="229.45547"
+       id="alt_off"><tspan
+         sodipodi:role="line"
+         id="tspan10"
+         x="481.70535"
+         y="229.45547"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">OFF</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.872365;stroke-miterlimit:3.8"
+       id="atc1.box"
+       width="100.45534"
+       height="29.186663"
+       x="388.00308"
+       y="294.17551" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="477.31601"
+       y="318.26883"
+       id="atc1"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         x="482.31601"
+         y="318.26883"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ATC1</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.872365;stroke-miterlimit:3.8"
+       id="atc2.box"
+       width="100.45534"
+       height="29.186663"
+       x="388.00308"
+       y="372.47107" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="477.45844"
+       y="396.56439"
+       id="atc2"><tspan
+         sodipodi:role="line"
+         id="tspan13"
+         x="482.45844"
+         y="396.56439"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">ATC2</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.978031;stroke-miterlimit:3.8"
+       id="ta_ra.box"
+       width="126.26473"
+       height="29.186663"
+       x="24.04163"
+       y="294.17551" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.043301"
+       y="318.26883"
+       id="ta_ra"><tspan
+         sodipodi:role="line"
+         id="tspan17"
+         x="34.043301"
+         y="318.26883"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">TA/RA</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.895096;stroke-miterlimit:3.8"
+       id="tcas_stby.box"
+       width="105.75864"
+       height="29.186663"
+       x="24.04163"
+       y="372.47107" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="396.56439"
+       id="tcas_stby"><tspan
+         sodipodi:role="line"
+         id="tspan18"
+         x="34.457623"
+         y="396.56439"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">STBY</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:1.12809;stroke-miterlimit:3.8"
+       id="ta_only.box"
+       width="167.98404"
+       height="29.186663"
+       x="24.04163"
+       y="333.36218" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="34.457623"
+       y="357.45547"
+       id="ta_only"><tspan
+         sodipodi:role="line"
+         id="tspan19"
+         x="34.457623"
+         y="357.45547"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:start;letter-spacing:5px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke-width:0.487341px">TA ONLY</tspan></text>
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1.41477;stroke-miterlimit:3.8"
+       id="tcas_atc_label.box"
+       width="189.50461"
+       height="32.743198"
+       x="161.2477"
+       y="28.049242" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:center;letter-spacing:5px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="253.5"
+       y="55.042439"
+       id="tcas_atc_label"><tspan
+         sodipodi:role="line"
+         id="tspan20"
+         x="256"
+         y="55.042439"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:center;letter-spacing:5px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke-width:0.487341px">TCAS/ATC</tspan></text>
+    <rect
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.793034;stroke-miterlimit:3.8"
+       id="atc_sby.box"
+       width="83.015694"
+       height="29.186663"
+       x="405.44275"
+       y="333.36218" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.84809px;line-height:0%;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.487341px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="476.70535"
+       y="357.45547"
+       id="atc_sby"><tspan
+         sodipodi:role="line"
+         id="tspan21"
+         x="481.70535"
+         y="357.45547"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.8951px;line-height:1.25;font-family:'B612 Mono';-inkscape-font-specification:'B612 Mono';text-align:end;letter-spacing:5px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke-width:0.487341px">SBY</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--based on https://www.jetphotos.com/photo/7159736 and https://www.jetphotos.com/photo/8925086 and https://www.jetphotos.com/photo/9073681-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Wideroe (LN-WIF)</name>
+				<texture>Liveries/dhc-8-100-jsb/wif.png</texture>
+				<callsign type="string">LN-WIF</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

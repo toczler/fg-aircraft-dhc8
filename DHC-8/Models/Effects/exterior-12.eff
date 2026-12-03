@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<PropertyList>
+	<name>Effects/exterior-12</name>
+	<inherits-from>Effects/exterior</inherits-from>
+	<parameters>
+		<!-- Light map -->
+		<lightmap-enabled type="int">1</lightmap-enabled>
+		<texture n="3">
+			<filter>linear-mipmap-linear</filter>
+			<internal-format>normalized</internal-format>
+		</texture>
+		
+		<lightmap-multi>1</lightmap-multi>
+		<lightmap-factor n="0">0</lightmap-factor>
+		<lightmap-factor n="1">
+			<use>systems/electrical/outputs/landing-light-sum-norm</use>
+		</lightmap-factor>
+		<lightmap-factor n="2">
+			<use>systems/electrical/outputs/logo-lights-norm</use>
+		</lightmap-factor>
+		<lightmap-factor n="3">0</lightmap-factor>
+		<texture n="3">
+			<image>Effects/Lightmaps/lightmap-200.png</image>
+		</texture>
+	</parameters>
+</PropertyList>

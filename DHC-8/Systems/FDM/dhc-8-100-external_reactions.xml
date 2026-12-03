@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<external_reactions>
+	<force name="tractor" frame="BODY">
+		<location unit="M">
+			<x> -5.85614 </x>
+			<y> 0 </y>
+			<z> -1.72085 </z>
+		</location>
+		<direction>
+			<x>1.0</x>
+			<y>0.0</y>
+			<z>0.0</z>
+		</direction>
+	</force>
+</external_reactions>

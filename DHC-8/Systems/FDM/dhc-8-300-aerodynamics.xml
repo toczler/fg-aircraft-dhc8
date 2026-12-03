@@ -1,0 +1,515 @@
+<!-- DHC-8-301 Aerodynamics -->
+
+<!--
+##############################################
+# Copyright (c) Joshua Davidson (it0uchpods) #
+##############################################
+-->
+
+<aerodynamics>
+	
+	<!--	see src/FDM/aerodynamic_calc.ods, thanks a lot to Kamoro	-->
+	<function name="aero/function/kCDge">
+		<description>Change in induced drag due to ground effect</description>
+		<table>
+			<independentVar lookup="row">aero/h_b-mac-ft</independentVar>
+			<tableData>
+				0.05	0.373
+				0.10	0.538
+				0.20	0.724
+				0.30	0.821
+				0.40	0.877
+				0.60	0.933
+				1.20	0.979
+				2.00	1.000
+			  </tableData>
+		</table>
+	</function>
+	<function name="aero/function/kCLge">
+		<description>Change in lift due to ground effect</description>
+		<table>
+			<independentVar lookup="row">aero/h_b-mac-ft</independentVar>
+			<tableData>
+				0.05	1.098
+				0.10	1.071
+				0.20	1.041
+				0.30	1.026
+				0.40	1.018
+				0.60	1.009
+				1.20	1.002
+				2.00	1.000
+			  </tableData>
+		</table>
+	</function>
+	
+	<axis name="LIFT">
+		
+		<function name="aero/force/Lift_propwash">
+			<description>Delta lift due to propeller induced velocity</description>
+			<product>
+				<property>systems/propulsion/thrust-coefficient</property>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<table>
+					<independentVar lookup="row">aero/alpha-rad</independentVar>
+					<independentVar lookup="column">fcs/flap-pos-deg</independentVar>
+					<tableData>
+						       0      35
+						-0.10  0.000  0.000
+						 0.00  0.020  0.043
+						 0.19  0.105  0.231
+						 0.39  0.000  0.000
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_alpha">
+			<description>Lift due to alpha</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/function/kCLge</property>
+				<table>
+					<independentVar lookup="row">aero/alpha-rad</independentVar>
+					<tableData> <!-- see src/FDM/aerodynamic_calc.ods, Sheet Lift Curve -->
+						-90	-1.4241
+						-17	-1.52
+						 10	 1.42
+						 14	 1.69
+						 18	 1.42
+						 90	 0.00
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_pitch_rate">
+			<description>Lift due to pitch rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>velocities/q-aero-rad_sec</property>
+				<property>aero/ci2vel</property>
+				<value>0.3839</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_alpha_rate">
+			<description>Lift due to alpha rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/alphadot-rad_sec</property>
+				<property>aero/ci2vel</property>
+				<value>0.1052</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_pitch_control">
+			<description>Lift due to pitch control deflection</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>fcs/elevator-pos-rad</property>
+				<value>0.08</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_flap">
+			<description>Delta Lift due to flaps</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/function/kCLge</property>
+				<table>
+					<independentVar lookup="row">fcs/flap-pos-norm</independentVar>
+					<tableData>
+						0.000	0.000
+						0.143	0.106
+						0.286	0.606
+						0.429	1.065
+						1.000	1.677
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Lift_speedbrake">
+			<description>Delta Lift due to speedbrake</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>fcs/speedbrake-pos-norm</property>
+				<value>-0.1</value>
+			</product>
+		</function>
+	
+	</axis>
+	
+	<axis name="DRAG">
+		
+		<function name="aero/force/Drag_minimum">
+			<description>Minimum drag</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<value> 0.0251 </value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_alpha">
+			<description>Drag due to alpha</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<table>
+					<independentVar lookup="row">aero/alpha-rad</independentVar>
+					<tableData>
+						-1.57  1.4081
+						-0.17  0.0163
+						 0.00  0.0000
+						 0.17  0.0163
+						 1.57  1.4081
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_induced">
+			<description>Induced drag</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/cl-squared</property>
+				<property>aero/function/kCDge</property>
+				<value>0.0348</value> <!-- see src/aerodynamic_calc.ods, Page Induced Drag Factor -->
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_mach">
+			<description>Drag due to mach</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<table>
+					<independentVar lookup="row">velocities/mach</independentVar>
+					<tableData>
+						0.00  0.000
+						0.10  0.000
+						0.79  0.002
+						1.10  0.023
+						1.80  0.015
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_flap">
+			<description>Drag due to flaps</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>fcs/flap-pos-deg</property>
+				<value> 0.0019 </value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_gear">
+			<description>Drag due to gear</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>gear/gear-pos-norm</property>
+				<value>0.0175</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_speedbrake">
+			<description>Drag due to speedbrakes</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>fcs/speedbrake-pos-norm</property>
+				<value>0.0275</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_beta">
+			<description>Drag due to sideslip</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<table>
+					<independentVar lookup="row">aero/beta-rad</independentVar>
+					<tableData>
+						-1.57    1.2300
+						-0.26    0.0500
+						 0.00    0.0000
+						 0.26    0.0500
+						 1.57    1.2300
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Drag_pitch_control">
+			<description>Drag due to pitch control deflection</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<abs><property>fcs/pitch-pos-geared</property></abs>
+				<value>0.02</value>
+			</product>
+		</function>
+	
+	</axis>
+	
+	<axis name="SIDE">
+		
+		<function name="aero/force/Side_beta">
+			<description>Side force due to beta</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/beta-rad</property>
+				<value>-0.3405</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Side_roll_rate">
+			<description>Side force due to roll rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/p-aero-rad_sec</property>
+				<table>
+					<independentVar lookup="row">aero/Re</independentVar>
+					<tableData>
+						22199090  0.2426
+						24418998  0.0243
+						33298632  0.0108
+						44151148  0.0061
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/force/Side_yaw_rate">
+			<description>Side force due to yaw rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/r-aero-rad_sec</property>
+				<value>0.1174</value>
+			</product>
+		</function>
+		
+		<function name="aero/force/Side_rudder">
+			<description>Side force due to rudder</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>fcs/rudder-pos-rad</property>
+				<value>0.1005</value>
+			</product>
+		</function>
+	
+	</axis>
+	
+	<axis name="ROLL">
+		
+		<function name="aero/moment/Roll_beta">
+			<description>Roll moment due to beta</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/beta-rad</property>
+				<value>-0.1</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Roll_damp">
+			<description>Roll moment due to roll rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/p-aero-rad_sec</property>
+				<value>-0.51</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Roll_yaw">
+			<description>Roll moment due to yaw rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/r-aero-rad_sec</property>
+				<value>0.2</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Roll_control">
+			<description>Roll moment due to roll control</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>fcs/roll-pos-rad</property>
+				<value>0.19</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Roll_rudder">
+			<description>Roll moment due to rudder</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>fcs/rudder-pos-rad</property>
+				<value>0.01</value>
+			</product>
+		</function>
+	
+	</axis>
+	
+	<axis name="PITCH">
+		
+		<function name="aero/moment/Pitch_propwash">
+			<description>Pitch moment due to propeller induced velocity</description>
+			<product>
+				<property>systems/propulsion/thrust-coefficient</property>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<table>
+					<independentVar lookup="row">aero/alpha-rad</independentVar>
+					<independentVar lookup="column">fcs/flap-pos-deg</independentVar>
+					<tableData>
+						       0      35
+						-0.01  0.000  0.000
+						 0.00 -0.000 -0.001
+						 0.19 -0.002 -0.005
+						 0.25  0.000  0.000
+					</tableData>
+				</table>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Pitch_alpha">
+			<description>Pitch moment due to alpha</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/cbarw-ft</property>
+				<property>aero/alpha-rad</property>
+				<value>-0.7918</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Pitch_control">
+			<description>Pitch moment due to pitch control</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/cbarw-ft</property>
+				<property>fcs/pitch-pos-geared</property>
+				<value>-2.325</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Pitch_damp">
+			<description>Pitch moment due to pitch rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/cbarw-ft</property>
+				<property>aero/ci2vel</property>
+				<property>velocities/q-aero-rad_sec</property>
+				<value>-35</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Pitch_alphadot">
+			<description>Pitch moment due to alpha rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/cbarw-ft</property>
+				<property>aero/ci2vel</property>
+				<property>aero/alphadot-rad_sec</property>
+				<value>-1.1356</value>
+			</product>
+		</function>
+	
+	</axis>
+	
+	<axis name="YAW">
+		
+		<function name="aero/moment/Yaw_beta">
+			<description>Yaw moment due to beta</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/beta-rad</property>
+				<value>0.1292</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Yaw_roll_rate">
+			<description>Yaw moment due to roll rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/r-aero-rad_sec</property>
+				<value>-0.2</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Yaw_damp">
+			<description>Yaw moment due to yaw rate</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>aero/bi2vel</property>
+				<property>velocities/r-aero-rad_sec</property>
+				<value>-0.1</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Yaw_rudder">
+			<description>Yaw moment due to rudder</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>fcs/rudder-pos-rad</property>
+				<value>0.143</value>
+			</product>
+		</function>
+		
+		<function name="aero/moment/Yaw_aileron">
+			<description>Adverse yaw</description>
+			<product>
+				<property>aero/qbar-psf</property>
+				<property>metrics/Sw-sqft</property>
+				<property>metrics/bw-ft</property>
+				<property>fcs/roll-pos-rad</property>
+				<value>0</value>
+			</product>
+		</function>
+	
+	</axis>
+
+</aerodynamics>

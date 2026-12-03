@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<PropertyList>
+
+	<sim>
+		<description>DHC-8-400 Multiplayer Passenger</description>
+		<variant-of>dhc-8-400</variant-of>
+		
+		<pilot-type type="string">Aircraft/DHC-8/Models/DH8D.xml</pilot-type>
+
+		<!-- Views -->
+		<view n="0">
+			<!-- Passenger's position. -->
+			<name>Copilot View</name>
+			<type>lookfrom</type>
+			<config>
+				<internal type="bool">true</internal>
+				<from-model type="bool">false</from-model>
+				<from-model-idx type="int">0</from-model-idx>
+				<eye-lat-deg-path>/position/latitude-deg</eye-lat-deg-path>
+				<eye-lon-deg-path>/position/longitude-deg</eye-lon-deg-path>
+				<eye-alt-ft-path>/position/altitude-ft</eye-alt-ft-path>
+				<eye-heading-deg-path>/orientation/heading-deg</eye-heading-deg-path>
+				<eye-pitch-deg-path>/orientation/pitch-deg</eye-pitch-deg-path>
+				<eye-roll-deg-path>/orientation/roll-deg</eye-roll-deg-path>
+				<!-- x/y/z == right/up/back -->
+				<x-offset-m type="double">0.4577</x-offset-m>
+				<y-offset-m type="double">2.682</y-offset-m>
+				<z-offset-m type="double">-11.4083</z-offset-m>
+				<pitch-offset-deg>-15</pitch-offset-deg>
+				<default-field-of-view-deg type="double">60.0</default-field-of-view-deg>
+			</config>
+		</view>
+		
+		<view n="100">
+			<!-- Passenger Position. -->
+			<name>Pilot View</name>
+			<type>lookfrom</type>
+			<config>
+				<internal type="bool">true</internal>
+				<from-model type="bool">false</from-model>
+				<eye-lat-deg-path>/position/latitude-deg</eye-lat-deg-path>
+				<eye-lon-deg-path>/position/longitude-deg</eye-lon-deg-path>
+				<eye-alt-ft-path>/position/altitude-ft</eye-alt-ft-path>
+				<eye-heading-deg-path>/orientation/heading-deg</eye-heading-deg-path>
+				<eye-pitch-deg-path>/orientation/pitch-deg</eye-pitch-deg-path>
+				<eye-roll-deg-path>/orientation/roll-deg</eye-roll-deg-path>
+				<!-- x/y/z == right/up/back -->
+				<x-offset-m type="double">-0.4577</x-offset-m>
+				<y-offset-m type="double">2.682</y-offset-m>
+				<z-offset-m type="double">-11.4083</z-offset-m>
+				<pitch-offset-deg>-15</pitch-offset-deg>
+				<default-field-of-view-deg type="double">60.0</default-field-of-view-deg>
+			</config>
+		</view>
+		<menubar>
+			<default>
+				<menu n="100">
+					<label>DHC-8-400 Passenger</label>
+				</menu>
+			</default>
+		</menubar>
+
+	</sim>
+</PropertyList>

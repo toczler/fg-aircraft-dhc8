@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>ALT.ac</path>
+	<params>
+		<lighting type="string">systems/electrical/outputs/pltflt-norm</lighting>
+		<qnh_hpa type="string">instrumentation/altimeter[0]/setting-hpa</qnh_hpa>
+		<qnh_inhg type="string">instrumentation/altimeter[0]/setting-inhg</qnh_inhg>
+		<alt_ft type="string">instrumentation/altimeter[0]/indicated-altitude-ft</alt_ft>
+	</params>
+
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>alt.glass</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>ALT.face</object-name>
+		<object-name>alt.needle</object-name>
+		<object-name>alt.10000.cover</object-name>
+		<object-name>alt.1000.cover</object-name>
+		<object-name>alt.10000</object-name>
+		<object-name>alt.1000</object-name>
+		<object-name>alt.100</object-name>
+		<object-name>alt.10</object-name>
+		<object-name>inhg.10</object-name>
+		<object-name>inhg.1</object-name>
+		<object-name>inhg.01</object-name>
+		<object-name>inhg.001</object-name>
+		<object-name>mb.1000</object-name>
+		<object-name>mb.100</object-name>
+		<object-name>mb.10</object-name>
+		<object-name>mb.1</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop alias="/params/lighting" />
+		</emission>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>alt.qnh.knob</object-name>
+		<property alias="/params/qnh_hpa" />
+		<center>
+			<y-m>-0.029315</y-m>
+			<z-m>-0.030025</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+			<y>  0 </y>
+			<z>  0 </z>
+		</axis>
+		<factor>5</factor>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="/params/qnh_hpa" />
+				<min>950</min>
+				<max>1050</max>
+				<factor>1</factor>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>alt.needle</object-name>
+		<property alias="/params/alt_ft" />
+		<factor>0.36</factor>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>alt.10</object-name>
+		<property alias="/params/alt_ft" />
+		<factor>0.01</factor>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>alt.100</object-name>
+		<property alias="/params/alt_ft" />
+		<factor>0.001</factor>
+		<step>100</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>alt.1000.cover</object-name>
+		<condition>
+			<less-than>
+				<property alias="/params/alt_ft" />
+				<value>1000</value>
+			</less-than>
+		</condition>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>alt.1000</object-name>
+		<property alias="/params/alt_ft" />
+		<condition>
+			<greater-than-equals>
+				<property alias="/params/alt_ft" />
+				<value>1000</value>
+			</greater-than-equals>
+		</condition>
+		<factor>0.0001</factor>
+		<step>1000</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>alt.10000.cover</object-name>
+		<condition>
+			<less-than>
+				<property alias="/params/alt_ft" />
+				<value>10000</value>
+			</less-than>
+		</condition>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>alt.10000</object-name>
+		<property alias="/params/alt_ft" />
+		<condition>
+			<greater-than-equals>
+				<property alias="/params/alt_ft" />
+				<value>10000</value>
+			</greater-than-equals>
+		</condition>
+		<factor>0.00001</factor>
+		<step>10000</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<!--QNH indication-->
+	<animation>
+		<type>textranslate</type>
+		<object-name>inhg.10</object-name>
+		<property alias="/params/qnh_inhg" />
+		<factor>0.01</factor>
+		<step>10</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>inhg.1</object-name>
+		<property alias="/params/qnh_inhg" />
+		<factor>0.1</factor>
+		<step>1</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>inhg.01</object-name>
+		<property alias="/params/qnh_inhg" />
+		<factor>1</factor>
+		<step>0.1</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>inhg.001</object-name>
+		<property alias="/params/qnh_inhg" />
+		<factor>10</factor>
+		<step>0.01</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>mb.1000</object-name>
+		<property alias="/params/qnh_hpa" />
+		<factor>0.0001</factor>
+		<step>1000</step>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>mb.100</object-name>
+		<property alias="/params/qnh_hpa" />
+		<factor>0.001</factor>
+		<step>100</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>mb.10</object-name>
+		<property alias="/params/qnh_hpa" />
+		<factor>0.01</factor>
+		<step>10</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>mb.1</object-name>
+		<property alias="/params/qnh_hpa" />
+		<factor>0.1</factor>
+		<step>1</step>
+		<axis>
+			<y>1</y>
+		</axis>
+	</animation>
+</PropertyList>

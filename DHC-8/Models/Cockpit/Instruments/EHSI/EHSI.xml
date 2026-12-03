@@ -1,0 +1,37 @@
+<PropertyList>
+
+	<path>EHSI.ac</path>
+	
+	<params>
+		<display-property type="string">systems/electrical/outputs/ehsi[0]</display-property>
+		<brightness-property type="string">instrumentation/mfd[0]/brt</brightness-property>
+	</params>
+	
+	<!--	Effects	-->
+	<effect>
+		<inherits-from>../../../Effects/interior/display-crt</inherits-from>
+		<parameters>
+			<display-enabled type="int">
+				<use alias="../../../../params/display-property" />
+			</display-enabled>
+			<brightness type="float">
+				<use alias="../../../../params/brightness-property" />
+			</brightness>
+		</parameters>
+		<object-name>EHSI.screen</object-name>
+	</effect>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>EHSI.screen</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>canvas_ehsi.showEHSI();</script>
+			</binding>
+		</action>
+	</animation>
+    
+</PropertyList>

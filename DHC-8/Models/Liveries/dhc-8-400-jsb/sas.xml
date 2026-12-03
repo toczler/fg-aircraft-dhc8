@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:	https://www.jetphotos.com/photo/6112344
+			https://www.jetphotos.com/photo/6035589
+			https://www.jetphotos.com/photo/8568870	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Scandinavian Commuter (SAS) (LN-RDA)</name>
+				<texture>Liveries/dhc-8-400-jsb/sas.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">LN-RDA</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

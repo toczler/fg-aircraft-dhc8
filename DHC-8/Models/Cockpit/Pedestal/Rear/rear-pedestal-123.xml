@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>rear-pedestal-123.ac</path>
+	<!--Panel illumination-->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>pedestalrear.100.lit</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>pedestalrear.100.lit</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop>systems/electrical/outputs/center-panel-norm</factor-prop>
+		</emission>
+	</animation>
+
+	<!--	Shared Trim Panel	-->
+	<model>
+		<path>trimpanel.xml</path>
+		<offsets>
+			<x-m>0.139</x-m>
+		</offsets>
+	</model>
+	<!--	Collins Radios	-->
+	<model>
+		<overlay>
+			<params>
+				<power_btn>instrumentation/adf[0]/power-btn</power_btn>
+				<volts>systems/electrical/outputs/adf[0]</volts>
+				<frq_active>instrumentation/adf[0]/frequencies/selected-khz</frq_active>
+				<frq_standby>instrumentation/adf[0]/frequencies/standby-khz</frq_standby>
+				<xfrmem_btn>instrumentation/adf[0]/xfrmem</xfrmem_btn>
+			</params>
+		</overlay>
+		<path>../../Instruments/Collins_Radio/collins_adf.xml</path>
+		<offsets>
+			<x-m> -0.120951 </x-m>
+			<y-m> -0.11  </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<overlay>
+			<params>
+				<power_btn>instrumentation/adf[1]/power-btn</power_btn>
+				<volts>systems/electrical/outputs/adf[1]</volts>
+				<frq_active>instrumentation/adf[1]/frequencies/selected-khz</frq_active>
+				<frq_standby>instrumentation/adf[1]/frequencies/standby-khz</frq_standby>
+				<xfrmem_btn>instrumentation/adf[1]/xfrmem</xfrmem_btn>
+			</params>
+		</overlay>
+		<path>../../Instruments/Collins_Radio/collins_adf.xml</path>
+		<offsets>
+			<x-m> -0.120951 </x-m>
+			<y-m>  0.11  </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+	
+	<model>
+		<overlay>
+			<params>
+				<power_btn>instrumentation/comm[0]/power-btn</power_btn>
+				<volts>systems/electrical/outputs/comm[0]</volts>
+				<frq_active>instrumentation/comm[0]/frequencies/selected-mhz</frq_active>
+				<frq_standby>instrumentation/comm[0]/frequencies/standby-mhz</frq_standby>
+				<xfrmem_btn>instrumentation/comm[0]/xfrmem</xfrmem_btn>
+				<ptt>instrumentation/comm[0]/ptt</ptt>
+			</params>
+		</overlay>
+		<path>../../Instruments/Collins_Radio/collins_comm.xml</path>
+		<offsets>
+			<x-m> -0.120951 </x-m>
+			<y-m> -0.175 </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<overlay>
+			<params>
+				<power_btn>instrumentation/comm[1]/power-btn</power_btn>
+				<volts>systems/electrical/outputs/comm[1]</volts>
+				<frq_active>instrumentation/comm[1]/frequencies/selected-mhz</frq_active>
+				<frq_standby>instrumentation/comm[1]/frequencies/standby-mhz</frq_standby>
+				<xfrmem_btn>instrumentation/comm[1]/xfrmem</xfrmem_btn>
+				<ptt>instrumentation/comm[1]/ptt</ptt>
+			</params>
+		</overlay>
+		<path>../../Instruments/Collins_Radio/collins_comm.xml</path>
+		<offsets>
+			<x-m> -0.120951 </x-m>
+			<y-m>  0.175 </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+	
+	<model>
+		<path>../../Instruments/Collins_Radio/collins_xpdr.xml</path>
+		<offsets>
+			<x-m> -0.063 </x-m>
+			<y-m> -0.035 </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+
+	<model>
+		<path>../../Instruments/Collins_Radio/collins_tcas.xml</path>
+		<offsets>
+			<x-m> -0.063 </x-m>
+			<y-m>  0.035 </y-m>
+			<z-m> -0.005 </z-m>
+		</offsets>
+	</model>
+
+	<model>
+		<path>../../Instruments/ACP/acp.xml</path>
+		<offsets>
+			<x-m>-0.047438</x-m>
+			<y-m>-0.1465</y-m>
+			<z-m>0.0</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>../../Instruments/ACP/acp.xml</path>
+		<offsets>
+			<x-m>-0.047438</x-m>
+			<y-m> 0.1465</y-m>
+			<z-m>0.0</z-m>
+		</offsets>
+	</model>
+
+</PropertyList>

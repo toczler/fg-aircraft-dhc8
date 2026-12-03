@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<!--
+	############################################################################################
+	original Flybe - special livery (G-JECY) by Sven Seipp D-SVEN
+	updated to new paintkit by Bea Wolf D-ECHO
+	References:
+		https://www.planespotters.net/photo/1018345/g-jecy-flybe-bombardier-dhc-8-402q-dash-8
+		https://www.jetphotos.com/photo/8492648
+		https://live.staticflickr.com/5821/19917615933_5d57a1bcc2.jpg
+	############################################################################################
+	
+	Notes by D-SVEN:
+	You'll probably notice that the registration G-JECY is the same as in Brussels Airlines livery. This is because flybe repainted all some Q400s they leased to Brussles Airlines in those crazy deep colors. So they did with G-JECY, 	so don't call the airline to say that there are multiple G-JECYs in the air :)
+	Also they started a campaign to popularize some of their destonations: "Sprirt of xy", which you can see on the pilots side of the fuselage.
+-->
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Flybe (special livery) G-JECY</name>
+				<texture>Liveries/dhc-8-400-jsb/bee-GJECY.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">G-JECY</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+
+

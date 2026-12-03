@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--based on https://www.airicelandconnect.com/information/about-air-iceland-connect/our-fleet-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Iceland Connect (TF-FXI)</name>
+				<texture>Liveries/dhc-8-200-jsb/fxi.png</texture>
+				<callsign type="string">TF-FXI</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

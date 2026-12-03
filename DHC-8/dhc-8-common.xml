@@ -1,0 +1,678 @@
+<?xml version="1.0"?>
+<PropertyList>
+	<sim>
+		<author>Alex Park (MaverickAlex), Florian K, Bea Wolf (D-ECHO), Joshua Davidson (Octal450), Sven Seipp (D-SVEN), Thalass (C-THAL), legoboyvdlp, rjrm, Andreas Spiekermann, icalder</author>
+		<authors>
+			<author n="0">
+				<name>Alex Park</name>
+				<nick>MaverickAlex</nick>
+			</author>
+			<author n="1">
+				<name>Florian K</name>
+			</author>
+			<author n="2">
+				<name>Bea Wolf</name>
+				<nick>D-ECHO</nick>
+			</author>
+			<author n="3">
+				<name>Joshua Davidson</name>
+				<nick>Octal450</nick>
+			</author>
+			<author n="4">
+				<name>Sven Seipp</name>
+				<nick>D-SVEN</nick>
+			</author>
+			<author n="5">
+				<name>Thalass</name>
+				<nick>C-THAL</nick>
+			</author>
+			<author n="6">
+				<name>Jonathan Redpath</name>
+				<nick>legoboyvdlp</nick>
+			</author>
+			<author n="7">
+				<name>rjrm</name>
+			</author>
+			<author n="8">
+				<name>Andreas Spiekermann</name>
+			</author>
+			<author n="9">
+				<name>icalder</name>
+			</author>
+			<author n="10">
+				<name>Kamoro</name>
+				<description>FDM work</description>
+			</author>
+		</authors>
+		<maintainers>
+			<maintainer n="0">
+				<name>Bea Wolf</name>
+				<nick>D-ECHO</nick>
+				<email>theecho@t-online.de</email>
+			</maintainer>
+		</maintainers >
+		<urls>
+			<home-page>https://wiki.flightgear.org/De_Havilland_Canada_DHC-8</home-page>
+			<support>http://forum.flightgear.org</support>
+			<wikipedia>https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8</wikipedia>
+			<code-repository>https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/</code-repository>
+		</urls>
+		<fuel-fraction>0.5</fuel-fraction>
+		
+		<status>beta</status>
+		
+		<rating>
+			<FDM type="int">2</FDM>
+			<systems type="int">4</systems>
+			<cockpit type="int">3</cockpit><!--thanks to FlorianK!!-->
+			<model type="int">4</model><!--thanks to FlorianK!!-->
+		</rating>
+		
+		<tags>
+			<tag>transport</tag>
+			<tag>bombardier</tag>
+			<tag>1980s</tag>
+			<tag>1990s</tag>
+			<tag>2000s</tag>
+			<tag>2010s</tag>
+			<tag>ifr</tag>
+			<tag>retractable-gear</tag>
+			<tag>glass-cockpit</tag>
+			<tag>pressurised</tag>
+			<tag>turboprop</tag>
+			<tag>2-engine</tag>
+		</tags>
+		
+		<menubar>
+			<default>
+				<menu n="10">
+					<!--	Name is set by the individual -set.xml	-->
+					<enabled type="bool">true</enabled>
+					<item n="0">
+						<label>Autostart</label>
+						<binding>
+							<command>nasal</command>
+							<script>autochecklist.complete_checklists("startup");</script>
+						</binding>
+					</item>                   
+					<item n="1">
+						<label>Select Livery</label>
+						<binding>
+							<command>nasal</command>
+							<script>aircraft.livery.dialog.toggle()</script>
+						</binding>
+					</item>
+					<item n="2">
+						<label>Pushback</label>
+						<name>pushback</name>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>autopush</dialog-name>
+						</binding>
+					</item>
+					<item n="3">
+						<label>Ground Services</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>groundservices</dialog-name>
+						</binding>
+					</item>
+					<!--item n="4">
+						<label>Fuel and Payload</label>
+						<binding>
+							<command>nasal</command>
+							<script>dialogs.FuelPayloadClass.open()</script>
+						</binding>
+					</item-->
+					<!--	5 reserved for System Failures dialog	-->
+				</menu>
+			</default>
+		</menubar>
+		
+		<model>
+			<autopush include="Systems/autopush-config.xml"/>
+			<start-idling type="bool">0</start-idling>
+			<rendering>
+				<reflection-type type="int">1</reflection-type>
+				<reflection-dynamic type="int">1</reflection-dynamic>
+				<reflection-correction type="float">-0.3</reflection-correction>
+				<reflection-fresnel type="float">0.0</reflection-fresnel>
+				<reflection-fresnel-factor type="float">0.7</reflection-fresnel-factor>
+				<reflection-rainbow type="float">0.0</reflection-rainbow>
+				<reflection-noise type="float">0.00</reflection-noise>
+				<ambient-correction type="float">0.2</ambient-correction>
+			</rendering>
+			<open-cabin-doors type="bool">1</open-cabin-doors>
+			<pushback>
+				<position-norm type="float">0</position-norm>
+				<kp type="float">250</kp>
+				<ki type="float">0</ki>
+				<kd type="float">0</kd>
+			</pushback>
+		</model>
+		
+		<flaps>
+			<setting>0.0  </setting> <!--  0 deg -->
+			<setting>0.143</setting> <!--  5 deg -->
+			<setting>0.286</setting> <!-- 10 deg -->
+			<setting>0.429</setting> <!-- 15 deg -->
+			<setting>1.0  </setting> <!-- 35 deg -->
+		</flaps>
+		
+		<virtual-cockpit>true</virtual-cockpit>
+		<allow-toggle-cockpit>true</allow-toggle-cockpit>
+		
+		<help>
+			<key>
+				<name>w</name>
+				<desc>Walk forward</desc>
+			</key>
+			<key>
+				<name>Del</name>
+				<desc>Toggle Thrust Reversers</desc>
+			</key>
+			<key>
+				<name>m</name>
+				<desc>Conditions Levers forward</desc>
+			</key>
+			<key>
+				<name>M</name>
+				<desc>Conditions Levers backward</desc>
+			</key>
+			<title>De Havilland Canada DHC-8-400</title>
+			<line>take off speed with flaps 15% = 87knts @ 30000lb</line>
+			<line>landing speed with 15% flaps = 110knots @ 30000lb</line>
+		</help>
+		
+		<yokes-visible type="bool">1</yokes-visible>
+		
+		<systems>
+			<electrical>
+				<path/>
+			</electrical>
+			<autopilot n="0">
+				<path>Systems/it-autoflight.xml</path>
+			</autopilot>
+			<autopilot n="1">
+				<name>Gear AGL FT</name>
+				<path>Systems/gear-agl-ft.xml</path>
+			</autopilot>
+			<property-rule n="100">
+				<name>Primary Flight Display</name>
+				<path>Systems/pfd.xml</path>
+			</property-rule>
+			<property-rule n="101">
+				<name>Multi-Function Flight Display</name>
+				<path>Systems/MFD.xml</path>
+			</property-rule>
+			<property-rule n="102">
+				<name>Model</name>
+				<path>Systems/model.xml</path>
+			</property-rule>
+			<property-rule n="103">
+				<name>Sensors</name>
+				<path>Systems/sensors.xml</path>
+			</property-rule>
+			<property-rule n="104">
+				<name>Electrical System (Common)</name>
+				<path>Systems/electrical.xml</path>
+			</property-rule>
+		</systems>
+		
+		<chase-distance-m>-60</chase-distance-m>
+		
+		<aircraft-data>
+			<path>/fdm/jsbsim/inertia/pointmass-weight-lbs[0]</path>
+			<path>/fdm/jsbsim/inertia/pointmass-weight-lbs[1]</path>
+			<path>/fdm/jsbsim/inertia/pointmass-weight-lbs[2]</path>
+			<path>/fdm/jsbsim/inertia/pointmass-weight-lbs[3]</path>
+			<path>/sim/model/autopush/route/show</path>
+			<path>/sim/model/autopush/route/show-wingtip</path>
+		</aircraft-data>
+	</sim>
+	
+	<fdm>
+		<jsbsim>
+			<external_reactions>
+				<tractor>
+					<magnitude alias="/sim/model/autopush/force-lbf"/>
+					<x alias="/sim/model/autopush/force-x"/>
+					<y alias="/sim/model/autopush/force-y"/>
+					<z alias="/sim/model/autopush/force-z"/>
+				</tractor>
+			</external_reactions>
+		</jsbsim>
+	</fdm>
+	
+	<systems>
+		<electrical>
+			<DC>
+				<lessential-bus>
+					<volts type="double">0.0</volts>
+				</lessential-bus>
+			</DC>
+			<lighting>
+				<landing-light type="bool">0</landing-light>
+				<logo-light type="bool">0</logo-light>
+			</lighting>
+			<volts type="float">0</volts>
+		</electrical>
+	</systems>
+	
+	<it-autoflight>
+		<config>
+			<roll>
+				<kp-low>0.05</kp-low> <!-- Kp at low speed -->
+				<kp-high>0.01</kp-high> <!-- Kp at high speed -->
+				<ti>1.0</ti>
+				<td>0.0001</td>
+			</roll>
+			<pitch>
+				<kp-low>-0.05</kp-low> <!-- Kp at low speed -->
+				<kp-high>-0.01</kp-high> <!-- Kp at high speed -->
+				<ti>0.5</ti>
+				<td>0.001</td>
+			</pitch>
+			<cmd>
+				<alt>-5</alt>
+				<flch-accel>1.5</flch-accel>
+				<roll>1.6</roll>
+			</cmd>
+			<autoland> 
+				<pitch-kp>0.0051</pitch-kp>
+				<yaw-kp>-0.05</yaw-kp>
+			</autoland>
+			<rollout>
+				<roll-kp>-0.1</roll-kp>
+				<pitch-nose>0.1</pitch-nose>
+				<pitch-rate>-1.5</pitch-rate>
+				<yaw-kp>-0.02</yaw-kp>
+			</rollout>
+		</config>
+		<settings>
+			<nav-source type="string">NAV1</nav-source>
+		
+			<accel-ft type="double">1000</accel-ft> <!-- Acceleration AGL when T/O CLB changes to SPD CLB, 0 to disable -->
+			<auto-bank-limit-calc type="bool">1</auto-bank-limit-calc> <!-- Disable to add a custom auto bank limit schedule -->
+			<auto-system-reset type="bool">1</auto-system-reset> <!-- Automatically reset the system after landing -->
+			<autoland-without-ap type="bool">0</autoland-without-ap> <!-- Engage autoland guidance even if the AP is off CUSTOM -->
+			<autothrottle-max type="double">0.95</autothrottle-max> <!-- Thrust max limit normalized -->
+			<autothrottle-min type="double">0.02</autothrottle-min> <!-- Thrust low limit normalized -->
+			<bank-max-deg type="double">25</bank-max-deg> <!-- Maximum bank limit -->
+			<custom-fma type="bool">0</custom-fma> <!-- Call functions when modes change for a custom FMA to be implemented --> 
+			<disable-final type="bool">0</disable-final> <!-- Disable the Final Controllers for custom FCS integration -->
+			<elevator-in-trim type="double">0.01</elevator-in-trim> <!-- Normalized elevator to stop trimming -->
+			<elevator-out-of-trim type="double">0.02</elevator-out-of-trim> <!-- Normalized elevator to start trimming -->
+			<fd-starts-on type="bool">1</fd-starts-on> <!-- Enable/Disable Flight Director being on by default -->
+		<!-- ref. 	https://www.smartcockpit.com/my-aircraft/bombardier-dash-8-200-300/ (Dash8-200-300-Automatic_Flight.pdf, p. 24) -->
+			<fd-takeoff-deg type="double">9.0</fd-takeoff-deg> <!-- Adjust Flight Director pitch bar in T/O CLB on ground --> 
+			<ground-mode-select type="bool">0</ground-mode-select> <!-- Allow modes to be selected when on ground -->
+			<hdg-hld-separate type="bool">0</hdg-hld-separate> <!-- Separates HDG HLD mode from HDG SEL mode -->
+			<land-enable type="bool">0</land-enable> <!-- Enable/Disable Autoland; CUSTOM -->
+			<land-flap type="double">0.7</land-flap> <!-- Minimum Flap used for landing -->
+			<lnav-ft type="double">50</lnav-ft> <!-- AGL when LNAV becomes active if armed -->
+			<max-kts type="int">380</max-kts> <!-- Maxmimum target airspeed in knots -->
+			<max-mach type="double">0.9</max-mach> <!-- Maxmimum target mach number -->
+			<retard-enable type="bool">0</retard-enable> <!-- AGL to enter Thrust Retard mode CUSTOM -->
+			<retard-ft type="double">50</retard-ft> <!-- Enable Thrust Retard mode -->
+			<stall-aoa-deg type="double">15</stall-aoa-deg> <!-- Angle of attack where AP trips off -->
+			<takeoff-hdg-cap type="double">5</takeoff-hdg-cap> <!-- Maximum bank to capture current hdg in T/O mode -->
+			<toga-spd type="double">141</toga-spd> <!-- V2 + 10kts CUSTOM-->
+			<use-controls-engines type="bool">1</use-controls-engines> <!-- Use /controls/engines properties -->
+			<use-controls-flight type="bool">1</use-controls-flight> <!-- Use /controls/flight properties -->
+		</settings>
+		<input>
+			<yd>0</yd>
+		</input>
+		<output>
+			<ap1>0</ap1>
+			<ap2>0</ap2>
+			<lat>0</lat>
+		</output>
+	</it-autoflight>	
+	
+	<controls>
+		<APU>
+			<master type="bool">0</master>
+			<start type="bool">0</start>
+			<generator type="bool">0</generator>
+			<bleedair type="bool">0</bleedair>
+			<selftest type="float">0</selftest>
+		</APU>
+		<electric>
+			<battery-switch type="bool">1</battery-switch>
+			<avionics-switch type="bool">1</avionics-switch>
+			<external-power type="bool">1</external-power>
+			<engine n="0">
+				<generator>false</generator>
+			</engine>
+			<engine n="1">
+				<generator>false</generator>
+			</engine>
+			<wipers>
+				<switch type="bool">0</switch>
+				<position-norm type="double">0</position-norm>
+			</wipers>
+			<left-aux-pump type="bool">0</left-aux-pump>
+			<right-aux-pump type="bool">0</right-aux-pump>
+			<power-source>1</power-source>
+			<autostart type="bool">0</autostart>
+		</electric>
+		<engines>
+			<internal-engine-starter type="int">0</internal-engine-starter>
+			<internal-engine-starter-selector type="int">0</internal-engine-starter-selector>
+			<throttle-lock type="double">0</throttle-lock>
+			<throttle-lock-position type="double">0</throttle-lock-position>
+			<internal-engine-starter>0</internal-engine-starter>
+			<fire-test type="bool">0</fire-test>
+			<engine n="0">
+				<condition-lever-state type="double">0</condition-lever-state>
+				<condition-lever-set type="double">0.0</condition-lever-set>
+				<condition-lever-pos type="double">0</condition-lever-pos>
+				<cutoff type="bool">true</cutoff>
+				<cutoff-cmd type="bool">true</cutoff-cmd>
+				<condition type="double">0</condition>
+				<mixture>0</mixture>
+				<propeller-pitch>0</propeller-pitch>
+				<throttle-fwd type="double">0</throttle-fwd>
+				<throttle-int type="double">0</throttle-int>
+				<throttle-rvrs type="double">0</throttle-rvrs>
+				<reverser-position type="double">0</reverser-position>
+				<ignition-switch type="int">0</ignition-switch>
+			</engine>
+			<engine n="1">
+				<condition-lever-state type="double">0</condition-lever-state>
+				<condition-lever-set type="double">0.0</condition-lever-set>
+				<condition-lever-pos type="double">0</condition-lever-pos>
+				<cutoff type="bool">true</cutoff>
+				<cutoff-cmd type="bool">true</cutoff-cmd>
+				<condition type="double">0</condition>
+				<mixture>0</mixture>
+				<propeller-pitch>0</propeller-pitch>
+				<throttle-fwd type="double">0</throttle-fwd>
+				<throttle-int type="double">0</throttle-int>
+				<throttle-rvrs type="double">0</throttle-rvrs>
+				<reverser-position type="double">0</reverser-position>
+				<ignition-switch type="int">0</ignition-switch>
+			</engine>
+		</engines>
+		<flight>
+			<spoilers type="float">0</spoilers>
+			<spoilers-int type="float">0</spoilers-int>
+			<flaps-int type="float">0</flaps-int>
+			<elevator-int type="float">0</elevator-int>
+			<rudder-int type="float">0</rudder-int>
+		</flight>
+		<gear>
+			<nose-steering-int type="double">0</nose-steering-int>
+			<gear-down-int type="float">1</gear-down-int>
+			<jacks>0</jacks>
+			<brake-parking>1</brake-parking>
+			<brake-parking-position>1</brake-parking-position>
+			<steering type="bool">0</steering>
+			<tiller-cmd-norm type="float">0</tiller-cmd-norm>
+			<tiller-enabled type="int">0</tiller-enabled>
+			<tiller-disabled type="int">0</tiller-disabled>
+		</gear>
+		<lighting>
+			<instrument-lights>1</instrument-lights>
+			<strobe>1</strobe>
+			<beacon>1</beacon>
+			<landing-lights>1</landing-lights>
+			<nav-lights>1</nav-lights>
+			<pfd-norm>1</pfd-norm>
+			<panel>
+				<glareshield type="double">0</glareshield>
+				<overhead type="double">0</overhead>
+				<engine type="double">0</engine>
+				<center type="double">0</center>
+			</panel>
+			<panel-lights type="bool">0</panel-lights>
+		</lighting>
+		<panel>
+			<annun-dim type="int">0</annun-dim>
+			<cautiontest type="bool">0</cautiontest>
+		</panel>
+	</controls>
+	
+	<consumables>
+		<fuel>
+			<tank n="0">
+				<name>Left Tank</name>
+			</tank>
+			<tank n="1">
+				<name>Right Tank</name>
+			</tank>
+		</fuel>
+	</consumables>
+	
+	<instrumentation>
+		<altimeter>
+			<millibars type="double">0</millibars>
+		</altimeter>
+		<adf n="0">
+			<frequencies>
+				<standby-1khz type="float">0</standby-1khz>
+				<standby-10khz type="float">0</standby-10khz>
+			</frequencies>
+		</adf>
+		<adf n="1">
+			<frequencies>
+				<standby-1khz type="float">0</standby-1khz>
+				<standby-10khz type="float">0</standby-10khz>
+			</frequencies>
+		</adf>
+		<aoa n="0">
+			<serviceable type="bool">1</serviceable>
+		</aoa>
+		<aoa n="1">
+			<serviceable type="bool">1</serviceable>
+		</aoa>
+		<comm n="0">
+			<serviceable type="bool">1</serviceable>
+		</comm>
+		<comm n="1">
+			<serviceable type="bool">1</serviceable>
+		</comm>
+		<elt>
+			<on type="bool">0</on>
+			<armed type="bool">1</armed>
+			<test type="bool">0</test>
+		</elt>
+		<eng-gauge>
+			<itt n="0" type="double">0</itt>
+			<itt n="1" type="double">0</itt>
+			<torque n="0" alias="/engines/engine/torque-ftlb"/>
+			<torque n="1" alias="/engines/engine[1]/torque-ftlb"/>
+			<prop n="0" alias="/engines/engine/thruster/rpm"/>
+			<prop n="1" alias="/engines/engine[1]/thruster/rpm"/>
+			<turbine n="0" alias="/engines/engine/n1"/>
+			<turbine n="1" alias="/engines/engine[1]/n1"/>
+			<fuel-pph n="0" type="double">0</fuel-pph>
+			<fuel-pph n="1" type="double">0</fuel-pph>
+			<oil-psi-norm n="0" type="double">0</oil-psi-norm>
+			<oil-psi-norm n="1" type="double">0</oil-psi-norm>
+			<oil-temp-norm n="0" type="double">0</oil-temp-norm>
+			<oil-temp-norm n="1" type="double">0</oil-temp-norm>
+		</eng-gauge>
+		<flightrcdr>
+			<gndtest type="bool">0</gndtest>
+		</flightrcdr>
+		<fms n="0">
+			<serviceable type="bool">1</serviceable>
+		</fms>
+		<fms n="1">
+			<serviceable type="bool">1</serviceable>
+		</fms>
+		<ifc n="0">
+			<serviceable type="bool">1</serviceable>
+		</ifc>
+		<ifc n="1">
+			<serviceable type="bool">1</serviceable>
+		</ifc>
+		<nav n="0">
+			<serviceable type="bool">1</serviceable>
+		</nav>
+		<nav n="1">
+			<serviceable type="bool">1</serviceable>
+		</nav>
+		<transponder>
+			<inputs>
+				<knob-mode type="int">5</knob-mode>
+				<serviceable type="bool">true</serviceable>
+			</inputs>
+		</transponder>
+		<warning-systems>
+			<to-flap type="bool">0</to-flap>  <!-- 0 = NORM, 1 = 0 DEG T/O FLAP -->
+		</warning-systems>
+	</instrumentation>
+	<engines>
+		<APU>
+			<rpm type="double">0</rpm>
+			<running type="bool">0</running>
+			<plugged type="bool">0</plugged>
+		</APU>
+		<engine n="0">
+			<running>0</running>
+			<rpm alias="/engines/engine[0]/thruster/rpm" />
+			<fuel-flow_pph type="float">0</fuel-flow_pph>
+			<oil-pressure-psi-actual type="double">0</oil-pressure-psi-actual>
+			<n2 type="double">0</n2>
+			<thruster>
+				<torque type="double">0</torque>
+			</thruster>
+			<reversed type="bool">0</reversed>
+		</engine>
+		<engine n="1">
+			<running>0</running>
+			<rpm alias="/engines/engine[1]/thruster/rpm" />
+			<fuel-flow_pph type="float">0</fuel-flow_pph>
+			<oil-pressure-psi-actual type="double">0</oil-pressure-psi-actual>
+			<n2 type="double">0</n2>
+			<thruster>
+				<torque type="double">0</torque>
+			</thruster>
+			<reversed type="bool">0</reversed>
+		</engine>
+	</engines>
+	
+	<fcs>
+		<throttle-cmd-norm n="0" type="double">0</throttle-cmd-norm>
+		<throttle-cmd-norm n="1" type="double">0</throttle-cmd-norm>
+	</fcs>
+	
+	<input>
+		<keyboard>
+			<key n="113">
+				<name>q</name>
+				<desc>Disengage Autopilot</desc>
+				<repeatable type="bool">true</repeatable>
+				<binding>
+					<command>property-assign</command>
+					<property>it-autoflight/input/ap1</property>
+				<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>it-autoflight/input/ap2</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>/controls/autopilot/disengage-pressed</property>
+					<value>1</value>
+				</binding>
+				<mod-up>
+					<binding>
+						<command>property-assign</command>
+						<property>/controls/autopilot/disengage-pressed</property>
+						<value>0</value>
+					</binding>
+				</mod-up>
+			</key>
+			<key n="127">
+				<name>Delete</name>
+				<desc>Toggle Reversers</desc>
+				<binding>
+					<condition>
+						<equals>
+							<property>controls/engines/engine[0]/throttle</property>
+							<value>0</value>
+						</equals>
+					</condition>
+					<command>property-toggle</command>
+					<property>controls/engines/engine[0]/reverser</property>
+				</binding>
+				<binding>
+					<condition>
+						<equals>
+							<property>controls/engines/engine[1]/throttle</property>
+							<value>0</value>
+						</equals>
+					</condition>
+					<command>property-toggle</command>
+					<property>controls/engines/engine[1]/reverser</property>
+				</binding>
+			</key>
+			<key n="119">
+				<name>w</name>
+				<desc>Walk Forward (Cabin and Copilot Views)</desc>
+				<repeatable>1</repeatable>
+				<binding>
+					<command>nasal</command>
+					<script>walk.walk_about( 0.1 );</script>
+				</binding>
+			</key>
+		</keyboard>
+	</input>
+	
+	<dhc-8>
+		<const>
+			<JETA_LBGAL type="double">6.7898</JETA_LBGAL>
+		</const>
+		<popups-enabled type="bool">1</popups-enabled>
+	</dhc-8>
+	
+	<nasal>
+		<global>
+			<file>Nasal/global.canvas.nas</file>
+		</global>
+		<autochecklist>
+			<file>Aircraft/Generic/autochecklist.nas</file>
+		</autochecklist>
+		<!--dialogs>
+			<file>gui/dialogs/fuelpayload.nas</file>
+		</dialogs-->
+		<itaf>
+			<file>Nasal/it-autoflight.nas</file>
+		</itaf>
+		<dhc_8>
+			<file>Nasal/common.nas</file>
+			<file>Aircraft/Generic/limits.nas</file>
+			<file>Models/Cockpit/Glareshield/callsign_placard.nas</file>
+			<file>Nasal/apu.nas</file>
+		</dhc_8>
+		<walk>
+			<file>Nasal/walk.nas</file>
+		</walk>
+		<davtron_m811>
+			<file>Models/Cockpit/Instruments/M811/M811.nas</file>
+		</davtron_m811>
+		<dhc_8_multiplayer>
+			<file>Nasal/multiplayer.nas</file>
+			<file>Nasal/multiplayer_local.nas</file>
+		</dhc_8_multiplayer>
+		<autopush>
+			<file>Nasal/Autopush/autopush.nas</file>
+		</autopush>
+		<autopush_driver>
+			<file>Nasal/Autopush/driver.nas</file>
+		</autopush_driver>
+		<dynarr>
+			<file>Nasal/Autopush/dynarr.nas</file>
+		</dynarr>
+		<autopush_route>
+			<file>Nasal/Autopush/route.nas</file>
+		</autopush_route>
+	</nasal>
+</PropertyList>

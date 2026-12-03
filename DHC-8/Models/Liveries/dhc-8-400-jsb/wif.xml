@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+
+<!--
+	############################################################################################
+	original Wideroe livery by Sven Seipp D-SVEN
+	updated to new paintkit by Bea Wolf D-ECHO
+	updated to new Wideroe livery (2023) by Bea Wolf D-ECHO
+	References:
+		https://www.jetphotos.com/photo/11288327
+		https://www.jetphotos.com/photo/11302774
+		https://www.wideroe.no/content/dam/wideroe/wideroe-content/wideroe-brand/komfort-om-bord/q400.jpeg
+	############################################################################################
+-->
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Wideroe (LN-WDH)</name>
+				<texture>Liveries/dhc-8-400-jsb/wif.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">LN-WDH</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

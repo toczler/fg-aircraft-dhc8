@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PropertyList>
+	<path>sidepanel.copilot.ac</path>
+	<animation>
+		<type>material</type>
+		<object-name>copilot.lighted</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop>systems/electrical/outputs/copflt-norm</factor-prop>
+		</emission>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>copflt.knob</object-name>
+		<property>controls/lighting/panel/cop-flt</property>
+		<factor>-250</factor>
+		<center>
+			<x-m>0.010353</x-m>
+			<y-m>0.028218 </y-m>
+		</center>
+		<axis>
+			<x> 0 </x>
+			<y> 0 </y>
+			<z> 1 </z>
+		</axis>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/lighting/panel/cop-flt</property>
+				<factor>0.05</factor>
+				<min>0</min>
+				<max>1</max>
+				<wrap>false</wrap>
+			</binding>
+		</action>
+	</animation>
+</PropertyList>

@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>                                                                                                                                                                                                      
+<PropertyList>                                                                                                                                                                                                                              
+	<path>frontpedestal.ac</path>
+	
+	<!--	#########	-->
+	<!--	 EFFECTS 	-->
+	<!--	#########	-->
+	<effect>                                                                                                                                                                                                                            
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>propctrl.cover.1</object-name>
+		<object-name>propctrl.cover.2</object-name>
+		<object-name>pedestal.front.panels.lit</object-name>
+		<object-name>engine.mtop_discrete.lit</object-name>
+		<object-name>engine.mcl.lit</object-name>
+		<object-name>engine.mct.lit</object-name>
+		<object-name>com1.xfer.lit</object-name>
+	</effect>
+	<!--	########	-->
+	<!--	 MODELS 	-->
+	<!--	########	-->
+	<model>
+		<path>../../Instruments/FMS/FMS.xml</path>
+		<offsets>
+			<x-m> -0.04  </x-m>
+			<y-m> -0.153 </y-m>
+			<z-m>  0.0   </z-m>
+			<heading-deg> 90 </heading-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>../../Instruments/FMS/FMS.xml</path>
+		<offsets>
+			<x-m> -0.04  </x-m>
+			<y-m>  0.153 </y-m>
+			<z-m>  0.0   </z-m>
+			<heading-deg> 90 </heading-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>../../Instruments/Collins_Radio/collins_nav.xml</path>
+		<overlay>
+			<params>
+				<lighting_norm type="string">systems/electrical/outputs/center-panel-norm</lighting_norm>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>   0.03   </x-m>
+			<y-m>   0.028   </y-m>
+			<z-m>  -0.00185 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<overlay>
+			<params>
+				<tfc>instrumentation/efis[0]/inputs/tfc</tfc>
+				<centered>instrumentation/efis[0]/inputs/nd-centered</centered>
+				<wxr>instrumentation/efis[0]/inputs/wxr</wxr>
+				<terr>instrumentation/efis[0]/inputs/terr</terr>
+				<data>instrumentation/efis[0]/inputs/data-btn</data>
+				<pfd_brt>instrumentation/pfd[0]/brt</pfd_brt>
+				<mfd_brt>instrumentation/mfd[0]/brt</mfd_brt>
+				<range>instrumentation/efis[0]/inputs/range-nm</range>
+			</params>
+		</overlay>
+		<path>efis_control_panel.xml</path>
+		<offsets>
+			<x-m>  0.075 </x-m>
+			<y-m> -0.153 </y-m>
+			<z-m>  0.0   </z-m>
+		</offsets>
+	</model>
+	<model>
+		<overlay>
+			<params>
+				<tfc>instrumentation/efis[1]/inputs/tfc</tfc>
+				<centered>instrumentation/efis[1]/inputs/nd-centered</centered>
+				<wxr>instrumentation/efis[1]/inputs/wxr</wxr>
+				<terr>instrumentation/efis[1]/inputs/terr</terr>
+				<data>instrumentation/efis[1]/inputs/data-btn</data>
+				<pfd_brt>instrumentation/pfd[1]/brt</pfd_brt>
+				<mfd_brt>instrumentation/mfd[1]/brt</mfd_brt>
+				<range>instrumentation/efis[1]/inputs/range-nm</range>
+			</params>
+		</overlay>
+		<path>efis_control_panel.xml</path>
+		<offsets>
+			<x-m>  0.075 </x-m>
+			<y-m>  0.153 </y-m>
+			<z-m>  0.0   </z-m>
+		</offsets>
+	</model>
+	
+	<!--	############	-->
+	<!--	 ANIMATIONS 	-->
+	<!--	############	-->
+	<animation>
+		<type>material</type>
+		<object-name>pedestal.front.panels.lit</object-name>
+		<object-name>engine.mtop_discrete.lit</object-name>
+		<object-name>engine.mcl.lit</object-name>
+		<object-name>engine.mct.lit</object-name>
+		<object-name>com1.xfer.lit</object-name>
+		<emission>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>systems/electrical/outputs/center-panel-norm</factor-prop>
+		</emission>
+	</animation>
+
+	<!--ENGINE CONTROL PANEL-->
+	<animation>
+		<type>pick</type>
+		<object-name>fuel.tank1_aux_pump</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fuel/tank1-aux-pump</property>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>fuel.tank1_aux_pump.on</object-name>
+		<condition>
+			<property>controls/fuel/tank1-aux-pump</property>
+			<greater-than>
+				<property>systems/electrical/DC/lessential-bus/volts</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>fuel.tank2_aux_pump</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fuel/tank2-aux-pump</property>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>fuel.tank2_aux_pump.on</object-name>
+		<condition>
+			<property>controls/fuel/tank2-aux-pump</property>
+			<greater-than>
+				<property>systems/electrical/DC/lessential-bus/volts</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>fueltransfer</object-name>
+		<property>controls/fuel/transfer</property>
+		<factor>-30</factor>
+		<axis>
+			<x>1</x>
+		</axis>
+		<center>
+			<z-m> 0.005518 </z-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/fuel/transfer</property>
+				<factor>1</factor>
+				<min>-1</min>
+				<max>1</max>
+			</binding>
+		</action>
+	</animation>
+
+
+	<animation>
+		<type>pick</type>
+		<object-name>engine.mtop_discrete</object-name>
+		<object-name>engine.mtop_discrete.lit</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>0</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/engines/mtop-discrete</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<!--	Standby COM 1	-->
+	<animation>
+		<type>knob</type>
+		<object-name>com1.power</object-name>
+		<property>instrumentation/vhf-com-stby/power-knob</property>
+		<factor>-40</factor>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.052552 </x-m>
+			<y-m> -0.035603 </y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>instrumentation/vhf-com-stby/power-knob</property>
+				<min>0</min>
+				<max>2</max>
+				<wrap>0</wrap>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>com1.khz</object-name>
+		<property>instrumentation/vhf-com-stby/knob/inner-deg</property>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.037866 </x-m>
+			<y-m> -0.013098 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/vhf-com-stby/status</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/comm[0]/frequencies/standby-mhz</property>
+				<factor>0.00833</factor>
+				<min>0.0</min>
+				<max>1.0</max>
+				<wrap>true</wrap>
+				<mask>decimal</mask>
+			</binding>
+			<binding>
+				<command>property-adjust</command>
+				<property>instrumentation/vhf-com-stby/knob/inner-deg</property>
+				<factor>-1</factor>
+				<min>0</min>
+				<max>359</max>
+				<wrap>1</wrap>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>com1.mhz</object-name>
+		<property>instrumentation/vhf-com-stby/knob/outer-deg</property>
+		<axis>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.037866 </x-m>
+			<y-m> -0.013098 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/vhf-com-stby/status</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/comm[0]/frequencies/standby-mhz</property>
+				<factor>1</factor>
+				<min>118.0</min>
+				<max>129.0</max>
+				<wrap>true</wrap>
+			</binding>
+			<binding>
+				<command>property-adjust</command>
+				<property>instrumentation/vhf-com-stby/knob/outer-deg</property>
+				<factor>-1</factor>
+				<min>0</min>
+				<max>359</max>
+				<wrap>1</wrap>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>com1.xfer</object-name>
+		<object-name>com1.xfer.lit</object-name>
+		<action>
+			<button>0</button>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/vhf-com-stby/status</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-swap</command>
+				<property>instrumentation/comm[0]/frequencies/selected-mhz</property>
+				<property>instrumentation/comm[0]/frequencies/standby-mhz</property>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/vhf-com-stby/xfer-button-pushed</property>
+				<value>1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>instrumentation/vhf-com-stby/xfer-button-pushed</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>translate</type>
+		<object-name>com1.xfer</object-name>
+		<object-name>com1.xfer.lit</object-name>
+		<property>instrumentation/vhf-com-stby/xfer-button-pushed</property>
+		<factor>-0.0005</factor>
+		<axis>
+			<z>1</z>
+		</axis>
+	</animation>
+</PropertyList>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PropertyList>
+
+	<!-- ELEVATOR -->
+	<filter>
+		<name>Elevator</name>
+		<type>gain</type>
+		<input>
+			<property>/controls/flight/elevator</property>
+		</input>
+		<enable>
+			<condition>
+				<or>
+					<greater-than>
+						<property>/systems/hydraulic/psi1</property>
+						<value>2900</value>
+					</greater-than>
+					<greater-than>
+						<property>/systems/hydraulic/psi2</property>
+						<value>2900</value>
+					</greater-than>
+					<and>
+						<greater-than>
+							<property>/systems/hydraulic/psi3</property>
+							<value>2900</value>
+						</greater-than>
+						<property>/controls/hydraulic/isol-valve3</property>
+					</and>
+				</or>
+			</condition>
+		</enable>
+		<gain>1</gain>
+		<output>controls/flight/elevator-int</output>
+	</filter>
+
+	<!-- RUDDER -->
+	<filter>
+		<name>Rudder</name>
+		<type>gain</type>
+		<input>
+			<property>/controls/flight/rudder</property>
+		</input>
+		<enable>
+			<condition>
+				<or>
+					<greater-than>
+						<property>/systems/hydraulic/psi1</property>
+						<value>2900</value>
+					</greater-than>
+					<greater-than>
+						<property>/systems/hydraulic/psi2</property>
+						<value>2900</value>
+					</greater-than>
+				</or>
+			</condition>
+		</enable>
+		<gain>1</gain>
+		<output>controls/flight/rudder-int</output>
+	</filter>
+
+	<!-- NOSE WHEEL STEERING -->
+	<filter>
+		<name>Nose Wheel Steering</name>
+		<type>gain</type>
+		<input>
+			<property>/controls/flight/rudder</property>
+		</input>
+		<enable>
+			<condition>
+				<or>
+					<greater-than>
+						<property>/systems/hydraulic/psi2</property>
+						<value>2900</value>
+					</greater-than>
+					<equals>
+						<property>/sim/model/pushback/position-norm</property>
+						<value>1</value>
+					</equals>
+				</or>
+			</condition>
+		</enable>
+		<gain>1</gain>
+		<output>controls/gear/nose-steering-int</output>
+	</filter>
+
+
+	<!--Oil Pressure (corrected) -->
+	<filter>
+		<name>Oil Pressure Correction L</name>
+		<type>gain</type>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[0]/oil-pressure-psi</property>
+					<entry><ind>8</ind><dep>45</dep></entry>
+					<entry><ind>42</ind><dep>100</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<gain>4.5</gain>
+		<output>/engines/engine[0]/oil-pressure-psi-actual</output>
+	</filter>
+	<filter>
+		<name>Oil Pressure Correction R</name>
+		<type>gain</type>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[1]/oil-pressure-psi</property>
+					<entry><ind>8</ind><dep>45</dep></entry>
+					<entry><ind>42</ind><dep>100</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<gain>4.5</gain>
+		<output>/engines/engine[1]/oil-pressure-psi-actual</output>
+	</filter>
+
+</PropertyList>

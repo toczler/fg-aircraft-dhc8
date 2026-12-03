@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:	https://www.jetphotos.com/photo/9044334
+			https://www.jetphotos.com/photo/7914355
+			https://www.jetphotos.com/photo/8445213	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Alaska Airlines (N429QX)</name>
+				<texture>Liveries/dhc-8-400-jsb/qxe.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">N429QX</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

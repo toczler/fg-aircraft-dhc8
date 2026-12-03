@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>AI.ac</path>
+	<params>
+		<lighting type="string">systems/electrical/outputs/pltflt-norm</lighting>
+		<pitch type="string">instrumentation/attitude-indicator[0]/indicated-pitch-deg</pitch>
+		<roll type="string">instrumentation/attitude-indicator[0]/indicated-roll-deg</roll>
+	</params>
+
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>AI.glass</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>AI.horizon</object-name>
+		<object-name>AI.lit</object-name>
+		<object-name>AI.roll_ind</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop alias="/params/lighting" />
+		</emission>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>AI.horizon</object-name>
+		<property alias="/params/pitch" />
+		<factor>1.0</factor>
+		<center>
+			<x-m>-0.043314</x-m>
+		</center>
+		<axis>
+			<y> 1 </y>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>AI.horizon</object-name>
+		<object-name>AI.roll_ind</object-name>
+		<property alias="/params/roll" />
+		<factor>1.0</factor>
+		<axis>
+			<x> 1 </x>
+		</axis>
+	</animation>
+</PropertyList>

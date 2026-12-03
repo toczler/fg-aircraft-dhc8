@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="http://jsbsim.sourceforge.net/JSBSim.xsl"?>
+
+<!--
+##############################################
+# Copyright (c) Joshua Davidson (Octal450) #
+##############################################
+-->
+
+<fdm_config name="Q200" version="2.0" release="BETA"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
+
+	<fileheader>
+		<author>Joshua Davidson (Octal450), Bea Wolf (D-ECHO)</author>
+		<version>Pre V1.0</version>
+		<description>DHC-8-100 FDE</description>
+	</fileheader>
+	
+	<metrics file="Systems/FDM/dhc-8-100-metrics.xml"/>
+	
+	<mass_balance>
+		<ixx unit="SLUG*FT2"> 186839 </ixx>
+		<iyy unit="SLUG*FT2"> 392184 </iyy>
+		<izz unit="SLUG*FT2"> 622455 </izz>
+
+		<ixy unit="SLUG*FT2">       0 </ixy>
+		<ixz unit="SLUG*FT2">       0 </ixz>
+		<iyz unit="SLUG*FT2">       0 </iyz>
+		<emptywt unit="LBS" >   23098 </emptywt>
+
+		<location name="CG" unit="M">
+			<x> 1.65 </x>
+			<y> 0 </y>
+			<z> 1.3769 </z>
+		</location>
+
+		<pointmass name="Cockpit Crew">
+			<weight unit="LBS">400</weight>
+			<location name="POINTMASS" unit="M">
+				<x> -4.76564 </x>
+				<y> 0 </y>
+				<z> 0.1 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="PAX Front">
+			<weight unit="LBS">300</weight>
+			<location name="POINTMASS" unit="M">
+				<x> -0.434591 </x>
+				<y> 0 </y>
+				<z> -0.1 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="PAX Rear">
+			<weight unit="LBS">300</weight>
+			<location name="POINTMASS" unit="M">
+				<x> 3.07336 </x>
+				<y> 0 </y>
+				<z> -0.1 </z>
+			</location>
+		</pointmass>
+
+		<pointmass name="Cargo">
+			<weight unit="LBS">0</weight>
+			<location name="POINTMASS" unit="M">
+				<x> 5.6 </x>
+				<y> 0 </y>
+				<z> 0.0 </z>
+			</location>
+		</pointmass>
+	</mass_balance>
+
+	<ground_reactions file="Systems/FDM/dhc-8-100-ground_reactions.xml"/>
+
+	<propulsion>
+		<!--	Ref. [C.1], p.22:
+				Engines: PW123
+			Ref. [C.3.1], Powerplant:
+				Propellers: Hamilton standard 14-SF-23		-->
+		<engine file="PW120A">
+			<feed>0</feed>
+			<feed>1</feed>
+			<thruster file="14SF23">
+				<location unit="M">
+					<x> -1.5175 </x>
+					<y> -3.95466 </y>
+					<z> 0.980337 </z>
+				</location>
+				<orient unit="DEG">
+					<roll> 0.0 </roll>
+					<pitch> 0.0 </pitch>
+					<yaw> 0.0 </yaw>
+				</orient>
+			</thruster>
+		</engine>
+
+		<engine file="PW120A">
+			<feed>0</feed>
+			<feed>1</feed>
+			<thruster file="14SF23">
+				<location unit="M">
+					<x> -1.5175 </x>
+					<y> 3.95466 </y>
+					<z> 0.980337 </z>
+				</location>
+				<orient unit="DEG">
+					<roll> 0.0 </roll>
+					<pitch> 0.0 </pitch>
+					<yaw> 0.0 </yaw>
+				</orient>
+			</thruster>
+		</engine>
+		<!--	Ref. [C.3.1], Fuel:	-->
+		<tank type="FUEL"> <!-- Left Wing Tank -->
+			<location unit="M">
+				<x> 0.37127 </x>
+				<y> 0 </y>
+				<z> 1.71115 </z>
+			</location>
+			<capacity unit="LBS"> 2839 </capacity>
+			<contents unit="LBS"> 1500 </contents>
+			<temperature>59</temperature>
+			<priority>1</priority>
+			<type>JET-A1</type>
+		</tank>
+
+		<tank type="FUEL"> <!-- Right Wing Tank -->
+			<location unit="M">
+				<x> 0.37127 </x>
+				<y> 0 </y>
+				<z> 1.71115 </z>
+			</location>
+			<capacity unit="LBS"> 2839 </capacity>
+			<contents unit="LBS"> 1500 </contents>
+			<temperature>59</temperature>
+			<priority>1</priority>
+			<type>JET-A1</type>
+		</tank>
+	</propulsion>
+	
+	<system file="FDM/dhc-8-123-fcs" />
+	<system file="FDM/dhc-8-fcs" />
+	<system file="FDM/vspeedcalc" />
+	<system file="FDM/engine_system" />
+	<system file="FDM/fuelpayload.xml" />
+	
+	<flight_control name="none"/>
+	
+	<aerodynamics file="Systems/FDM/dhc-8-12-aerodynamics.xml" />
+	
+	<external_reactions file="Systems/FDM/dhc-8-100-external_reactions.xml"/>
+	
+</fdm_config>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>RMI.ac</path>
+	<params>
+		<lighting type="string">systems/electrical/outputs/pltflt-norm</lighting>
+		<selector n="0" type="string">instrumentation/rmi[0]/selector[0]</selector>
+		<selector n="1" type="string">instrumentation/rmi[0]/selector[1]</selector>
+		<needle n="0" type="string">instrumentation/rmi[0]/needle-deg[0]</needle>
+		<needle n="1" type="string">instrumentation/rmi[0]/needle-deg[1]</needle>
+	</params>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>rmi.front</object-name>
+		<object-name>rmi.compass</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>rmi.front</object-name>
+		<object-name>rmi.compass</object-name>
+		<object-name>rmi.selector1</object-name>
+		<object-name>rmi.selector2</object-name>
+		<object-name>rmi.needle1</object-name>
+		<object-name>rmi.needle2</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop alias="/params/lighting" />
+		</emission>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>rmi.selector1</object-name>
+		<property alias="/params/selector[0]" />
+		<center>
+			<y-m>-0.028451</y-m>
+			<z-m>-0.025308</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+		</axis>
+		<factor>90</factor>
+		<action>
+			<binding>
+				<command>property-cycle</command>
+				<property alias="/params/selector[0]" />
+				<value>0</value> <!--ADF-->
+				<value>1</value> <!--VOR-->
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>rmi.selector2</object-name>
+		<property alias="/params/selector[1]" />
+		<center>
+			<y-m> 0.02893 </y-m>
+			<z-m>-0.025308</z-m>
+		</center>
+		<axis>
+			<x> 1 </x>
+		</axis>
+		<factor>90</factor>
+		<action>
+			<binding>
+				<command>property-cycle</command>
+				<property alias="/params/selector[1]" />
+				<value>0</value> <!--ADF-->
+				<value>1</value> <!--VOR-->
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>rmi.compass</object-name>
+		<property>orientation/heading-deg</property>
+		<factor>1</factor>
+		<axis>
+			<x> 1 </x>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>rmi.needle1</object-name>
+		<property alias="/params/needle[0]" />
+		<factor>1</factor>
+		<axis>
+			<x>  1 </x>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>rmi.needle2</object-name>
+		<property alias="/params/needle[1]" />
+		<factor>1</factor>
+		<axis>
+			<x>  1 </x>
+		</axis>
+	</animation>
+</PropertyList>

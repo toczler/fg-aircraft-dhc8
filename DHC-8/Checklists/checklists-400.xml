@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<!--	Adapted from https://flyuk.aero/assets/downloads/resources/checklists/UKV-PRD-DASH8%20Q400-CHECKLIST-V1.pdf -->
+	<checklist n="0">
+		<title>PRE START-UP</title>
+		<item>
+			<name>Parking brake</name>
+			<value>SET</value>
+			<condition>
+				<equals>
+					<property>/controls/gear/brake-parking</property>
+					<value>1</value>
+				</equals>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>/controls/gear/brake-parking</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Batteries</name>
+			<value>ALL ON</value>
+			<condition>
+				<property>/controls/electric/battery-master-switch</property>
+				<property>/controls/electric/main-battery</property>
+				<property>/controls/electric/aux-battery</property>
+				<property>/controls/electric/stby-battery</property>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>/controls/electric/battery-master-switch</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>/controls/electric/main-battery</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>/controls/electric/aux-battery</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>/controls/electric/stby-battery</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Main Bus Tie</name> <!-- TODO -->
+			<value>TIED</value>
+		</item>
+		<item>
+			<name>Landing Gear Indicator</name>
+			<value>THREE GREEN</value>
+			<condition>
+				<equals>
+					<property>gear/gear[0]/position-norm</property>
+					<value>1</value>
+				</equals>
+				<equals>
+					<property>gear/gear[1]/position-norm</property>
+					<value>1</value>
+				</equals>
+				<equals>
+					<property>gear/gear[2]/position-norm</property>
+					<value>1</value>
+				</equals>
+			</condition>
+		</item>
+		<item>
+			<name>Engine Intake Doors</name> <!-- TODO -->
+			<value>GREEN</value>
+		</item>
+		<item>
+			<name>Circuit Breakers</name>
+			<value>CHECK ALL IN</value>
+		</item>
+		<item>
+			<name>Engine Start Ignition 1+2</name>
+			<value>AUTO</value>
+			<condition>
+				<property>controls/engines/engine[0]/ignition-switch</property>
+				<property>controls/engines/engine[1]/ignition-switch</property>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[0]/ignition-switch</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[1]/ignition-switch</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Pack</name> <!-- TODO -->
+			<value>AUTO</value>
+		</item>
+		<item>
+			<name>Recirc Fan</name> <!-- TODO -->
+			<value>ON</value>
+		</item>
+		<item>
+			<name>Bleeds/Bleed Air</name> <!-- TODO -->
+			<value>OFF/MIN</value>
+		</item>
+		<item>
+			<name>Temp Control</name> <!-- TODO -->
+			<value>AS REQUIRED</value>
+		</item>
+		<item>
+			<name>Passenger Signs</name>
+			<value>ON</value>
+			<condition>
+				<property>controls/cabin/no-smoking-sw</property>
+				<property>controls/cabin/seatbelts</property>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/cabin/no-smoking-sw</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/cabin/seatbelts</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Emergency Lights</name> <!-- TODO -->
+			<value>ARMED</value>
+		</item>
+		<item>
+			<name>Power Levers</name>
+			<value>DISC</value>
+			<condition>
+				<less-than>
+					<property>controls/engines/engine[0]/throttle</property>
+					<value>.05</value>
+				</less-than>
+				<less-than>
+					<property>controls/engines/engine[1]/throttle</property>
+					<value>.05</value>
+				</less-than>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[0]/throttle</property>
+				<value>0.0</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[1]/throttle</property>
+				<value>0.0</value>
+			</binding>
+		</item>
+		<item>
+			<name>Condition Levers</name>
+			<value>FUEL OFF</value>
+			<condition>
+				<equals>
+					<property>controls/engines/engine[0]/condition-lever-state</property>
+					<value>0</value>
+				</equals>
+				<equals>
+					<property>controls/engines/engine[1]/condition-lever-state</property>
+					<value>0</value>
+				</equals>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[0]/condition-lever-state</property>
+				<value>0.0</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[1]/condition-lever-state</property>
+				<value>0.0</value>
+			</binding>
+		</item>
+		<item>
+			<name>Trims</name>
+			<value>SET</value> <!-- TODO -->
+		</item>
+	</checklist>
+	
+	<checklist n="1">
+		<title>Engines Start-Up</title>
+		<item>
+			<name>Anti-Collision Lights</name>
+			<value>RED</value>
+			<condition>
+				<equals>
+					<property>controls/lighting/anti-coll-lights</property>
+					<value>-1</value>
+				</equals>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/lighting/anti-coll-lights</property>
+				<value>-1</value>
+			</binding>
+		</item>
+		<item>
+			<name>APU Bleed</name>
+			<value>OFF</value>
+			<condition>
+				<not>
+					<property>controls/APU/bleedair</property>
+				</not>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/APU/bleedair</property>
+				<value>0</value>
+			</binding>
+		</item>
+		<item>
+			<name>Engine Start Selector</name>
+			<value>#2</value>
+			<condition>
+				<equals>
+					<property>controls/engines/internal-engine-starter-selector</property>
+					<value>-1</value>
+				</equals>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/internal-engine-starter-selector</property>
+				<value>-1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Engine Start</name>
+			<value>PUSH</value>
+			<condition>
+				<property>controls/engines/engine[1]/starter</property>
+			</condition>
+			<binding>
+				<command>nasal</command>
+				<script>
+					setprop("controls/engines/start-select", 1);
+					settimer( func{ setprop("/controls/engines/start-select", 0); }, 0.5 );
+				</script>
+			</binding>
+		</item>
+		<item>
+			<name>Condition Lever #2</name>
+			<value>FUEL ON</value>
+			<condition>
+				<greater-than>
+					<property>controls/engines/engine[1]/condition-lever-state</property>
+					<value>1</value>
+				</greater-than>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[1]/condition-lever-state</property>
+				<value>2</value>
+			</binding>
+		</item>
+		<item>
+			<name>Check Engine Indication</name>
+			<value>ITT MAX 920 degc</value>
+			<value>NH MIN 64.2 %</value>
+			<value>OIL PRESS MIN 44 PSI</value>
+			<condition> <!-- TODO -->
+				<property>engines/engine[1]/running</property>
+			</condition>
+		</item>
+		<item>
+			<name>Start Select</name>
+			<value>CHECK SWITCH + LIGHT OFF</value>
+			<condition>
+				<or>
+					<equals>
+						<property>controls/engines/internal-engine-starter-selector</property>
+						<value>0</value>
+					</equals>
+					<and>
+						<not><property>controls/engines/engine[0]/starter</property></not>
+						<not><property>controls/engines/engine[1]/starter</property></not>
+					</and>
+				</or>
+			</condition>
+		</item>
+		<item>
+			<name>Engine Start Selector</name>
+			<value>#1</value>
+			<condition>
+				<equals>
+					<property>controls/engines/internal-engine-starter-selector</property>
+					<value>1</value>
+				</equals>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/internal-engine-starter-selector</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>Engine Start</name>
+			<value>PUSH</value>
+			<condition>
+				<property>controls/engines/engine[0]/starter</property>
+			</condition>
+			<binding>
+				<command>nasal</command>
+				<script>
+					setprop("controls/engines/start-select", 1);
+					settimer( func{ setprop("/controls/engines/start-select", 0); }, 0.5 );
+				</script>
+			</binding>
+		</item>
+		<item>
+			<name>Condition Lever #1</name>
+			<value>FUEL ON</value>
+			<condition>
+				<greater-than>
+					<property>controls/engines/engine[0]/condition-lever-state</property>
+					<value>1</value>
+				</greater-than>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/engines/engine[0]/condition-lever-state</property>
+				<value>2</value>
+			</binding>
+		</item>
+		<item>
+			<name>Check Engine Indication</name>
+			<value>ITT MAX 920 degc</value>
+			<value>NH MIN 64.2 %</value>
+			<value>OIL PRESS MIN 44 PSI</value>
+			<condition> <!-- TODO -->
+				<property>engines/engine[0]/running</property>
+			</condition>
+		</item>
+		<item>
+			<name>Start Select</name>
+			<value>CHECK SWITCH + LIGHT OFF</value>
+			<condition>
+				<or>
+					<equals>
+						<property>controls/engines/internal-engine-starter-selector</property>
+						<value>0</value>
+					</equals>
+					<and>
+						<not><property>controls/engines/engine[0]/starter</property></not>
+						<not><property>controls/engines/engine[1]/starter</property></not>
+					</and>
+				</or>
+			</condition>
+		</item>
+		<item>
+			<name>DC Generators 1+2</name>
+			<value>ON</value>
+			<condition>
+				<property>controls/electric/engine[0]/dc-generator</property>
+				<property>controls/electric/engine[1]/dc-generator</property>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/electric/engine[0]/dc-generator</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/electric/engine[1]/dc-generator</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>AC Generators 1+2</name>
+			<value>ON</value>
+			<condition>
+				<property>controls/electric/engine[0]/ac-generator</property>
+				<property>controls/electric/engine[1]/ac-generator</property>
+			</condition>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/electric/engine[0]/ac-generator</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/electric/engine[1]/ac-generator</property>
+				<value>1</value>
+			</binding>
+		</item>
+		<item>
+			<name>External Power / APU</name>
+			<value>OFF</value>
+		</item>
+	</checklist>
+	<startup>
+		<index n="0">0</index>
+		<index n="1">1</index>
+	</startup><!--
+	<shutdown>
+		<index n="0">8</index>
+		<index n="1">9</index>
+	</shutdown>-->
+	<auto>
+		<timeout-sec>20</timeout-sec>
+	</auto>
+</PropertyList>

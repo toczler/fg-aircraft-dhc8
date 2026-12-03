@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--	References:
+		https://www.planespotters.net/photo/989589/cs-trf-sata-air-acores-bombardier-dhc-8-402q-dash-8
+		https://www.planespotters.net/photo/783867/cs-trf-sata-air-acores-bombardier-dhc-8-402q-dash-8
+		https://azo-cdn.azureedge.net/sites/default/files/inline-images/Q400_0.jpg
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">SATA Air Acores CS-TRF</name>
+				<texture>Liveries/dhc-8-400-jsb/sat.png</texture>
+				<enable-hud type="bool">0</enable-hud>
+				<callsign type="string">CS-TRF</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

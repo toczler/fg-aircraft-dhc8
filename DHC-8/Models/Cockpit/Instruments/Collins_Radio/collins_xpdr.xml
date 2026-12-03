@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>collins_xpdr.ac</path>
+
+	<params>
+		<lighting_norm type="string">systems/electrical/outputs/center-panel-norm</lighting_norm>
+	</params>
+
+	<animation>
+		<type>material</type>
+		<object-name>atc.lit</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop alias="/params/lighting_norm" />
+		</emission>
+	</animation>
+	
+	<!--	Controls	-->
+	<animation>
+		<type>knob</type>
+		<object-name>atc.master</object-name>
+		<property>instrumentation/collins_xpdr/knob-mode</property>
+		<interpolation>
+			<entry>
+				<ind>   0 </ind>
+				<dep>   0 </dep>
+			</entry>
+			<entry>
+				<ind>  1 </ind>
+				<dep>  -33</dep>
+			</entry>
+			<entry>
+				<ind>  4 </ind>
+				<dep>  -66</dep>
+			</entry>
+			<entry>
+				<ind>  5 </ind>
+				<dep>  -99</dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x>0</x>
+			<y>0</y>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m>  0.016127 </x-m>
+			<y-m> -0.013345 </y-m>
+		</center>
+		<action>
+			<binding>
+				<command>property-cycle</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<property>instrumentation/transponder[0]/inputs/knob-mode</property>
+				<value>0</value>
+				<value>1</value>
+				<value>4</value>
+				<value>5</value>
+			</binding>
+			<binding>
+				<command>property-cycle</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>2</value>
+					</equals>
+				</condition>
+				<property>instrumentation/transponder[1]/inputs/knob-mode</property>
+				<value>0</value>
+				<value>1</value>
+				<value>4</value>
+				<value>5</value>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>atc.bigknob</object-name>
+		<property>instrumentation/transponder/inputs/id-code-100</property>
+		<factor>-0.25</factor>
+		<axis>
+			<x>0</x>
+			<y>0</y>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m> 0.013932 </x-m>
+			<y-m> 0.013457 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/transponder/inputs/id-code-100</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>77</max>
+				<wrap>true</wrap>
+			</binding>
+			<binding>
+				<command>nasal</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<script>
+					var stbycode1=getprop("/instrumentation/transponder[0]/inputs/id-code-1") or 0;
+					var stbycode100=getprop("/instrumentation/transponder[0]/inputs/id-code-100") or 0;
+					setprop("/instrumentation/transponder[0]/id-code", (stbycode100*100)+stbycode1);
+				</script>
+			</binding>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>2</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/transponder[1]/inputs/id-code-100</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>77</max>
+				<wrap>true</wrap>
+			</binding>
+			<binding>
+				<command>nasal</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>2</value>
+					</equals>
+				</condition>
+				<script>
+					var stbycode1=getprop("/instrumentation/transponder[1]/inputs/id-code-1") or 0;
+					var stbycode100=getprop("/instrumentation/transponder[1]/inputs/id-code-100") or 0;
+					setprop("/instrumentation/transponder[1]/id-code", (stbycode100*100)+stbycode1);
+				</script>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>atc.smallknob</object-name>
+		<property>instrumentation/transponder/inputs/id-code-1</property>
+		<factor>-0.25</factor>
+		<axis>
+			<x>0</x>
+			<y>0</y>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m> 0.013932 </x-m>
+			<y-m> 0.013457 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/transponder/inputs/id-code-1</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>77</max>
+				<wrap>true</wrap>
+			</binding>
+			<binding>
+				<command>nasal</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<script>
+					var stbycode1=getprop("/instrumentation/transponder[0]/inputs/id-code-1") or 0;
+					var stbycode100=getprop("/instrumentation/transponder[0]/inputs/id-code-100") or 0;
+					setprop("/instrumentation/transponder[0]/id-code", (stbycode100*100)+stbycode1);
+				</script>
+			</binding>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>2</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/transponder[1]/inputs/id-code-1</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>77</max>
+				<wrap>true</wrap>
+			</binding>
+			<binding>
+				<command>nasal</command>
+				<condition>
+					<equals>
+						<property>instrumentation/collins_xpdr/selection</property>
+						<value>2</value>
+					</equals>
+				</condition>
+				<script>
+					var stbycode1=getprop("/instrumentation/transponder[1]/inputs/id-code-1") or 0;
+					var stbycode100=getprop("/instrumentation/transponder[1]/inputs/id-code-100") or 0;
+					setprop("/instrumentation/transponder[1]/id-code", (stbycode100*100)+stbycode1);
+				</script>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>atc.sel</object-name>
+		<action>
+			<button>0</button>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/collins_xpdr/selection</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/transponder[0]/inputs/knob-mode</property>
+				<property>instrumentation/transponder[1]/inputs/knob-mode</property>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/collins_xpdr/selection-switch</property>
+				<value>1</value>
+			</binding>
+		</action>
+		<action>
+			<button>1</button>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/collins_xpdr/selection</property>
+				<value>2</value>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/transponder[1]/inputs/knob-mode</property>
+				<property>instrumentation/transponder[0]/inputs/knob-mode</property>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/collins_xpdr/selection-switch</property>
+				<value>-1</value>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>atc.sel</object-name>
+		<property>instrumentation/collins_xpdr/selection-switch</property>
+		<factor>-25</factor>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+		<center>
+			<x-m> -0.011221 </x-m>
+			<z-m>  0.006409 </z-m>
+		</center>
+	</animation>
+	
+	<!--	Use model-transparent for LCD digits	-->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>atc.1.1000</object-name>
+		<object-name>atc.1.100</object-name>
+		<object-name>atc.1.10</object-name>
+		<object-name>atc.1.1</object-name>
+		<object-name>atc.2.1000</object-name>
+		<object-name>atc.2.100</object-name>
+		<object-name>atc.2.10</object-name>
+		<object-name>atc.2.1</object-name>
+		<object-name>atc.tx.flag</object-name>
+	</effect>
+	
+	<!--	Animate Digits	-->
+	<animation>
+		<type>select</type>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/outputs/transponder[0]</property>
+				<value>12</value>
+			</greater-than>
+		</condition>
+		<object-name>atc.1.1000</object-name>
+		<object-name>atc.1.100</object-name>
+		<object-name>atc.1.10</object-name>
+		<object-name>atc.1.1</object-name>
+		<object-name>atc.2.1000</object-name>
+		<object-name>atc.2.100</object-name>
+		<object-name>atc.2.10</object-name>
+		<object-name>atc.2.1</object-name>
+		<object-name>atc.tx.flag</object-name>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.1.1000</object-name>
+		<property>instrumentation/transponder[0]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.0001</factor>
+		<step>1000</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.1.100</object-name>
+		<property>instrumentation/transponder[0]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.001</factor>
+		<step>100</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.1.10</object-name>
+		<property>instrumentation/transponder[0]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.01</factor>
+		<step>10</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.1.1</object-name>
+		<property>instrumentation/transponder[0]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.1</factor>
+		<step>1</step>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.2.1000</object-name>
+		<property>instrumentation/transponder[1]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.0001</factor>
+		<step>1000</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.2.100</object-name>
+		<property>instrumentation/transponder[1]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.001</factor>
+		<step>100</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.2.10</object-name>
+		<property>instrumentation/transponder[1]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.01</factor>
+		<step>10</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>atc.2.1</object-name>
+		<property>instrumentation/transponder[1]/id-code</property>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.1</factor>
+		<step>1</step>
+	</animation>
+	
+</PropertyList>

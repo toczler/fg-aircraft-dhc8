@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+    
+	<path>baropanel.ac</path>
+
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>baropanel.lit</object-name>
+		<object-name>speedbugselect.lit</object-name>
+	</effect>
+        
+	<animation>
+		<type>material</type>
+		<object-name>baropanel.lit</object-name>
+		<object-name>speedbugselect.lit</object-name>
+		<emission>
+			<red>   0.5 </red>
+			<green> 0.5 </green>
+			<blue>  0.5 </blue>
+			<factor-prop>systems/electrical/outputs/pltflt-norm</factor-prop>
+		</emission>
+	</animation>
+
+	<!--PFD Speed bugs-->
+	<animation>
+		<type>knob</type>
+		<object-name>speedbug</object-name>
+		<value>0</value>
+		<center>
+			<y-m> -0.63869 </y-m>
+		</center>
+			<axis>
+		<x>1</x>
+		</axis>
+		<action>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/PFD/ias-bugs/active-bug</property>
+						<value>0</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/PFD/ias-bugs/bug1</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>400</max>
+				<wrap>false</wrap>
+			</binding>
+			<binding>
+				<condition>
+					<equals>
+						<property>instrumentation/PFD/ias-bugs/active-bug</property>
+						<value>1</value>
+					</equals>
+				</condition>
+				<command>property-adjust</command>
+				<property>instrumentation/PFD/ias-bugs/bug2</property>
+				<factor>1</factor>
+				<min>0</min>
+				<max>400</max>
+				<wrap>false</wrap>
+			</binding>
+		</action>
+	</animation>
+    
+  
+	<animation>
+		<type>pick</type>
+		<object-name>speedbugselect</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-cycle</command>
+				<property>instrumentation/PFD/ias-bugs/active-bug</property>
+				<value>1</value>
+				<value>0</value>
+			</binding>
+		</action>
+	</animation>
+    
+	<!--Set Altimeter-->
+	<animation>
+		<type>pick</type>
+		<object-name>baroknob</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>instrumentation/altimeter/setting-hpa</property>
+				<value>1013.2</value>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>baroknob</object-name>
+		<property>instrumentation/altimeter/setting-hpa</property>
+		<factor>1</factor>
+		<center>
+			<y-m> 0.00025 </y-m>
+			<z-m>-0.001764</z-m>
+		</center>
+		<axis>
+			<x>1</x>
+		</axis>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property>instrumentation/altimeter/setting-hpa</property>
+				<factor>0.5</factor>
+				<min>940</min>
+				<max>1050</max>
+				<wrap>false</wrap>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>inhg</tooltip-id>
+				<label>QNH (hPa): %4d</label>
+				<mapping>QNH</mapping>
+				<property>instrumentation/altimeter/setting-hpa</property>
+			</binding>
+		</hovered>
+	</animation>
+ 
+    
+  
+</PropertyList>

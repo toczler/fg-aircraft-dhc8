@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>PFCS.ac</path>
+	<params>
+		<lighting type="string">systems/electrical/outputs/pltflt-norm</lighting>
+	</params>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>PFCS.glass</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>PFCS.face</object-name>
+		<object-name>spoiler.lo.needle</object-name>
+		<object-name>spoiler.li.needle</object-name>
+		<object-name>spoiler.ro.needle</object-name>
+		<object-name>spoiler.ri.needle</object-name>
+		<object-name>rudder.needle</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop alias="/params/lighting" />
+		</emission>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>rudder.needle</object-name>
+		<property>fdm/jsbsim/fcs/yaw-sum-lag</property>
+		<factor>23</factor>
+		<center>
+			<z-m>-0.01090</z-m>
+		</center>
+		<axis>
+			<x>  1 </x>
+		</axis>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>spoiler.li.needle</object-name>
+		<property>controls/flight/spoiler-inbd-left</property>
+		<factor>72</factor>
+		<center>
+			<y-m>-0.0095</y-m>
+			<z-m> 0.015 </z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>spoiler.ri.needle</object-name>
+		<property>controls/flight/spoiler-inbd-right</property>
+		<factor>72</factor>
+		<center>
+			<y-m> 0.0095</y-m>
+			<z-m> 0.015 </z-m>
+		</center>
+		<axis>
+			<x>  1 </x>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>spoiler.lo.needle</object-name>
+		<property>controls/flight/spoiler-outbd-left</property>
+		<factor>68</factor>
+		<center>
+			<y-m>-0.01835</y-m>
+			<z-m>-0.009  </z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>spoiler.ro.needle</object-name>
+		<property>controls/flight/spoiler-outbd-right</property>
+		<factor>68</factor>
+		<center>
+			<y-m> 0.01835</y-m>
+			<z-m>-0.009  </z-m>
+		</center>
+		<axis>
+			<x>  1 </x>
+		</axis>
+	</animation>
+</PropertyList>

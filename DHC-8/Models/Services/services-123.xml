@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<PropertyList>
+	<path>services-123.ac</path>
+	<animation>
+		<type>select</type>
+		<condition>
+			<property>services/bus/enable</property>
+		</condition>
+		<object-name>bus</object-name>
+	</animation>
+	<animation>
+		<type>select</type>
+		<condition>
+			<property>services/baggage-cart/enable</property>
+		</condition>
+		<object-name>baggage_cart</object-name>
+	</animation>
+	<animation>
+		<type>select</type>
+		<condition>
+			<property>services/fuel-truck/enable</property>
+		</condition>
+		<object-name>fuel_truck</object-name>
+	</animation>
+	<animation>
+		<type>select</type>
+		<condition>
+			<property>services/safety-cone/enable</property>
+		</condition>
+		<object-name>safety_cones</object-name>
+	</animation>
+</PropertyList>

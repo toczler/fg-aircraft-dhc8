@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+
+<!--
+#######################################################################################################################
+This Alaska-livery for the Bombardier Q400 is made by Andreas Spiekermann. (updated by Bea Wolf) Have fun with it!
+#######################################################################################################################
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Alaska Horizon Air (N44IQX)</name>
+				<texture>Liveries/dhc-8-400-jsb/qxe2.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">N44IQX</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

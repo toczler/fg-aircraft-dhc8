@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>annun_panel.ac</path>
+
+	<animation>
+		<type>select</type>
+		<object-name>btn.dme_hold.lit</object-name>
+		<object-name>btn.mkr.lit</object-name>
+		<object-name>btn.vor_loc.lit</object-name>
+		<object-name>btn.rnav.lit</object-name>
+		<object-name>btn.tas.lit</object-name>
+		<object-name>btn.tas.lit.on</object-name>
+		<object-name>btn.revn.lit</object-name>
+		<condition>
+			<greater-than>
+				<property>systems/electrical/DC/rmain-bus/volts</property>
+				<value>10</value>
+			</greater-than>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>btn.tas</object-name>
+		<action>
+			<button>0</button>
+			<binding>
+				<command>property-assign</command>
+				<property>/instrumentation/id-802[0]/sat-tas</property>
+				<value>1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>/instrumentation/id-802[0]/sat-tas</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>translate</type>
+		<object-name>btn.tas</object-name>
+		<object-name>btn.tas.lit</object-name>
+		<object-name>btn.tas.lit.on</object-name>
+		<property>/instrumentation/id-802[0]/sat-tas</property>
+		<factor>-0.002</factor>
+		<axis>
+			<x>1</x>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>btn.tas.lit.on</object-name>
+		<condition>
+			<property>/instrumentation/id-802[0]/sat-tas</property>
+		</condition>
+	</animation>
+</PropertyList>

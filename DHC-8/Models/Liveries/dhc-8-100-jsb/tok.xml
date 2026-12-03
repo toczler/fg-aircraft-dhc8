@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--	Reference:	https://1.bp.blogspot.com/-iBB5XfF2ru0/Ws52JzbABWI/AAAAAAAAqdU/8tPHRDMJZGYpKbMVKyqFDEDNC9T6g5QUACLcBGAs/s1600/20180411%2BP2-MCL%2BAYMH%2BPNG%2BAir%2BS%2BLowe%2B%25282%2529.JPG	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">PNG Air (P2-MCL)</name>
+				<texture>Liveries/dhc-8-100-jsb/tok.png</texture>
+				<callsign type="string">P2-MCL</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

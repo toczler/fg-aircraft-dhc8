@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Austrian Airlines</name>
+				<texture>Liveries/dhc-8-400-jsb/aua.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">OE-LGF</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

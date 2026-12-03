@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- 
+	This is a special livery flybe by D-SVEN
+	You'll probably notice that the registration G-JECY is the same as in Brussels Airlines livery. This is because flybe repainted all some Q400s they leased to Brussles Airlines in those crazy deep colors. So they did with G-JECY, so don't call the airline to say that there are multiple G-JECYs in the air :)
+	Also they started a campaign to popularize some of their destonations: "Sprirt of xy", which you can see on the pilots side of the fuselage.
+
+	ported to new paintkit by D-ECHO based on
+		https://www.jetphotos.com/photo/9607471
+		https://www.jetphotos.com/photo/9611311
+		https://www.jetphotos.com/photo/9055874
+		and previous livery by D-SVEN
+-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Flybe G-JECP</name>
+				<texture>Liveries/dhc-8-400-jsb/bee-GJECP.png</texture>
+				<enable-hud type="bool">1</enable-hud>
+				<callsign type="string">G-JECP</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+
+

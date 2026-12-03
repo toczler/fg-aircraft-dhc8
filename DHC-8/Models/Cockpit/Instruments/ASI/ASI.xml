@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	<path>ASI.ac</path>
+	<params>
+		<lighting type="string">systems/electrical/outputs/pltflt-norm</lighting>
+		<bug type="string">instrumentation/airspeed-indicator[0]/red-bug-kt</bug>
+		<speed type="string">instrumentation/airspeed-indicator[0]/indicated-speed-kt</speed>
+		<vmo type="string">instrumentation/airspeed-indicator[0]/vmo</vmo>
+	</params>
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>asi.glass</object-name>
+	</effect>
+	<animation>
+		<type>material</type>
+		<object-name>asi.lit</object-name>
+		<object-name>asi.drum</object-name>
+		<object-name>asi.needle</object-name>
+		<object-name>asi.bug.1</object-name>
+		<object-name>asi.bug.2</object-name>
+		<object-name>asi.bug.3</object-name>
+		<object-name>asi.vmo</object-name>
+		<emission>
+			<red>   0.50 </red>
+			<green> 0.25 </green>
+			<blue>  0.25 </blue>
+			<factor-prop alias="/params/lighting" />
+		</emission>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>asi.bug.knob</object-name>
+		<property alias="/params/bug" />
+		<center>
+			<y-m>-0.030653</y-m>
+			<z-m>-0.028444</z-m>
+		</center>
+		<axis>
+			<x> -1 </x>
+		</axis>
+		<factor>5</factor>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="/params/bug" />
+				<min>0</min>
+				<max>400</max>
+				<factor>5</factor>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>asi.bug.1</object-name>
+		<property alias="/params/bug" />
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  50.00 </ind>
+				<dep>  22.75 </dep>
+			</entry>
+			<entry>
+				<ind>  400.00 </ind>
+				<dep>  336.75 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>asi.drum</object-name>
+		<property alias="/params/speed" />
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  90.00 </ind>
+				<dep>  157</dep>
+			</entry>
+			<entry>
+				<ind>  110.00 </ind>
+				<dep>  191.97</dep>
+			</entry>
+		</interpolation>
+		<center>
+			<x-m>-0.034434</x-m>
+		</center>
+		<axis>
+			<z> -1 </z>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>asi.needle</object-name>
+		<property alias="/params/speed" />
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  50.00 </ind>
+				<dep>  22.75 </dep>
+			</entry>
+			<entry>
+				<ind>  400.00 </ind>
+				<dep>  336.75 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>asi.vmo</object-name>
+		<property alias="/params/vmo" />
+		<interpolation>
+			<entry>
+				<ind>   0.00 </ind>
+				<dep>   0.0 </dep>
+			</entry>
+			<entry>
+				<ind>  50.00 </ind>
+				<dep>  22.75 </dep>
+			</entry>
+			<entry>
+				<ind>  400.00 </ind>
+				<dep>  336.75 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x> -1 </x>
+		</axis>
+	</animation>
+</PropertyList>

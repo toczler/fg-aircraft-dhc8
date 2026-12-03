@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PropertyList>
+	<!-- Set consumer voltages as property rules instead of nasal to improve performance -->
+	<!-- For now only for consumers that don't have a switch property attached -->
+	
+	<filter>
+		<name>Left Essential Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/lessential-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/np-ind[0]</output>
+		<output>/systems/electrical/outputs/nl-ind[0]</output>
+		<output>/systems/electrical/outputs/nh-ind[0]</output>
+		<output>/systems/electrical/outputs/op-ind[0]</output>
+		<output>/systems/electrical/outputs/ot-ind[0]</output>
+		<output>/systems/electrical/outputs/fq-ind[0]</output>
+		<output>/systems/electrical/outputs/eadi[0]</output>
+		<output>/systems/electrical/outputs/ehsi[0]</output>
+		<output>/systems/electrical/outputs/nav[0]</output>
+		<output>/systems/electrical/outputs/advsy[0]</output>
+		<output>/systems/electrical/outputs/hyd-press[0]</output>
+	</filter>
+	
+	<filter>
+		<name>Right Essential Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/ressential-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/np-ind[1]</output>
+		<output>/systems/electrical/outputs/nl-ind[1]</output>
+		<output>/systems/electrical/outputs/nh-ind[1]</output>
+		<output>/systems/electrical/outputs/op-ind[1]</output>
+		<output>/systems/electrical/outputs/ot-ind[1]</output>
+		<output>/systems/electrical/outputs/fq-ind[1]</output>
+	</filter>
+	
+	<filter>
+		<name>Left Main Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/lmain-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/adf[0]</output>
+		<output>/systems/electrical/outputs/dme[0]</output>
+		<output>/systems/electrical/outputs/comm[0]</output>
+		<output>/systems/electrical/outputs/transponder[0]</output>
+		<output>/systems/electrical/outputs/elt</output>
+		<output>/systems/electrical/outputs/tcas</output>
+		<output>/systems/electrical/outputs/mk-viii</output>
+		<output>/systems/electrical/outputs/advsy[1]</output>
+		<output>/systems/electrical/outputs/gear-horn</output>
+		<output>/systems/electrical/outputs/to-horn</output>
+		<output>/systems/electrical/outputs/ovspd-horn</output>
+		<output>/systems/electrical/outputs/vertical-speed-indicator</output>
+	</filter>
+	
+	<filter>
+		<name>Right Main Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/rmain-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/adf[1]</output>
+		<output>/systems/electrical/outputs/dme[1]</output>
+		<output>/systems/electrical/outputs/comm[1]</output>
+		<output>/systems/electrical/outputs/transponder[1]</output>
+		<output>/systems/electrical/outputs/nav[1]</output>
+		<output>/systems/electrical/outputs/eadi[1]</output>
+		<output>/systems/electrical/outputs/ehsi[1]</output>
+	</filter>
+	<filter>
+		<name>Left Secondary Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/lsecondary-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/stby-hyd-pump[0]</output>
+		<output>/systems/electrical/outputs/stby-hyd-press[0]</output>
+	</filter>
+	
+	<filter>
+		<name>Right Secondary Bus Consumers</name>
+		<type>gain</type>
+		<input>/systems/electrical/DC/rsecondary-bus/volts</input>
+		<gain>1.0</gain>
+		<output>/systems/electrical/outputs/stby-hyd-pump[1]</output>
+		<output>/systems/electrical/outputs/stby-hyd-press[1]</output>
+	</filter>
+	
+	<filter>
+		<name>Advisory Display Brightness (Left)</name>
+		<type>gain</type>
+		<input>
+			<expression>
+				<product>
+					<property>/systems/electrical/outputs/advsy[0]</property>
+					<property>/instrumentation/id-802[0]/brightness-cmd</property>
+				</product>
+			</expression>
+		</input>
+		<gain>0.035</gain>
+		<output>/instrumentation/id-802[0]/brightness</output>
+	</filter>
+	<filter>
+		<name>Advisory Display Brightness (Right)</name>
+		<type>gain</type>
+		<input>
+			<expression>
+				<product>
+					<property>/systems/electrical/outputs/advsy[1]</property>
+					<property>/instrumentation/id-802[1]/brightness-cmd</property>
+				</product>
+			</expression>
+		</input>
+		<gain>0.035</gain>
+		<output>/instrumentation/id-802[1]/brightness</output>
+	</filter>
+	
+</PropertyList>

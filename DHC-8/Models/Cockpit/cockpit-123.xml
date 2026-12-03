@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	
+	<!--	Common	-->
+	<model>
+		<path>cockpit.xml</path>
+	</model>
+
+	<!--	PANELS	-->
+	<!--	Version-Specific	-->
+	
+	<!--Glareshield Panel-->
+	<model>
+		<path>Glareshield/glareshieldpanel-123.xml</path>
+	</model>
+	
+	<model>
+		<path>FlightInstruments-123.xml</path> <!--centered around EADI-->
+		<offsets>
+			<x-m>  0.367 </x-m>
+			<y-m> -0.47  </y-m>
+			<z-m> -0.19  </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>MainPanel/engine_instruments/engine_instruments.xml</path>
+		<offsets>
+			<x-m>  0.38 </x-m>
+			<y-m>  0.0  </y-m>
+			<z-m> -0.2 </z-m>
+			<pitch-deg>-16.2</pitch-deg>
+		</offsets>
+	</model>
+	
+	<model>
+		<path>FlightInstruments-Copilot-123.xml</path> <!--centered around EADI-->
+		<offsets>
+			<x-m>  0.367 </x-m>
+			<y-m>  0.47  </y-m>
+			<z-m> -0.19  </z-m>
+			<pitch-deg>-19</pitch-deg>
+		</offsets>
+	</model>
+	
+	<!--Side Panels-->
+	<model>
+		<path>SidePanel/123/sidepanel.pilot.xml</path>
+		<offsets>
+			<x-m>  0.65  </x-m>
+			<y-m> -0.9 </y-m>
+			<z-m> -0.41 </z-m>
+			<heading-deg>90</heading-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>SidePanel/123/sidepanel.copilot.xml</path>
+		<offsets>
+			<x-m>  0.65  </x-m>
+			<y-m>  0.9 </y-m>
+			<z-m> -0.41 </z-m>
+			<heading-deg>90</heading-deg>
+		</offsets>
+	</model>
+	
+	<!--	Circuit Breaker Panels	-->
+	<model>
+		<path>CBPanels/123/dc-left-panel.xml</path>
+		<offsets>
+			<x-m>  1.555  </x-m>
+			<y-m> -0.94 </y-m>
+			<z-m> -0.16 </z-m>
+			<pitch-deg>37.5</pitch-deg>
+			<heading-deg>180</heading-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/123/dc-right-panel.xml</path>
+		<offsets>
+			<x-m>  1.555  </x-m>
+			<y-m>  0.94 </y-m>
+			<z-m> -0.16 </z-m>
+			<pitch-deg>-37.5</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/123/avionics-panel.xml</path>
+		<offsets>
+			<x-m>  1.74  </x-m>
+			<y-m> -0.915 </y-m>
+			<z-m>  0.18  </z-m>
+			<heading-deg>-90</heading-deg>
+			<roll-deg>90</roll-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>CBPanels/123/varfreq-panel.xml</path>
+		<offsets>
+			<x-m>  1.74  </x-m>
+			<y-m>  0.915 </y-m>
+			<z-m>  0.18  </z-m>
+			<heading-deg>-90</heading-deg>
+			<roll-deg>90</roll-deg>
+		</offsets>
+	</model>
+	
+
+	<!--	Pedestal	-->
+	<model>
+		<path>Pedestal/Front/front-pedestal-123.xml</path>
+		<offsets>
+			<x-m>  0.527116 </x-m>
+			<y-m>  0.0      </y-m>
+			<z-m> -0.420096 </z-m>
+			<pitch-deg>30</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Pedestal/Center/enginecontrols.xml</path>
+		<offsets>
+			<x-m>  0.837939 </x-m>
+			<y-m>	 0.0	    </y-m>
+			<z-m>	-0.533346 </z-m> <!-- offset to panel base: 0.019692 m -->
+			<pitch-deg>5</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<path>Pedestal/Rear/rear-pedestal-123.xml</path>
+		<offsets>
+			<x-m>   1.14244  </x-m>
+			<y-m>   0.0      </y-m>
+			<z-m>  -0.540573 </z-m>
+			<pitch-deg>5</pitch-deg>
+		</offsets>
+	</model>
+	
+</PropertyList>

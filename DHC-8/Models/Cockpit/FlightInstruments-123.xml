@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+	
+	<model>
+		<path>Instruments/AnnunPanel/annun_panel.xml</path>
+		<offsets>
+			<x-m>0.0  </x-m>
+			<y-m>0.0  </y-m>
+			<z-m>0.075</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ASI/ASI.xml</path>
+		<offsets>
+			<x-m> 0.0  </x-m>
+			<y-m>-0.115</y-m>
+			<z-m> 0.004</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/RMI/RMI.xml</path>
+		<offsets>
+			<x-m> 0.0  </x-m>
+			<y-m>-0.115</y-m>
+			<z-m>-0.086</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EADI/EADI.xml</path>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.0</y-m>
+			<z-m>0.0</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/EHSI/EHSI.xml</path>
+		<offsets>
+			<x-m> 0.0</x-m>
+			<y-m> 0.0</y-m>
+			<z-m>-0.11</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ALT/ALT.xml</path>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.115</y-m>
+			<z-m>0.004</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/AI/AI.xml</path>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.205</y-m>
+			<z-m>0.004</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/ID-802/id-802.xml</path>
+		<offsets>
+			<x-m>0.0</x-m>
+			<y-m>0.15</y-m>
+			<z-m>0.08</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/VSI/VSI.xml</path>
+		<offsets>
+			<x-m> 0.0</x-m>
+			<y-m> 0.115</y-m>
+			<z-m>-0.086</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Instruments/PFCS/PFCS.xml</path>
+		<offsets>
+			<x-m> 0.0</x-m>
+			<y-m> 0.115</y-m>
+			<z-m>-0.176</z-m>
+		</offsets>
+	</model>
+
+</PropertyList>

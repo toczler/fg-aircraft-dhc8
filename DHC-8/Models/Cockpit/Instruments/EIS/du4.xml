@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<!--	MFD Copilot (DU4)	-->
+
+<PropertyList>
+
+	<path>DU4.ac</path>
+	
+	<model>
+		<path>eis.xml</path>
+	</model>
+	
+	<effect>
+		<inherits-from>Models/Effects/interior/display-lcd</inherits-from>
+		<object-name>du4.screen.SYS</object-name>
+		<object-name>du4.screen.ND</object-name>
+		<object-name>du4.screen.sys_data</object-name>
+		<object-name>du4.screen.PFD</object-name>
+		<object-name>du4.screen.ED</object-name>
+		<object-name>du4.test_screen</object-name>
+	</effect>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.test_screen</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>1</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.screen.PFD</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/mfd[1]/inputs/main-page</property>
+				<value>pfd</value>
+			</equals>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.screen.ED</object-name>
+		<condition>
+			<or>
+				<equals>
+					<property>instrumentation/mfd[1]/inputs/main-page</property>
+					<value>ed</value>
+				</equals>
+			</or>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.screen.sys_data</object-name>
+		<condition>
+			<or>
+				<equals>
+					<property>instrumentation/mfd[1]/inputs/main-page</property>
+					<value>sys</value>
+				</equals>
+				<equals>
+					<property>instrumentation/mfd[1]/inputs/main-page</property>
+					<value>nd</value>
+				</equals>
+			</or>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.screen.SYS</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/mfd[1]/inputs/main-page</property>
+				<value>sys</value>
+			</equals>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>du4.screen.ND</object-name>
+		<condition>
+			<equals>
+				<property>instrumentation/mfd[1]/inputs/main-page</property>
+				<value>nd</value>
+			</equals>
+			<equals>
+				<property>instrumentation/eis/du[3]/status</property>
+				<value>2</value>
+			</equals>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>du4.screen.SYS</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>canvas_eis.showDU( 4 );</script>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>material</type>
+		<object-name>du4.screen.ND</object-name>
+		<object-name>du4.screen.SYS</object-name>
+		<object-name>du4.screen.sys_data</object-name>
+		<object-name>du4.screen.PFD</object-name>
+		<object-name>du4.screen.ED</object-name>
+		<object-name>du4.test_screen</object-name>
+		<ambient>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/mfd[1]/brt</factor-prop>
+		</ambient>
+		<diffuse>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/mfd[1]/brt</factor-prop>
+		</diffuse>
+		<emission>
+			<red>1</red>
+			<green>1</green>
+			<blue>1</blue>
+			<factor-prop>/instrumentation/mfd[1]/brt</factor-prop>
+		</emission>
+	</animation>
+
+</PropertyList>

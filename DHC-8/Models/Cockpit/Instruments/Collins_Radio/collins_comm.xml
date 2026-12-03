@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+        <path>collins_comm.ac</path>
+	
+	<params>
+		<power_btn type="string">instrumentation/comm[0]/power-btn</power_btn>
+		<volts type="string">systems/electrical/outputs/comm[0]</volts>
+		<frq_active type="string">instrumentation/comm[0]/frequencies/selected-mhz</frq_active>
+		<frq_standby type="string">instrumentation/comm[0]/frequencies/standby-mhz</frq_standby>
+		<xfrmem_btn type="string">instrumentation/comm[0]/xfrmem</xfrmem_btn>
+		<ptt type="string">instrumentation/comm[0]/ptt</ptt>
+		<lighting_norm type="string">systems/electrical/outputs/center-panel-norm</lighting_norm>
+	</params>
+
+	<animation>
+		<type>material</type>
+		<object-name>comm.lit</object-name>
+		<emission>
+			<red>1.0</red>
+			<green>1.0</green>
+			<blue>1.0</blue>
+			<factor-prop alias="/params/lighting_norm" />
+		</emission>
+	</animation>
+	
+	<!--	Controls	-->
+	<animation>
+		<type>knob</type>
+		<object-name>comm.master</object-name>
+		<property alias="../../params/power_btn"/>
+		<factor>-30</factor>
+		<center>
+			<x-m>  0.016127 </x-m>
+			<y-m> -0.013345 </y-m>
+		</center>
+		<axis>
+			<z>1</z>
+		</axis>
+		<action>
+			<binding>
+				<command>property-adjust</command>
+				<property alias="../../../../params/power_btn"/>
+				<min>0</min>
+				<max>1</max>
+				<wrap>0</wrap>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>comm.mhz</object-name>
+		<property alias="../../params/frq_standby"/>
+		<factor>-0.25</factor>
+		<axis>
+			<x>0</x>
+			<y>0</y>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m> 0.013932 </x-m>
+			<y-m> 0.013457 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<property alias="../../../../../params/power_btn"/>
+				</condition>
+				<command>property-adjust</command>
+				<property alias="../../../../params/frq_standby"/>
+				<factor>1</factor>
+				<min>118.0</min>
+				<max>137.0</max>
+				<wrap>true</wrap>
+				<mask>integer</mask>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>knob</type>
+		<object-name>comm.khz</object-name>
+		<property alias="../../params/frq_standby"/>
+		<factor>-25</factor>
+		<axis>
+			<x>0</x>
+			<y>0</y>
+			<z>1</z>
+		</axis>
+		<center>
+			<x-m> 0.013932 </x-m>
+			<y-m> 0.013457 </y-m>
+		</center>
+		<action>
+			<binding>
+				<condition>
+					<property alias="../../../../../params/power_btn"/>
+				</condition>
+				<command>property-adjust</command>
+				<property alias="../../../../params/frq_standby"/>
+				<factor>0.025</factor>
+				<min>0.0</min>
+				<max>1.0</max>
+				<resolution>0.025</resolution>
+				<wrap>true</wrap>
+				<mask>decimal</mask>
+			</binding>
+		</action>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>comm.xfrmem</object-name>
+		<action>
+			<button>0</button>
+			<binding>
+				<condition>
+					<property alias="../../../../../params/power_btn"/>
+				</condition>
+				<command>property-swap</command>
+				<property alias="../../../../params/frq_active"/>
+				<property alias="../../../../params/frq_standby"/>
+			</binding>
+			<binding>
+				<command>property-assign</command>
+				<property alias="../../../../params/xfrmem_btn"/>
+				<value>1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property alias="../../../../../params/xfrmem_btn"/>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<action>
+			<button>1</button>
+			<!--MEM not implemented yet-->
+			<binding>
+				<command>property-assign</command>
+				<property alias="../../../../params/xfrmem_btn"/>
+				<value>-1</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property alias="../../../../../params/xfrmem_btn"/>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>comm.xfrmem</object-name>
+		<property alias="../../params/xfrmem_btn"/>
+		<factor>-25</factor>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+		<center>
+			<x-m> -0.011221 </x-m>
+			<z-m>  0.006409 </z-m>
+		</center>
+	</animation>
+	
+	<!--	Use model-transparent for LCD digits	-->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>comm.act.100</object-name>
+		<object-name>comm.act.10</object-name>
+		<object-name>comm.act.1</object-name>
+		<object-name>comm.act.point</object-name>
+		<object-name>comm.act.01</object-name>
+		<object-name>comm.act.001</object-name>
+		<object-name>comm.act.0001</object-name>
+		<object-name>comm.sby.100</object-name>
+		<object-name>comm.sby.10</object-name>
+		<object-name>comm.sby.1</object-name>
+		<object-name>comm.sby.point</object-name>
+		<object-name>comm.sby.01</object-name>
+		<object-name>comm.sby.001</object-name>
+		<object-name>comm.sby.0001</object-name>
+		<object-name>comm.mem.flag</object-name>
+		<object-name>comm.rmt.flag</object-name>
+		<object-name>comm.act.flag</object-name>
+		<object-name>comm.tx.flag</object-name>
+	</effect>
+	
+	<!--	Animate Digits	-->
+	<animation>
+		<type>select</type>
+		<object-name>comm.act.100</object-name>
+		<object-name>comm.act.10</object-name>
+		<object-name>comm.act.1</object-name>
+		<object-name>comm.act.point</object-name>
+		<object-name>comm.act.01</object-name>
+		<object-name>comm.act.001</object-name>
+		<object-name>comm.act.0001</object-name>
+		<object-name>comm.sby.100</object-name>
+		<object-name>comm.sby.10</object-name>
+		<object-name>comm.sby.1</object-name>
+		<object-name>comm.sby.point</object-name>
+		<object-name>comm.sby.01</object-name>
+		<object-name>comm.sby.001</object-name>
+		<object-name>comm.sby.0001</object-name>
+		<object-name>comm.mem.flag</object-name>
+		<object-name>comm.rmt.flag</object-name>
+		<object-name>comm.act.flag</object-name>
+		<object-name>comm.tx.flag</object-name>
+		<condition>
+			<greater-than>
+				<property alias="../../../../params/volts"/>
+				<value>12</value>
+			</greater-than>
+			<property alias="../../../params/power_btn"/>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.100</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.001</factor>
+		<step>100</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.10</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.01</factor>
+		<step>10</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.1</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.1</factor>
+		<step>1</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.01</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>1</factor>
+		<step>0.1</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.001</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>10</factor>
+		<step>0.01</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.act.0001</object-name>
+		<property alias="../../params/frq_active"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>100</factor>
+		<step>0.001</step>
+	</animation>
+	
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.100</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.001</factor>
+		<step>100</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.10</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.01</factor>
+		<step>10</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.1</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>0.1</factor>
+		<step>1</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.01</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>1</factor>
+		<step>0.1</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.001</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>10</factor>
+		<step>0.01</step>
+	</animation>
+	<animation>
+		<type>textranslate</type>
+		<object-name>comm.sby.0001</object-name>
+		<property alias="../../params/frq_standby"/>
+		<axis>
+			<x>1</x>
+		</axis>
+		<factor>100</factor>
+		<step>0.001</step>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<condition>
+			<property alias="../../../params/ptt"/>
+		</condition>
+		<object-name>comm.tx.flag</object-name>
+	</animation>
+	
+</PropertyList>

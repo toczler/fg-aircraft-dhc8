@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--	References:
+	https://www.wideroe.no/content/dam/wideroe/fly/Dehaviland%20DHC-8%20Q-300.jpg
+	https://www.airliners.net/photo/Wideroe/Bombardier-DHC-8-311Q-Dash-8/6035919/L?qsp=eJxtjjEOwjAMRe/iuUOaiiKy0YURBi5gOQYihTZyPFBVvTtpQExs1nv2/16AplH5pdc5MTjIjEIPaCCh4DODWwCDkOBNB8yBPmt2t%2B%2BanzjxyPJfgWutsW0FMYxbQ28OpisFeRId5gI8Kh%2BJOCn7Lz%2BLZ9kUZ6q/3MtlSUkslzpD1xfuQ04RawYrhgjr%2BgYreUNm
+	https://www.airliners.net/photo/Wideroe/Bombardier-DHC-8-311Q-Dash-8/6764693/L?qsp=eJxtjjEOwjAMRe/iuUOaiiKy0YURBi5gOQYihTZyPFBVvTtpQExs1nv2/16AplH5pdc5MTjIjEIPaCCh4DODWwCDkOBNB8yBPmt2t%2B%2BanzjxyPJfgWutsW0FMYxbQ28OpisFeRId5gI8Kh%2BJOCn7Lz%2BLZ9kUZ6q/3MtlSUkslzpD1xfuQ04RawYrhgjr%2BgYreUNm	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Wideroe (LN-WFO)</name>
+				<texture>Liveries/dhc-8-300-jsb/wif.png</texture>
+				<callsign type="string">LN-WFO</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
+

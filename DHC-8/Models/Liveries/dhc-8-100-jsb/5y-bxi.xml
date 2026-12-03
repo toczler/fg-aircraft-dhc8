@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--	Reference:	https://www.jetphotos.com/photo/8481173	-->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">United Nations / Aircraft Leasing Services (5Y-BXI)</name>
+				<texture>Liveries/dhc-8-100-jsb/5y-bxi.png</texture>
+				<callsign type="string">5Y-BXI</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
