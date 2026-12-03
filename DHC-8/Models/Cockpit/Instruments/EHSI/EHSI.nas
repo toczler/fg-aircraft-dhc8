@@ -68,6 +68,14 @@ var DME_dist = props.globals.getNode("/instrumentation/dme[0]/indicated-distance
 var ALT_qnh = props.globals.getNode("/instrumentation/altimeter/setting-hpa", 1);
 var DecHei = props.globals.getNode("/instrumentation/EHSI/DH", 1);
 var RM_cur_wp = props.globals.getNode("/autopilot/route-manager/current-wp", 1);
+# Values from the FMS UNS-1 for the AUX source (Models/Cockpit/Instruments/FMS/FMS.nas)
+var FMS_valid = props.globals.getNode("/instrumentation/FMS/steer/valid", 1);
+var FMS_course = props.globals.getNode("/instrumentation/FMS/nav/course-mag-deg", 1);
+var FMS_xtk = props.globals.getNode("/instrumentation/FMS/nav/xtk-nm", 1);
+var FMS_dist = props.globals.getNode("/instrumentation/FMS/nav/to-distance-nm", 1);
+var FMS_alert = props.globals.getNode("/instrumentation/FMS/nav/wpt-alert", 1);
+# Deviation with FMS source: 3.75 NM per dot (en route and terminal; Dash8-200-300-Navigation.pdf p. 25)
+var FMS_NM_PER_DOT = 3.75;
 
 
 #init
@@ -134,6 +142,8 @@ var canvas_EHSI_base = {
 var shown = {
 	gs: 1,
 	brg_wpt: 1,
+	wpt_alert: 1,
+	rnv: 0,
 };
 
 var canvas_EHSI_main = {
@@ -150,7 +160,8 @@ var canvas_EHSI_main = {
 			"heading.bug","heading.bug.text",
 			"bearing.wpt","bearing.vor",
 			"pointer.course","course_deviation_bar",
-			"gs.scale","gs.ind"
+			"gs.scale","gs.ind",
+			"text920"	# WPT annunciation = waypoint alert (FMS source only, shortly before waypoint sequencing)
 		];
 	},
 	fast_update: func() {
@@ -175,7 +186,22 @@ var canvas_EHSI_main = {
 		#		ILS:	1 dot = 1 deg
 		#		FMS:	1 dot = distance from centerline depending on selected scale
 		var deviation = 0.0;	# dots, range -2 to +2
-		me["nav.source"].setText(navsrc);
+		# Source AUX is shown as RNV1 in blue on the captain's EHSI, otherwise white
+		# (Dash8-200-300-Navigation.pdf p. 26: "RNV1 annunciates in blue on the left pilot's EHSI")
+		if (navsrc == "FMS") {
+			me["nav.source"].setText("RNV1");
+			if (!shown.rnv) {
+				me["nav.source"].setColor(0.2, 0.6, 1);
+				shown.rnv = 1;
+			}
+		} else {
+			me["nav.source"].setText(navsrc);
+			if (shown.rnv) {
+				me["nav.source"].setColor(1, 1, 1);
+				shown.rnv = 0;
+			}
+		}
+		var wpt_alert = 0;
 		if ( navsrc=="NAV1" or navsrc == "NAV2" ) {
 			var i = 0;
 			if( navsrc == "NAV2" ){
@@ -213,11 +239,36 @@ var canvas_EHSI_main = {
 				}
 			}
 		} else if(navsrc=="FMS") {
-			print("Nav Source FMS: Not yet implemented");
+			# Course pointer = course of the active leg, deviation bar = distance from the
+			# leg (FMS_NM_PER_DOT per dot), distance to the TO waypoint; dashes if the FMS is not navigating.
+			if( FMS_valid.getBoolValue() and FMS_course.getValue() != nil ){
+				course = FMS_course.getDoubleValue();
+				# Deviation + = aircraft right of the leg -> bar (the leg) left of the aircraft
+				deviation = -FMS_xtk.getDoubleValue() / FMS_NM_PER_DOT;
+				var fms_dist = FMS_dist.getDoubleValue();
+				if(fms_dist>=10){
+					me["nav.dist"].setText(sprintf("%3d", fms_dist));
+				}else{
+					me["nav.dist"].setText(sprintf("%2.1f", fms_dist));
+				}
+				wpt_alert = FMS_alert.getBoolValue();
+			}else{
+				me["nav.dist"].setText("---");
+			}
 			if( shown.gs ){
 				me["gs.scale"].hide();
 				shown.gs = 0;
 			}
+		}
+		if( wpt_alert and !shown.wpt_alert ){
+			# amber: listed in the documentation under "Amber EHSI caution and failure annunciations"
+			# (Dash8-200-300-Flight_Instruments.pdf p. 43)
+			me["text920"].setColor(1, 0.75, 0);
+			me["text920"].show();
+			shown.wpt_alert = 1;
+		} elsif( !wpt_alert and shown.wpt_alert ){
+			me["text920"].hide();
+			shown.wpt_alert = 0;
 		}
 		me["nav.crs"].setText(sprintf("%3d", math.round( course )));
 		me["pointer.course"].setRotation( ( course - current_heading ) * D2R );
@@ -257,6 +308,7 @@ setlistener("sim/signals/fdm-initialized", func {
 		"mipmapping": 1
 	});
 	EHSI_display.addPlacement({"node": "EHSI.screen"});
+	EHSI_display.addPlacement({"node": "EHSI.screen", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 
 	EHSI_main = canvas_EHSI_main.new( EHSI_display.createGroup(), "Aircraft/DHC-8/Models/Cockpit/Instruments/EHSI/EHSI.svg");
 

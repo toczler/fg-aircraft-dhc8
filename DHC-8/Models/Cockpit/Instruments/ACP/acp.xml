@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PropertyList>
 	<path>ACP.ac</path>
-	<effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>ACP.lit</object-name>
-	</effect>
 	<animation>
 		<type>material</type>
 		<object-name>ACP.lit</object-name>
@@ -14,5 +10,29 @@
 			<blue>1.0</blue>
 			<factor-prop>systems/electrical/outputs/center-panel-norm</factor-prop>
 		</emission>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/ACP/acp-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>ACP.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>ACP.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

@@ -4729,7 +4729,7 @@ name "m811.display"
 data 5
 Plane
 crease 40.0
-texture "M811.png"
+texture "M811-display.png"
 numvert 10
 0.00058 0.01599 0.02232
 0.00058 -0.02382 0.01282

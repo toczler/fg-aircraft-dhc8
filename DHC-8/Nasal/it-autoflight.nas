@@ -533,6 +533,11 @@ var ITAF = {
 		# Calculate Roll Command Kp
 		Gain.rollCmdKpCalc = Gain.hdgGain.getValue() + (Velocities.airspeedKt.getValue() - 140) * ((Gain.hdgGain.getValue() + 1.0 - Gain.hdgGain.getValue()) / (360 - 140));
 		Gain.rollCmdKpCalc = math.clamp(Gain.rollCmdKpCalc, Gain.hdgGain.getValue(), Gain.hdgGain.getValue() + 1.0);
+		# Below 140 kt the aircraft turns faster at the same bank angle -> reduce the gain in proportion
+		# to airspeed, otherwise HDG oscillates on a slow final approach (Nuuk, 88 kt, +-65 m)
+		if (Velocities.airspeedKt.getValue() < 140) {
+			Gain.rollCmdKpCalc = Gain.hdgGain.getValue() * math.max(Velocities.airspeedKt.getValue(), 70) / 140;
+		}
 		
 		Gain.rollCmdKp.setValue(Gain.rollCmdKpCalc);
 		
@@ -579,7 +584,10 @@ var ITAF = {
 				}
 				Internal.lnavAdvanceNm.setValue(FPLN.turnDist);
 				
-				if (FPLN.wp0Dist.getValue() <= FPLN.turnDist and flightplan().getWP(FPLN.currentWp.getValue()).fly_type == "flyBy") { # Don't care unless we are flyBy-ing
+				# If the FMS UNS-1 is navigating (-100/-200/-300), only the FMS sequences the
+				# waypoint (Models/Cockpit/Instruments/FMS/FMS.nas) - otherwise it would be sequenced twice.
+				# Without the FMS (property missing or 0) everything stays as before.
+				if (!getprop("/instrumentation/FMS/steer/sequencing") and FPLN.wp0Dist.getValue() <= FPLN.turnDist and flightplan().getWP(FPLN.currentWp.getValue()).fly_type == "flyBy") { # Don't care unless we are flyBy-ing
 					FPLN.currentWp.setValue(FPLN.currentWpTemp + 1);
 				}
 			}

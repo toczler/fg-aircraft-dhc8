@@ -8,7 +8,7 @@
   <idlen2>                       54.3   </idlen2>
   <maxn2>                       101.1   </maxn2>
   <maxpower unit="HP">          2151   </maxpower>
-  <psfc unit="LBS/HR/HP">0.23</psfc>
+  <psfc unit="LBS/HR/HP">0.45</psfc> <!-- was 0.23; real PW123 approx. 0.45-0.5 -->
   <n1idle_max_delay>2</n1idle_max_delay>
   <maxstartingtime>1</maxstartingtime>
   <startern1>30</startern1>
@@ -62,12 +62,17 @@
     </tableData>
   </table>
 
-<!--
+  <!-- Previously commented out: JSBSim then used a default value (approx. 0.3 in cruise) and
+       thereby tripled the fuel consumption. -->
   <table name="CombustionEfficiency_N1" type="internal">
     <tableData>
-
+        0.0    0.50
+       20.0    0.80
+       24.6    0.95
+       50.0    0.98
+       70.0    1.00
+      110.0    1.00
      </tableData>
   </table>
--->
 
 </turboprop_engine>

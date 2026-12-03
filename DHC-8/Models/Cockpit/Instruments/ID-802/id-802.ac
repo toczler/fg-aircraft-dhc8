@@ -7220,7 +7220,7 @@ name "id_802.display"
 data 5
 Plane
 crease 40.0
-texture "id-802.png"
+texture "id-802-display.png"
 numvert 4
 0.0025 -0.01676 0.04064
 0.0025 -0.01676 -0.04064

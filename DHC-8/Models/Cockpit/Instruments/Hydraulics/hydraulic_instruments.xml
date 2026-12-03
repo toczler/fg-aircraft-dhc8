@@ -282,4 +282,42 @@
 		</transform>
 	</animation>
 	
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/Hydraulics/hyd_panel-leucht-opak.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>hyd_panel.lighted</object-name>
+		<object-name>hyd_instr.faces</object-name>
+		<object-name>hyd_s1.needle</object-name>
+		<object-name>hyd_s2.needle</object-name>
+		<object-name>hyd_m1.needle</object-name>
+		<object-name>hyd_m1.needle</object-name>
+		<object-name>hyd_qty1.needle</object-name>
+		<object-name>hyd_qty2.needle</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>hyd_panel.lighted</object-name>
+		<object-name>hyd_instr.faces</object-name>
+		<object-name>hyd_s1.needle</object-name>
+		<object-name>hyd_s2.needle</object-name>
+		<object-name>hyd_m1.needle</object-name>
+		<object-name>hyd_m1.needle</object-name>
+		<object-name>hyd_qty1.needle</object-name>
+		<object-name>hyd_qty2.needle</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/copflt-norm</property><scale>0.002</scale></red>
+			<green><property>systems/electrical/outputs/copflt-norm</property><scale>0.001</scale></green>
+			<blue><property>systems/electrical/outputs/copflt-norm</property><scale>0.001</scale></blue>
+		</emissive-factor>
+	</animation>
 </PropertyList>

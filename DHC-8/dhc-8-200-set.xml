@@ -74,6 +74,21 @@
 
 		<model>
 			<path>Models/DH8B.xml</path>
+			<crew>
+				<pilot n="0">
+					<pose include="Aircraft/DHC-8/Models/Human/pose-pilot.xml"/>
+					<character type="int">0</character>
+					<outfit type="int">2</outfit>
+					<equipment type="int">0</equipment>
+				</pilot>
+				<pilot n="1">
+					<pose include="Aircraft/DHC-8/Models/Human/pose-copilot.xml"/>
+					<character type="int">0</character>
+					<outfit type="int">2</outfit>
+					<equipment type="int">0</equipment>
+				</pilot>
+				<hide type="bool">false</hide>
+			</crew>
 			<livery> 
 				<file type="string"/>
 			</livery> 
@@ -239,7 +254,7 @@
 			<name>Cargo</name>
 			<weight-lb alias="/fdm/jsbsim/inertia/pointmass-weight-lbs[3]" />
 			<min-lb type="double">0</min-lb>
-			<max-lb type="double">4710</max-lb> <!--TODO check-->
+			<max-lb type="double">2000</max-lb> <!-- EASA TCDS IM.A.191 Iss.16, Series 200: Rear baggage max 907 kg (2,000 lb) -->
 		</weight>
 	</payload>
 	

@@ -2,10 +2,6 @@
 <PropertyList>
 	<path>cb_panel.pilot_lower.ac</path>
 
-	<effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>cb_panel.pilot_lower.lit</object-name>
-	</effect>
 	<animation>
 		<type>material</type>
 		<object-name>cb_panel.pilot_lower.lit</object-name>
@@ -15,5 +11,29 @@
 			<blue>  0.25 </blue>
 			<factor-prop>systems/electrical/outputs/pltflt-norm</factor-prop> <!-- TODO correct property -->
 		</emission>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/CBPanels/400/cbpanel-400-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>cb_panel.pilot_lower.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>cb_panel.pilot_lower.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/pltflt-norm</property><scale>0.005</scale></red>
+			<green><property>systems/electrical/outputs/pltflt-norm</property><scale>0.0025</scale></green>
+			<blue><property>systems/electrical/outputs/pltflt-norm</property><scale>0.0025</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

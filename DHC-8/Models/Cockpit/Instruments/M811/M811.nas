@@ -69,6 +69,7 @@ var my_canvas = canvas.new({
 
 # add the canvas to replace basic texture of models lcd element
 my_canvas.addPlacement({"node": "m811.display"});
+my_canvas.addPlacement({"node": "m811.display", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 #my_canvas.setColorBackground(0, 1, 0, .5);
 
 # create groups holding some stuff

@@ -212,4 +212,30 @@
 		</axis>
 	</animation>
 
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/M811/M811-display-leucht-opak.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>m811.display</object-name>
+	</effect>
+	<!-- Screen glows in next (the canvas is also placed in the emissive texture) -->
+	<animation>
+		<type>pbr</type>
+		<object-name>m811.display</object-name>
+		<base-color-factor><red><value>0.02</value></red><green><value>0.02</value></green><blue><value>0.02</value></blue><alpha><value>1</value></alpha></base-color-factor>
+		<emissive-factor>
+			<red><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></red>
+			<green><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></green>
+			<blue><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></blue>
+		</emissive-factor>
+	</animation>
 </PropertyList>

@@ -66,6 +66,7 @@ setlistener("sim/signals/fdm-initialized", func {
 		"mipmapping": 1
 	});
 	VSI_display.addPlacement({"node": "VSI.screen"});
+	VSI_display.addPlacement({"node": "VSI.screen", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 
 	VSI_main = canvas_VSI_main.new( VSI_display.createGroup(), "Aircraft/DHC-8/Models/Cockpit/Instruments/VSI/VSI.svg");
 

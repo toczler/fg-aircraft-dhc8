@@ -27,11 +27,52 @@
 	-->
 <PropertyList>
 	<path>cockpit.ac</path>
+
+	<!-- Fine surface grain for the grey cockpit parts -->
+	<effect>
+		<inherits-from>../Effects/interior/cockpit-grain</inherits-from>
+		<object-name>cockpit</object-name>
+		<object-name>flightdeckdoor</object-name>
+		<object-name>glareshield.100</object-name>
+		<object-name>glareshield.400</object-name>
+		<object-name>panel.400</object-name>
+		<object-name>details.400</object-name>
+		<object-name>tillersteerL</object-name>
+		<object-name>hud.base</object-name>
+	</effect>
+	<!-- Matte panel without the coarse atlas grain. -->
+	<effect>
+		<inherits-from>../Effects/interior/tafel-matt</inherits-from>
+		<object-name>panel</object-name>
+		<object-name>panel.123</object-name>
+		<object-name>Cube.004</object-name>
+		<object-name>Cube.006</object-name>
+	</effect>
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>hud.glass</object-name>
 	</effect>
 	
+	<!-- Separate matte lining, UVs in metres. -->
+	<effect>
+		<inherits-from>../Effects/interior/verkleidung-matt</inherits-from>
+		<object-name>cockpit_verkleidung</object-name>
+	</effect>
+
+	<!-- Panel of the -100/-200/-300 dark blue-grey like the real aircraft. The Q400 shares
+	     these objects; dhc-8-123-common.xml sets /sim/dhc8-panel/atlas = cockpit-123.png, without the property
+	     (Q400) it stays cockpit.png. -->
+	<animation>
+		<type>material</type>
+		<object-name>panel</object-name>
+		<object-name>panel.123</object-name>
+		<object-name>Cube.004</object-name>
+		<object-name>Cube.006</object-name>
+		<property-base>sim/dhc8-panel</property-base>
+		<texture-prop>atlas</texture-prop>
+		<texture>cockpit.png</texture>
+	</animation>
+
 	<!--	Variant Selection	-->
 	<animation>
 		<type>select</type>
@@ -197,5 +238,23 @@
 			<y> 0 </y>
 			<z> 1 </z>
 		</axis>
+	</animation>
+
+	<!-- New crew seats (Ipeco type: rails, column, shaped cushions with sheepskin, headrest,
+	     armrests, 5-point harness). The old object cockpit_seats
+	     stays in cockpit.ac and is hidden; set /sim/model/dhc8/old-seats = true to bring it back for comparison. -->
+	<model>
+		<name>CrewSeats</name>
+		<path>Seats/crew-seats.xml</path>
+	</model>
+	<animation>
+		<type>select</type>
+		<object-name>cockpit_seats</object-name>
+		<condition><property>sim/model/dhc8/old-seats</property></condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>CrewSeats</object-name>
+		<condition><not><property>sim/model/dhc8/old-seats</property></not></condition>
 	</animation>
 </PropertyList>

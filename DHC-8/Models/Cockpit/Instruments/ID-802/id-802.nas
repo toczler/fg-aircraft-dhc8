@@ -21,7 +21,7 @@ var ap = {
 	vert:	props.globals.getNode("/it-autoflight/mode/vert"),
 	settings: {
 		vs:	props.globals.getNode("/it-autoflight/input/vs"),
-		ias:	props.globals.getNode("/it-autoflight/input/ias"),
+		ias:	props.globals.getNode("/it-autoflight/input/kts", 1),
 	},
 };
 
@@ -126,6 +126,7 @@ setlistener("sim/signals/fdm-initialized", func {
 		"mipmapping": 1
 	});
 	id802_display.addPlacement({"node": "id_802.display"});
+	id802_display.addPlacement({"node": "id_802.display", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 
 	id802_main = canvas_id802_main.new(id802_display.createGroup(), "Aircraft/DHC-8/Models/Cockpit/Instruments/ID-802/id-802-display.svg");
 

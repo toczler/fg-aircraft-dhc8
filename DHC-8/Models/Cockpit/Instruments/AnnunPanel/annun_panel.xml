@@ -56,4 +56,16 @@
 			<property>/instrumentation/id-802[0]/sat-tas</property>
 		</condition>
 	</animation>
+	<!-- Draw the light layers (*.lit) transparent; 2024.1 detected this on its own,
+	     FlightGear next draws them as white areas without this effect -->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>btn.dme_hold.lit</object-name>
+		<object-name>btn.mkr.lit</object-name>
+		<object-name>btn.revn.lit</object-name>
+		<object-name>btn.rnav.lit</object-name>
+		<object-name>btn.tas.lit</object-name>
+		<object-name>btn.tas.lit.on</object-name>
+		<object-name>btn.vor_loc.lit</object-name>
+	</effect>
 </PropertyList>

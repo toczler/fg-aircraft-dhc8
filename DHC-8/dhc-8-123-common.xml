@@ -3,6 +3,11 @@
 	
 	<sim>
 		<checklists include="Checklists/checklists-123.xml"/>
+		<!-- Dark panel for the -100/-200/-300, textures in Models/Cockpit -->
+		<dhc8-panel>
+			<atlas type="string">cockpit-123.png</atlas>
+			<blendschutz type="string">glareshield-123.png</blendschutz>
+		</dhc8-panel>
 		
 		<systems>
 			<autopilot n="2">
@@ -182,6 +187,9 @@
 		<canvas_eng>
 			<file>Models/Cockpit/MainPanel/engine_instruments/lcd_displays.nas</file>
 		</canvas_eng>
+		<canvas_primus660> <!-- Weather radar display instead of a black screen -->
+			<file>Models/Cockpit/Instruments/Primus660/primus660.nas</file>
+		</canvas_primus660>
 		<canvas_id_802>
 			<file>Models/Cockpit/Instruments/ID-802/id-802.nas</file>
 		</canvas_id_802>
@@ -193,6 +201,7 @@
 			<file>Nasal/123/warning-systems-123.nas</file>
 			<file>Nasal/123/listeners-123.nas</file>
 			<file>Nasal/123/antiice-123.nas</file>
+			<file>Nasal/cautionlights.nas</file> <!-- Master Warning/Caution also for the -100/-200/-300 -->
 			<file>Nasal/fuel.nas</file>
 			<file>Nasal/pneumatics.nas</file>
 			<file>Nasal/autoflight-helpers.nas</file>

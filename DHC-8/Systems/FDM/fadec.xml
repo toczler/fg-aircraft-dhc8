@@ -32,7 +32,7 @@
 		<switch name="fcs/fadec/power-factor[0]">
 			<default value="0.0"/>
 			<test value="1.0">
-				fcs/fadec/throttle-input[0] gt 0.8
+				fcs/fadec/throttle-input[0] gt 0.805 <!-- 0.805: the RATING detent 0.8 is stored as 0.800000012 in FG = EMERG -->
 			</test>
 			<test value="0.825" logic="AND">
 				/controls/engines/mtop-discrete eq 1
@@ -112,7 +112,7 @@
 		<switch name="fcs/fadec/power-factor[1]">
 			<default value="0.0"/>
 			<test value="1.0">
-				fcs/fadec/throttle-input[1] gt 0.8
+				fcs/fadec/throttle-input[1] gt 0.805 <!-- 0.805: the RATING detent 0.8 is stored as 0.800000012 in FG = EMERG -->
 			</test>
 			<test value="0.825" logic="AND">
 				/controls/engines/mtop-discrete eq 1

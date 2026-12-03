@@ -209,7 +209,7 @@ name "placard.callsign"
 data 9
 Plane.013
 crease 40.0
-texture "glareshield.png"
+texture "glareshield-callsign.png"
 numvert 8
 0.42185 -0.01413 -0.48004
 0.42185 -0.03963 -0.48003

@@ -2,11 +2,17 @@
 <PropertyList>
 	<path>glareshieldpanel.ac</path>
 
-	<!--	Effects	-->
-	<effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
+	<!-- Dark glareshield panel for the -100/-200/-300, Q400 unchanged. -->
+	<animation>
+		<type>material</type>
+		<object-name>buttonsL.001</object-name>
 		<object-name>glareshieldpanel.text</object-name>
-	</effect>
+		<property-base>sim/dhc8-panel</property-base>
+		<texture-prop>blendschutz</texture-prop>
+		<texture>glareshield.png</texture>
+	</animation>
+
+	<!--	Effects	-->
 	<!--Lighting-->
 	<animation>
 		<type>material</type>
@@ -17,5 +23,29 @@
 			<blue>1</blue>
 			<factor-prop>systems/electrical/outputs/glareshield-norm</factor-prop>
 		</emission>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Glareshield/glareshield-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>glareshieldpanel.text</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>glareshieldpanel.text</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

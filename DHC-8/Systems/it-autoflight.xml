@@ -521,6 +521,33 @@
 				<scale>-1</scale>
 			</offset>
 		</input>
+		<!-- LNAV with a navigating FMS UNS-1: desired track from the FMS
+		     (leg course plus intercept angle when off track, after Direct-To the line from the present position).
+		     Without the FMS (steer/valid = 0 or property missing, e.g. Q400) the branch below applies as before. -->
+		<input>
+			<condition>
+				<and>
+					<equals>
+						<property>/it-autoflight/output/lat</property>
+						<value>1</value>
+					</equals>
+					<property>/instrumentation/FMS/steer/valid</property>
+				</and>
+			</condition>
+			<expression>
+				<sum>
+					<property>/instrumentation/FMS/steer/track-true-deg</property>
+					<product>
+						<property>/it-autoflight/internal/drift-angle-deg</property>
+						<value>-1.0</value>
+					</product>
+					<product>
+						<property>/orientation/heading-deg</property>
+						<value>-1.0</value>
+					</product>
+				</sum>
+			</expression>
+		</input>
 		<input>
 			<condition>
 				<equals>

@@ -5,24 +5,14 @@
 	<!--	#########	-->
 	<!--	 EFFECTS 	-->
 	<!--	#########	-->
-	<effect>                                                                                                                                                                                                                            
-		<inherits-from>Effects/model-transparent</inherits-from>                                                                                                                                                                    
-		<object-name>front_pedestal_100.lit</object-name>
-		<object-name>interphone.pa.lit</object-name>
-		<object-name>interphone.chime.lit</object-name>
-		<object-name>interphone.call.lit</object-name>
-		<object-name>interphone.emer.lit</object-name>
-		<object-name>interphone.pa.annun</object-name>
-		<object-name>interphone.call.annun</object-name>
-		<object-name>interphone.emer.annun</object-name>
-	</effect>
 	<!--	########	-->
 	<!--	 MODELS 	-->
 	<!--	########	-->
 	<model>
 		<path>../../Instruments/FMS/FMS.xml</path>
+		<!-- FMS moved 1 cm forward (x -0.03 -> -0.04), it overlapped the upper key row of the EFIS control panel -->
 		<offsets>
-			<x-m> -0.03  </x-m>
+			<x-m> -0.04  </x-m>
 			<y-m> -0.152  </y-m>
 			<z-m>  0.0   </z-m>
 			<heading-deg> 90 </heading-deg>
@@ -273,5 +263,98 @@
 			<blue>1</blue>
 			<factor-prop>instrumentation/cabin-interphone/emer-btn</factor-prop>
 		</emission>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Pedestal/Front/front_pedestal-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>front_pedestal_100.lit</object-name>
+		<object-name>interphone.pa.lit</object-name>
+		<object-name>interphone.chime.lit</object-name>
+		<object-name>interphone.call.lit</object-name>
+		<object-name>interphone.emer.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>front_pedestal_100.lit</object-name>
+		<object-name>interphone.pa.lit</object-name>
+		<object-name>interphone.chime.lit</object-name>
+		<object-name>interphone.call.lit</object-name>
+		<object-name>interphone.emer.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
+	</animation>
+	<!-- Warning lights (conditional lighting) also in FlightGear next -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Pedestal/Front/front_pedestal-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>interphone.pa.annun</object-name>
+		<object-name>interphone.call.annun</object-name>
+		<object-name>interphone.emer.annun</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>interphone.pa.annun</object-name>
+		<condition>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</condition>
+		<emissive-factor>
+			<red><property>instrumentation/cabin-interphone/pa-btn</property><scale>0.025</scale></red>
+			<green><property>instrumentation/cabin-interphone/pa-btn</property><scale>0.025</scale></green>
+			<blue><property>instrumentation/cabin-interphone/pa-btn</property><scale>0.025</scale></blue>
+		</emissive-factor>
+	</animation>
+	<animation>
+		<type>pbr</type>
+		<object-name>interphone.call.annun</object-name>
+		<condition>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</condition>
+		<emissive-factor>
+			<red><property>instrumentation/cabin-interphone/call-btn</property><scale>0.025</scale></red>
+			<green><property>instrumentation/cabin-interphone/call-btn</property><scale>0.025</scale></green>
+			<blue><property>instrumentation/cabin-interphone/call-btn</property><scale>0.025</scale></blue>
+		</emissive-factor>
+	</animation>
+	<animation>
+		<type>pbr</type>
+		<object-name>interphone.emer.annun</object-name>
+		<condition>
+					<greater-than>
+						<property>systems/electrical/DC/lessential-bus/volts</property>
+						<value>10</value>
+					</greater-than>
+				</condition>
+		<emissive-factor>
+			<red><property>instrumentation/cabin-interphone/emer-btn</property><scale>0.025</scale></red>
+			<green><property>instrumentation/cabin-interphone/emer-btn</property><scale>0.025</scale></green>
+			<blue><property>instrumentation/cabin-interphone/emer-btn</property><scale>0.025</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

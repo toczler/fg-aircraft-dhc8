@@ -506,4 +506,10 @@
 			<property>controls/hydraulic/isol-valve3</property>
 		</condition>
 	</animation>
+	<!-- Draw the light layers (*.lit) transparent; 2024.1 detected this on its own,
+	     FlightGear next draws them as white areas without this effect -->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>lg_pnl.lit</object-name>
+	</effect>
 </PropertyList>

@@ -3,19 +3,6 @@
 	<path>rear-pedestal-400.ac</path>
 
 	<!--Panel illumination-->
-	<effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>rear-pedestal-400.lit</object-name>
-		<object-name>HGSbtns.lit</object-name>
-		<object-name>MFD.doors.lit</object-name>
-		<object-name>MFD.elec.lit</object-name>
-		<object-name>MFD.eng.lit</object-name>
-		<object-name>MFD.fuel.lit</object-name>
-		<object-name>MFD.all.lit</object-name>
-		<object-name>WX_Wx.lit</object-name>
-		<object-name>WX_WxA.lit</object-name>
-		<object-name>WX_gndMap.lit</object-name>
-	</effect>
 	<animation>
 		<type>material</type>
 		<object-name>rear-pedestal-400.lit</object-name>
@@ -308,5 +295,47 @@
 					<max>1</max>
 			</binding>
 		</action>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Pedestal/Rear/rear-pedestal-400-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>rear-pedestal-400.lit</object-name>
+		<object-name>HGSbtns.lit</object-name>
+		<object-name>MFD.doors.lit</object-name>
+		<object-name>MFD.elec.lit</object-name>
+		<object-name>MFD.eng.lit</object-name>
+		<object-name>MFD.fuel.lit</object-name>
+		<object-name>MFD.all.lit</object-name>
+		<object-name>WX_Wx.lit</object-name>
+		<object-name>WX_WxA.lit</object-name>
+		<object-name>WX_gndMap.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>rear-pedestal-400.lit</object-name>
+		<object-name>HGSbtns.lit</object-name>
+		<object-name>MFD.doors.lit</object-name>
+		<object-name>MFD.elec.lit</object-name>
+		<object-name>MFD.eng.lit</object-name>
+		<object-name>MFD.fuel.lit</object-name>
+		<object-name>MFD.all.lit</object-name>
+		<object-name>WX_Wx.lit</object-name>
+		<object-name>WX_WxA.lit</object-name>
+		<object-name>WX_gndMap.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

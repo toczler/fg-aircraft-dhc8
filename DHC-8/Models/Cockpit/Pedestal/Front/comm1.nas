@@ -32,6 +32,7 @@ var com1_canvas = canvas.new({
 
 # add the canvas to replace basic texture of models lcd element
 com1_canvas.addPlacement({"node": "com1.screen"});
+com1_canvas.addPlacement({"node": "com1.screen", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 
 # create groups holding some stuff
 var textgroup = com1_canvas.createGroup();

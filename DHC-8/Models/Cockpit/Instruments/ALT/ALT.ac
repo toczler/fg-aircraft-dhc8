@@ -1,6 +1,6 @@
 AC3Db
 MATERIAL "ALT" rgb 1.000 1.000 1.000  amb 0.800 0.800 0.800  emis 0.000 0.000 0.000  spec 0.500 0.500 0.500  shi 64 trans 0.000
-MATERIAL "glass" rgb 0.800 0.800 0.800  amb 0.800 0.800 0.800  emis 0.000 0.000 0.000  spec 0.500 0.500 0.500  shi 64 trans 0.850
+MATERIAL "glass" rgb 0.800 0.800 0.800  amb 0.800 0.800 0.800  emis 0.000 0.000 0.000  spec 0.500 0.500 0.500  shi 64 trans 0.000
 OBJECT world
 name "Blender_exporter_v4.1__ALT.ac"
 kids 20
@@ -5283,6 +5283,7 @@ name "ALT.glass"
 data 8
 Cube.005
 crease 180
+texture "glass-alpha.png"
 numvert 32
 0.00498 0 -0.03659
 0.00498 -0.00714 -0.03589

@@ -1,0 +1,57 @@
+# DHC-8 (Dash 8) for FlightGear – improved
+
+[Deutsch](README.de.md)
+
+This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development branch, October 2026) with fixes and improvements for **FlightGear 2024.1** and **FlightGear next**. It contains the -100, -200, -300 and the Q400 (-400). Most of the work went into the **-200**.
+
+## What is different
+
+- **Realistic fuel flow** for the PW123 (it was about three times too high) and **smoother propeller and engine behaviour** on approach (-100/-200/-300 and Q400).
+- **Working FMS Universal UNS-1** in the -100/-200/-300: flight plan, Direct-To, NAV pages – and the autopilot flies the FMS route in **LNAV**, shown on the EHSI as RNV1.
+- **Weather radar Primus 660** with a real display and echoes from FlightGear's weather.
+- **Master warning and caution** work in the -100/-200/-300.
+- **Cockpit in HD**: many textures upscaled to 4096², new matte lining, darker blue-grey panel like the real -100/-200/-300.
+- **New crew seats**, darker matte yokes, a **captain and first officer** in the cockpit.
+- **FlightGear next**: livery, night lighting, light layers and screens work with the new renderer.
+- **Q400**: idle power, propeller speed from the condition lever, flaps-35 drag, RATING detent fixed; loads without errors.
+- Several bug fixes (EADI, ID-802, EHSI heading bug, CRT shader, -200 cargo limit).
+- Four fictional **Air Toczler** liveries for the -200.
+
+Full list with reasons and sources: [CHANGES.md](CHANGES.md). The first commit of this repository is the unmodified FGAddon version, so `git diff` against it shows every change.
+
+## Installation
+
+1. Download the ZIP from the [latest release](../../releases/latest) (or clone this repository).
+2. Put the folder `DHC-8` into a folder that FlightGear knows as an aircraft path (launcher: *Add-ons → Additional aircraft folders*, or `--fg-aircraft=<folder>`).
+3. If you also installed the DHC-8 from the FlightGear hangar, remove it or make sure this folder comes first – both use the same name.
+4. Start with `--aircraft=dhc-8-200` or choose *De Havilland Canada DHC-8-200* in the launcher.
+
+Liveries: menu *De Havilland Canada DHC-8-200 → Select Livery*.
+
+## Using the FMS and LNAV (-100/-200/-300)
+
+1. Switch on the FMS (ON/OFF key), confirm the INIT page with ACCEPT.
+2. FPL: type waypoint identifiers and press ENTER; confirm each with ACCEPT. The flight plan is the one in FlightGear's route manager.
+3. Autopilot panel: AUX (source FMS), then NAV → LNAV. The EHSI shows RNV1, course and deviation of the active leg.
+4. DTO: Direct-To a waypoint by number or identifier.
+
+## Known limitations
+
+- FMS: no VNAV, FUEL, PERF, TUNE, SID/STAR, no second FMS. The Q400 FMS has no function (its files are missing upstream).
+- Weather radar echoes are a first version and not yet tested in flight.
+- Not every texture was checked at night or for frame rate.
+
+## Credits
+
+The DHC-8 was created by the FlightGear community. Main authors of the original: **MaverickAlex** (original Dash 8 Q300), **Florian K** (3D, cockpit, exterior, pushback), **Bea Wolf (D-ECHO)** (systems, instruments, FDM, 3D), **Joshua Davidson (Octal450)** (FDM). See [DHC-8/README.md](DHC-8/README.md) for all contributors, sound sources and thanks.
+
+Additional sources in this fork:
+- Crew figures from FGData `Aircraft/Generic/Human`, seated poses from the c172p.
+- HDR shader files in `DHC-8/Shaders/HDR/` copied from FGData (FlightGear next), needed by the new lighting effects.
+- Textures upscaled with Real-ESRGAN (model RealESRGAN_x4plus_anime_6B, BSD-3-Clause). Some texture details (seat fabric, yoke grain) were created with the help of an AI image generator; the matte lining was made with TextureCraft.
+
+Improvements by Toczler, developed with Claude (AI).
+
+## License
+
+[GPL-2.0-or-later](LICENSE), like the original (see `DHC-8/COPYING`). "De Havilland Canada" and "Dash 8" are names of the real aircraft and its manufacturer; this is an unofficial simulator model. "Air Toczler" is a fictional airline.

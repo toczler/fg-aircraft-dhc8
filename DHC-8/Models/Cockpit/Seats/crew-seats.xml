@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- New crew seats (built with a Blender script), included from cockpit.xml.
+     The loose 5-point harness lying on the seat is only visible when no crew figure sits there
+     (same conditions as Captain/FirstOfficer in Models/DH8B.xml), otherwise the buckle would poke through the legs. -->
+<PropertyList>
+	<path>crew-seats.ac</path>
+	<animation>
+		<type>select</type>
+		<object-name>sitz_gurt_L</object-name>
+		<object-name>sitz_schloss_L</object-name>
+		<object-name>sitz_knopf_L</object-name>
+		<condition>
+			<or>
+				<equals><property>sim/current-view/view-number</property><value>0</value></equals>
+				<property>sim/model/crew/hide</property>
+			</or>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>sitz_gurt_R</object-name>
+		<object-name>sitz_schloss_R</object-name>
+		<object-name>sitz_knopf_R</object-name>
+		<condition>
+			<or>
+				<equals><property>sim/current-view/view-number</property><value>103</value></equals>
+				<property>sim/model/crew/hide</property>
+			</or>
+		</condition>
+	</animation>
+</PropertyList>

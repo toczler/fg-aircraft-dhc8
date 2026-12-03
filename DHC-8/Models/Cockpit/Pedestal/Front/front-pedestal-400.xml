@@ -9,11 +9,7 @@
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>propctrl.cover.1</object-name>
 		<object-name>propctrl.cover.2</object-name>
-		<object-name>pedestal.front.panels.lit</object-name>
-		<object-name>engine.mtop_discrete.lit</object-name>
-		<object-name>engine.mcl.lit</object-name>
 		<object-name>engine.mct.lit</object-name>
-		<object-name>com1.xfer.lit</object-name>
 	</effect>
 	<!--	########	-->
 	<!--	 MODELS 	-->
@@ -328,5 +324,57 @@
 		<axis>
 			<z>1</z>
 		</axis>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Pedestal/Front/front_pedestal-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>pedestal.front.panels.lit</object-name>
+		<object-name>engine.mtop_discrete.lit</object-name>
+		<object-name>engine.mcl.lit</object-name>
+		<object-name>com1.xfer.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>pedestal.front.panels.lit</object-name>
+		<object-name>engine.mtop_discrete.lit</object-name>
+		<object-name>engine.mcl.lit</object-name>
+		<object-name>com1.xfer.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/center-panel-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
+	</animation>
+	<!-- Draw the light layers (*.lit) transparent; 2024.1 detected this on its own,
+	     FlightGear next draws them as white areas without this effect -->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>engine.mcr.lit</object-name>
+		<object-name>engine.rdcLdg.lit</object-name>
+	</effect>
+	<!-- Screen glows in next (the canvas is also placed in the emissive texture) -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<object-name>com1.screen</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>com1.screen</object-name>
+		<base-color-factor><red><value>0.02</value></red><green><value>0.02</value></green><blue><value>0.02</value></blue><alpha><value>1</value></alpha></base-color-factor>
+		<emissive-factor>
+			<red><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></red>
+			<green><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></green>
+			<blue><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

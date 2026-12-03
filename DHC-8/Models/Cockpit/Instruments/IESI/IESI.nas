@@ -140,6 +140,7 @@ setlistener("sim/signals/fdm-initialized", func {
 		"mipmapping": 1
 	});
 	IESI_display.addPlacement({"node": "IESI.screen"});
+	IESI_display.addPlacement({"node": "IESI.screen", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 	
 	IESI = canvas_IESI.new( IESI_display.createGroup(), "Aircraft/DHC-8/Models/Cockpit/Instruments/IESI/IESI.svg" );
 	

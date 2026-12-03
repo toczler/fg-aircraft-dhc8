@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Air Toczler livery, generated with a script -->
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Toczler (D-BTOR)</name>
+				<texture>Liveries/dhc-8-200-jsb/tor.png</texture>
+				<callsign type="string">D-BTOR</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>

@@ -32,7 +32,9 @@ var last_mtop_discrete = [-1, -1];	# -1: always recheck, 0 = off, 1 = on
 var update_FADEC = func{
 	for( var i = 0; i <= 1; i += 1 ){
 		
-		if( throttle_input[i].getDoubleValue() <= 0.8 or reversed[i].getBoolValue() ){
+		# Threshold 0.805 instead of 0.8. FlightGear stores the lever as a 32-bit float, 0.8 becomes
+		# 0.800000011920929 > 0.8 – a lever exactly in the RATING detent therefore switched to EMERG (condition lever ignored).
+		if( throttle_input[i].getDoubleValue() <= 0.805 or reversed[i].getBoolValue() ){
 			var state = cond_lever_state[i].getIntValue();
 			var mtop_discrete_v = mtop_discrete.getBoolValue();
 			if( state != last_state[i] or last_mtop_discrete[i] != mtop_discrete_v ){
@@ -49,6 +51,21 @@ var update_FADEC = func{
 					fadec_mode[i].setValue( "MCL" );
 				}else{
 					fadec_mode[i].setValue( "" );
+				}
+				# Propeller speed from the condition lever (MAX 1020 / 900 / MIN 850).
+				# Previously propeller-pitch stayed at 0 (850 rpm) and was only set to 1.0 by EMERG – and then
+				# for the rest of the flight. R408: minrpm 850, maxrpm 1020 -> 900 rpm = (900-850)/(1020-850) = 0.294.
+				# Feather only in START&FEATHER (1): common.nas does not reset it at 4 and 3; until now only EMERG
+				# did that as a side effect – without EMERG the Q400 started with feathered propellers.
+				if(state==4){
+					prop_pitch_cmd[i].setDoubleValue( 1.0 );
+					prop_feather_cmd[i].setBoolValue( 0 );
+				}else if(state==3){
+					prop_pitch_cmd[i].setDoubleValue( 0.294 );
+					prop_feather_cmd[i].setBoolValue( 0 );
+				}else if(state==2){
+					prop_pitch_cmd[i].setDoubleValue( 0.0 );
+					prop_feather_cmd[i].setBoolValue( 0 );
 				}
 				last_state[i] = state;
 			}

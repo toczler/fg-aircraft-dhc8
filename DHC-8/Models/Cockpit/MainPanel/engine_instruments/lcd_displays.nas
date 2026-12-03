@@ -47,6 +47,7 @@ var lcd_display = {
 				sprintf_string: sprintf_string,
 		};
 		m.canvas.addPlacement({"node": placement});
+		m.canvas.addPlacement({"node": placement, "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 		m.text = m.canvas.createGroup()
 					.createChild("text", name~".text")
 					.setTranslation( 128, 32 )

@@ -4,15 +4,6 @@
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>eng.glass</object-name>
-		<object-name>L.door</object-name>
-		<object-name>N.door</object-name>
-		<object-name>R.door</object-name>
-		<object-name>leftgreen</object-name>
-		<object-name>nosegreen</object-name>
-		<object-name>rightgreen</object-name>
-		<object-name>leftred</object-name>
-		<object-name>nosered</object-name>
-		<object-name>rightred</object-name>
 	</effect>
 	<animation>
 		<type>material</type>
@@ -1169,5 +1160,144 @@
 		<object-name>itt1.display</object-name>
 		<object-name>ff0.display</object-name>
 		<object-name>ff1.display</object-name>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/MainPanel/engine_instruments/engine_instruments-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>L.door</object-name>
+		<object-name>N.door</object-name>
+		<object-name>R.door</object-name>
+		<object-name>leftgreen</object-name>
+		<object-name>nosegreen</object-name>
+		<object-name>rightgreen</object-name>
+		<object-name>leftred</object-name>
+		<object-name>nosered</object-name>
+		<object-name>rightred</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>L.door</object-name>
+		<object-name>N.door</object-name>
+		<object-name>R.door</object-name>
+		<object-name>leftgreen</object-name>
+		<object-name>nosegreen</object-name>
+		<object-name>rightgreen</object-name>
+		<object-name>leftred</object-name>
+		<object-name>nosered</object-name>
+		<object-name>rightred</object-name>
+		<emissive-factor>
+			<red><property>instrumentation/advisory/dim</property><scale>0.01</scale></red>
+			<green><property>instrumentation/advisory/dim</property><scale>0.01</scale></green>
+			<blue><property>instrumentation/advisory/dim</property><scale>0.01</scale></blue>
+		</emissive-factor>
+	</animation>
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/MainPanel/engine_instruments/engine_instruments-leucht-opak.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>instrument_faces</object-name>
+		<object-name>trq1.needle</object-name>
+		<object-name>trq2.needle</object-name>
+		<object-name>prop1.needle</object-name>
+		<object-name>prop2.needle</object-name>
+		<object-name>itt1.needle</object-name>
+		<object-name>itt2.needle</object-name>
+		<object-name>nh1.needle</object-name>
+		<object-name>nh2.needle</object-name>
+		<object-name>ff1.needle</object-name>
+		<object-name>ff2.needle</object-name>
+		<object-name>nl1.needle</object-name>
+		<object-name>nl2.needle</object-name>
+		<object-name>fuel1.needle</object-name>
+		<object-name>fuel2.needle</object-name>
+		<object-name>base.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>instrument_faces</object-name>
+		<object-name>trq1.needle</object-name>
+		<object-name>trq2.needle</object-name>
+		<object-name>prop1.needle</object-name>
+		<object-name>prop2.needle</object-name>
+		<object-name>itt1.needle</object-name>
+		<object-name>itt2.needle</object-name>
+		<object-name>nh1.needle</object-name>
+		<object-name>nh2.needle</object-name>
+		<object-name>ff1.needle</object-name>
+		<object-name>ff2.needle</object-name>
+		<object-name>nl1.needle</object-name>
+		<object-name>nl2.needle</object-name>
+		<object-name>fuel1.needle</object-name>
+		<object-name>fuel2.needle</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.002</scale></red>
+			<green><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.001</scale></green>
+			<blue><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.001</scale></blue>
+		</emissive-factor>
+	</animation>
+	<animation>
+		<type>pbr</type>
+		<object-name>base.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.002</scale></red>
+			<green><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.0016</scale></green>
+			<blue><property>systems/electrical/outputs/engineinstr-norm</property><scale>0.0016</scale></blue>
+		</emissive-factor>
+	</animation>
+	<!-- Screen glows in next (the canvas is also placed in the emissive texture) -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<object-name>altset.display</object-name>
+		<object-name>trq0.display</object-name>
+		<object-name>trq1.display</object-name>
+		<object-name>rpm0.display</object-name>
+		<object-name>rpm1.display</object-name>
+		<object-name>itt0.display</object-name>
+		<object-name>itt1.display</object-name>
+		<object-name>nh0.display</object-name>
+		<object-name>nh1.display</object-name>
+		<object-name>ff0.display</object-name>
+		<object-name>ff1.display</object-name>
+		<object-name>nl0.display</object-name>
+		<object-name>nl1.display</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>altset.display</object-name>
+		<object-name>trq0.display</object-name>
+		<object-name>trq1.display</object-name>
+		<object-name>rpm0.display</object-name>
+		<object-name>rpm1.display</object-name>
+		<object-name>itt0.display</object-name>
+		<object-name>itt1.display</object-name>
+		<object-name>nh0.display</object-name>
+		<object-name>nh1.display</object-name>
+		<object-name>ff0.display</object-name>
+		<object-name>ff1.display</object-name>
+		<object-name>nl0.display</object-name>
+		<object-name>nl1.display</object-name>
+		<base-color-factor><red><value>0.02</value></red><green><value>0.02</value></green><blue><value>0.02</value></blue><alpha><value>1</value></alpha></base-color-factor>
+		<emissive-factor>
+			<red><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></red>
+			<green><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></green>
+			<blue><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

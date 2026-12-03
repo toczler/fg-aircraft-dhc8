@@ -10,7 +10,7 @@
 
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>alt.glass</object-name>
+		<object-name>ALT.glass</object-name> <!-- name is upper case in the model -->
 	</effect>
 	<animation>
 		<type>material</type>
@@ -228,5 +228,59 @@
 		<axis>
 			<y>1</y>
 		</axis>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/ALT/alt-leucht-opak.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>ALT.face</object-name>
+		<object-name>alt.needle</object-name>
+		<object-name>alt.10000.cover</object-name>
+		<object-name>alt.1000.cover</object-name>
+		<object-name>alt.10000</object-name>
+		<object-name>alt.1000</object-name>
+		<object-name>alt.100</object-name>
+		<object-name>alt.10</object-name>
+		<object-name>inhg.10</object-name>
+		<object-name>inhg.1</object-name>
+		<object-name>inhg.01</object-name>
+		<object-name>inhg.001</object-name>
+		<object-name>mb.1000</object-name>
+		<object-name>mb.100</object-name>
+		<object-name>mb.10</object-name>
+		<object-name>mb.1</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>ALT.face</object-name>
+		<object-name>alt.needle</object-name>
+		<object-name>alt.10000.cover</object-name>
+		<object-name>alt.1000.cover</object-name>
+		<object-name>alt.10000</object-name>
+		<object-name>alt.1000</object-name>
+		<object-name>alt.100</object-name>
+		<object-name>alt.10</object-name>
+		<object-name>inhg.10</object-name>
+		<object-name>inhg.1</object-name>
+		<object-name>inhg.01</object-name>
+		<object-name>inhg.001</object-name>
+		<object-name>mb.1000</object-name>
+		<object-name>mb.100</object-name>
+		<object-name>mb.10</object-name>
+		<object-name>mb.1</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/pltflt-norm</property><scale>0.002</scale></red>
+			<green><property>systems/electrical/outputs/pltflt-norm</property><scale>0.001</scale></green>
+			<blue><property>systems/electrical/outputs/pltflt-norm</property><scale>0.001</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

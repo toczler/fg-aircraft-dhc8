@@ -231,6 +231,7 @@ setlistener("sim/signals/fdm-initialized", func {
 		"mipmapping": 1
 	});
 	EADI_display.addPlacement({"node": "EADI.screen"});
+	EADI_display.addPlacement({"node": "EADI.screen", "texture": "emissive"});   # next: glows (2024.1: no texture of this name)
 	var groupEADImain = EADI_display.createGroup();
 
 	EADI_main = canvas_EADI_main.new(groupEADImain, "Aircraft/DHC-8/Models/Cockpit/Instruments/EADI/EADI.svg");

@@ -122,6 +122,43 @@
 		<texture-prop>texture</texture-prop>
 		<texture>dhc-8-200.png</texture>
 	</animation>
+	<!-- FlightGear next (2024.2) no longer knows the "material" animation;
+	     there "pbr" sets the livery. 2024.1 skips "pbr", so both work. -->
+	<animation>
+		<type>pbr</type>
+		<object-name>fuselage</object-name>
+		<object-name>engines</object-name>
+		<object-name>hstab</object-name>
+		<object-name>elevator</object-name>
+		<object-name>elevator.spring.tab</object-name>
+		<object-name>elevator.trim.tab</object-name>
+		<object-name>vstab</object-name>
+		<object-name>vstab2</object-name>
+		<object-name>fore.rudder</object-name>
+		<object-name>aft.rudder</object-name>
+		<object-name>doorF</object-name>
+		<object-name>doorLH</object-name>
+		<object-name>doorRF</object-name>
+		<object-name>doorRH</object-name>
+		<object-name>doorC</object-name>
+		<object-name>geardoorF1</object-name>
+		<object-name>geardoorF2</object-name>
+		<object-name>geardoorF3</object-name>
+		<object-name>geardoorF4</object-name>
+		<object-name>geardoorL1</object-name>
+		<object-name>geardoorL2</object-name>
+		<object-name>geardoorL3</object-name>
+		<object-name>geardoorL4</object-name>
+		<object-name>geardoorL5</object-name>
+		<object-name>geardoorL6</object-name>
+		<object-name>geardoorR1</object-name>
+		<object-name>geardoorR2</object-name>
+		<object-name>geardoorR3</object-name>
+		<object-name>geardoorR4</object-name>
+		<object-name>geardoorR5</object-name>
+		<object-name>geardoorR6</object-name>
+		<base-color-texture-prop>/sim/model/livery/texture</base-color-texture-prop>
+	</animation>
 	<!--Pushback Truck-->
 	<model>
 		<name>Pushback</name>
@@ -141,6 +178,37 @@
 		<usage>interior</usage>
 		<path>Interior/interior-200.xml</path>
 	</model>
+	<!--Pilots: captain on the left, first officer on the right-->
+	<model>
+		<name>Captain</name>
+		<path>Aircraft/DHC-8/Models/Human/captain.xml</path>
+		<offsets><x-m>-4.605</x-m><y-m>-0.499</y-m><z-m>-1.057</z-m></offsets>
+	</model>
+	<model>
+		<name>FirstOfficer</name>
+		<path>Aircraft/DHC-8/Models/Human/first-officer.xml</path>
+		<offsets><x-m>-4.605</x-m><y-m>0.499</y-m><z-m>-1.057</z-m></offsets>
+	</model>
+	<animation>
+		<type>select</type>
+		<object-name>Captain</object-name>
+		<condition>
+			<and>
+				<not-equals><property>sim/current-view/view-number</property><value>0</value></not-equals>
+				<not><property>sim/model/crew/hide</property></not>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>FirstOfficer</object-name>
+		<condition>
+			<and>
+				<not-equals><property>sim/current-view/view-number</property><value>103</value></not-equals>
+				<not><property>sim/model/crew/hide</property></not>
+			</and>
+		</condition>
+	</animation>
 	<!--Cockpit-->
 	<model>
 		<usage>interior</usage>

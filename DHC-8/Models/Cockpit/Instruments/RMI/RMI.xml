@@ -8,11 +8,6 @@
 		<needle n="0" type="string">instrumentation/rmi[0]/needle-deg[0]</needle>
 		<needle n="1" type="string">instrumentation/rmi[0]/needle-deg[1]</needle>
 	</params>
-	<effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>rmi.front</object-name>
-		<object-name>rmi.compass</object-name>
-	</effect>
 	<animation>
 		<type>material</type>
 		<object-name>rmi.front</object-name>
@@ -99,5 +94,59 @@
 		<axis>
 			<x>  1 </x>
 		</axis>
+	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/RMI/rmi-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>rmi.front</object-name>
+		<object-name>rmi.compass</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>rmi.front</object-name>
+		<object-name>rmi.compass</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/pltflt-norm</property><scale>0.005</scale></red>
+			<green><property>systems/electrical/outputs/pltflt-norm</property><scale>0.0025</scale></green>
+			<blue><property>systems/electrical/outputs/pltflt-norm</property><scale>0.0025</scale></blue>
+		</emissive-factor>
+	</animation>
+	<effect>
+		<inherits-from>../../../Effects/interior/lit-opaque</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Instruments/RMI/rmi-leucht-opak.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>rmi.selector1</object-name>
+		<object-name>rmi.selector2</object-name>
+		<object-name>rmi.needle1</object-name>
+		<object-name>rmi.needle2</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>rmi.selector1</object-name>
+		<object-name>rmi.selector2</object-name>
+		<object-name>rmi.needle1</object-name>
+		<object-name>rmi.needle2</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/pltflt-norm</property><scale>0.002</scale></red>
+			<green><property>systems/electrical/outputs/pltflt-norm</property><scale>0.001</scale></green>
+			<blue><property>systems/electrical/outputs/pltflt-norm</property><scale>0.001</scale></blue>
+		</emissive-factor>
 	</animation>
 </PropertyList>

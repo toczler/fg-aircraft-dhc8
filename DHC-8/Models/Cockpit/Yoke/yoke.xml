@@ -3,6 +3,9 @@
 
     <path>yoke.ac</path>
 
+	<!-- cockpit-grain effect removed (it gave a green tint); the yokes are now dark and matte
+	     (darker yoke.png, material specular 0.15 / shininess 16). -->
+
 <!-- Yoke L -->
 <animation>
         <type>rotate</type>

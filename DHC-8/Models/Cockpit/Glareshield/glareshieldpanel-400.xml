@@ -34,25 +34,6 @@
 		<object-name>master_warning.R.light</object-name>
 		<object-name>master_caution.L.light</object-name>
 		<object-name>master_caution.R.light</object-name>
-		<object-name>glareshieldpanel.lit</object-name>
-		<object-name>autopilotpanel.lit</object-name>
-		<object-name>ias.lit</object-name>
-		<object-name>vs.lit</object-name>
-		<object-name>vnav.lit</object-name>
-		<object-name>alt.lit</object-name>
-		<object-name>altsel.lit</object-name>
-		<object-name>hdg.lit</object-name>
-		<object-name>nav.lit</object-name>
-		<object-name>appr.lit</object-name>
-		<object-name>bc.lit</object-name>
-		<object-name>stby.lit</object-name>
-		<object-name>ap.lit</object-name>
-		<object-name>yd.lit</object-name>
-		<object-name>hsisel.lit</object-name>
-		<object-name>crsL</object-name>
-		<object-name>crsR</object-name>
-		<object-name>hdgL</object-name>
-		<object-name>hdgR</object-name>
 	</effect>
 	<!--Lighting-->
 	<animation>
@@ -1225,4 +1206,96 @@
 			</greater-than>
 		</condition>
 	</animation>
+	<!-- Night lighting also in FlightGear next (material emission has no effect there).
+	     2024.1: the lit effects inherit from model-default/model-transparent, pbr is skipped. -->
+	<effect>
+		<inherits-from>../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Glareshield/glareshield-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>glareshieldpanel.lit</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>glareshieldpanel.lit</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
+	</animation>
+	<effect>
+		<inherits-from>../../Effects/interior/lit-panel</inherits-from>
+		<parameters>
+			<texture n="3">
+				<image>Aircraft/DHC-8/Models/Cockpit/Glareshield/autopilot-400-leucht.png</image>
+				<type>2d</type>
+				<filter>linear-mipmap-linear</filter>
+				<wrap-s>repeat</wrap-s>
+				<wrap-t>repeat</wrap-t>
+			</texture>
+		</parameters>
+		<object-name>autopilotpanel.lit</object-name>
+		<object-name>ias.lit</object-name>
+		<object-name>vs.lit</object-name>
+		<object-name>vnav.lit</object-name>
+		<object-name>alt.lit</object-name>
+		<object-name>altsel.lit</object-name>
+		<object-name>hdg.lit</object-name>
+		<object-name>nav.lit</object-name>
+		<object-name>appr.lit</object-name>
+		<object-name>bc.lit</object-name>
+		<object-name>stby.lit</object-name>
+		<object-name>ap.lit</object-name>
+		<object-name>yd.lit</object-name>
+		<object-name>hsisel.lit</object-name>
+		<object-name>crsL</object-name>
+		<object-name>crsR</object-name>
+		<object-name>hdgL</object-name>
+		<object-name>hdgR</object-name>
+	</effect>
+	<animation>
+		<type>pbr</type>
+		<object-name>autopilotpanel.lit</object-name>
+		<object-name>ias.lit</object-name>
+		<object-name>vs.lit</object-name>
+		<object-name>vnav.lit</object-name>
+		<object-name>alt.lit</object-name>
+		<object-name>altsel.lit</object-name>
+		<object-name>hdg.lit</object-name>
+		<object-name>nav.lit</object-name>
+		<object-name>appr.lit</object-name>
+		<object-name>bc.lit</object-name>
+		<object-name>stby.lit</object-name>
+		<object-name>ap.lit</object-name>
+		<object-name>yd.lit</object-name>
+		<object-name>hsisel.lit</object-name>
+		<object-name>crsL</object-name>
+		<object-name>crsR</object-name>
+		<object-name>hdgL</object-name>
+		<object-name>hdgR</object-name>
+		<emissive-factor>
+			<red><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></red>
+			<green><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></green>
+			<blue><property>systems/electrical/outputs/glareshield-norm</property><scale>0.01</scale></blue>
+		</emissive-factor>
+	</animation>
+	<!-- Draw the light layers (*.lit) transparent; 2024.1 detected this on its own,
+	     FlightGear next draws them as white areas without this effect -->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>ap_diseng.lit</object-name>
+		<object-name>below_gs.lit</object-name>
+		<object-name>elevtrimoffL.lit</object-name>
+		<object-name>gpws_pull_up_test.lit</object-name>
+		<object-name>spoilerbtnL.lit</object-name>
+		<object-name>stickpushoffL.lit</object-name>
+		<object-name>terrain_inhibit.lit</object-name>
+	</effect>
 </PropertyList>

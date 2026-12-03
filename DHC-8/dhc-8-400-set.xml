@@ -575,10 +575,11 @@
 	</it-autoflight>
 	
 	<nasal>
+		<!-- Modules procedures/displaypages/cdu removed - the files are missing in the package (also in release 2024) -->
 		<dhc_8_400>
 			<file>Nasal/electrical-common.nas</file>
 			<file>Nasal/400/fadec.nas</file>
-			<file>Nasal/400/cautionlights.nas</file>
+			<file>Nasal/cautionlights.nas</file> <!-- Path corrected, the file is not in Nasal/400 -->
 			<file>Nasal/400/spm.nas</file>
 			<file>Nasal/400/gpws.nas</file>
 			<file>Nasal/400/electrical.nas</file>
@@ -587,25 +588,6 @@
 			<file>Nasal/fuel.nas</file>
 			<file>Nasal/pneumatics.nas</file>
 		</dhc_8_400>
-		<procedures>
-			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsDB.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsWP.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsTP.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/Procedures/fmsTransition.nas</file>
-		</procedures>
-		<displaypages>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/CduStart.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltPlan.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltList.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltDeparture.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/FltDestination.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/NavPages.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/Performance.nas</file>
-			<file>Models/Cockpit/Pedestal/Front/CDU/DispPages/Progress.nas</file>
-		</displaypages>
-		<cdu>
-			<file>Models/Cockpit/Pedestal/Front/CDU/CDU.nas</file>
-		</cdu>
 		<!--	Call Instruments last as they may rely on other systems being available	-->
 		<canvas_eis>
 			<file>Models/Cockpit/Instruments/EIS/canvas/eis-setup.nas</file>

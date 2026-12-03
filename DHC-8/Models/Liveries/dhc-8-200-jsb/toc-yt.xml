@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PropertyList>
+	<sim>
+		<model>
+			<livery>
+				<name type="string">Air Toczler YouTube (D-BTOC)</name>
+				<texture>Liveries/dhc-8-200-jsb/toc-yt.png</texture>
+				<callsign type="string">D-BTOC</callsign>
+			</livery>
+		</model>
+	</sim>
+</PropertyList>
