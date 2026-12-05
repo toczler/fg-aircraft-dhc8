@@ -96,6 +96,9 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 ### Darker and matte yokes
 - `yoke.png` darker, material less glossy (looked like chrome in next), grain effect removed (gave a green tint in 2024.1).
 
+### Checklist on the yoke chart holder
+- The plate on each control wheel is the chart holder (the DHC-8-100/200/300 MMEL lists two "control wheel chart holders"). It was plain white and now carries a clipped checklist card with the aircraft's own normal checklist (`Checklists/checklists-123.xml`: pre start-up, engine start), drawn into `yoke.png`.
+
 ### Panel colour (-100/-200/-300)
 - Photos of real -100/-200/-300 show a panel of matte painted metal in dark blue-grey; in the model it was light grey. Panel textures shifted to dark blue-grey (shading, screws, labels, scales unchanged). The Q400 shares these files and stays unchanged: dark copies `cockpit-123.png`, `glareshield-123.png` are selected via `/sim/dhc8-panel/*` from `dhc-8-123-common.xml`.
 
