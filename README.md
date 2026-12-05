@@ -9,7 +9,7 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 ## What is different
 
 - **Realistic fuel flow** for the PW123 (it was about three times too high) and **smoother propeller and engine behaviour** on approach (-100/-200/-300 and Q400).
-- **Working FMS Universal UNS-1** in the -100/-200/-300: flight plan, Direct-To, NAV pages – and the autopilot flies the FMS route in **LNAV**, shown on the EHSI as RNV1.
+- **Working FMS Universal UNS-1** in the -100/-200/-300: flight plan, Direct-To, NAV pages, fuel and performance pages (FUEL, PERF), waypoint lists (LIST) – and the autopilot flies the FMS route in **LNAV**, shown on the EHSI as RNV1.
 - **Weather radar Primus 660** with a real display and echoes from FlightGear's weather.
 - **Master warning and caution** work in the -100/-200/-300.
 - **Cockpit in HD**: many textures upscaled to 4096², new matte lining, darker blue-grey panel like the real -100/-200/-300.
@@ -50,10 +50,12 @@ Liveries: menu *De Havilland Canada DHC-8-200 → Select Livery*.
 2. FPL: type waypoint identifiers and press ENTER; confirm each with ACCEPT. The flight plan is the one in FlightGear's route manager.
 3. Autopilot panel: AUX (source FMS), then NAV → LNAV. The EHSI shows RNV1, course and deviation of the active leg.
 4. DTO: Direct-To a waypoint by number or identifier.
+5. FUEL: before take-off page 1/5 with weights and fuel on board (preset from the aircraft, change with the line keys, confirm the fuel with ENTER); in flight pages 2/5 – 5/5 with elapsed time, ETE/ETA, fuel and endurance now and over the destination, range, reserves, fuel flow per engine. PERF shows a summary.
+6. LIST (with the cursor in FPL, or in DTO): airports, VORs, NDBs or waypoints around the aircraft – type the number and press ENTER.
 
 ## Known limitations
 
-- FMS: no VNAV, FUEL, PERF, TUNE, SID/STAR, no second FMS. The Q400 FMS has no function (its files are missing upstream).
+- FMS: no VNAV, TUNE, SID/STAR, no second FMS. The Q400 FMS has no function (its files are missing upstream).
 - Weather radar echoes are a first version and not yet tested in flight.
 - Not every texture was checked at night or for frame rate.
 

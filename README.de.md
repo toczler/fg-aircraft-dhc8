@@ -9,7 +9,7 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 ## Was anders ist
 
 - **Realistischer Verbrauch** des PW123 (war etwa dreimal zu hoch) und **ruhigeres Propeller- und Triebwerksverhalten** im Anflug (-100/-200/-300 und Q400).
-- **Bedienbares FMS Universal UNS-1** in der -100/-200/-300: Flugplan, Direct-To, NAV-Seiten – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
+- **Bedienbares FMS Universal UNS-1** in der -100/-200/-300: Flugplan, Direct-To, NAV-Seiten, Treibstoff- und Leistungsseiten (FUEL, PERF), Wegpunktlisten (LIST) – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
 - **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter.
 - **Master Warning und Caution** funktionieren in der -100/-200/-300.
 - **Cockpit in HD**: viele Texturen auf 4096² hochgerechnet, neue matte Verkleidung, dunkel blaugraue Tafel wie in der echten -100/-200/-300.
@@ -50,10 +50,12 @@ Lackierungen: Menü *De Havilland Canada DHC-8-200 → Select Livery*.
 2. FPL: Wegpunktkennungen eintippen und ENTER drücken, jeweils mit ACCEPT bestätigen. Der Flugplan ist der des FlightGear-Routen-Managers.
 3. Bedienteil des Autopiloten: AUX (Quelle FMS), dann NAV → LNAV. Das EHSI zeigt RNV1, Kurs und Ablage der aktiven Strecke.
 4. DTO: Direct-To zu einem Wegpunkt über Nummer oder Kennung.
+5. FUEL: vor dem Start Seite 1/5 mit Gewichten und Treibstoff an Bord (aus dem Flugzeug vorbelegt, mit den Zeilentasten änderbar, Treibstoff mit ENTER bestätigen); im Flug Seiten 2/5 – 5/5 mit Flugzeit, ETE/ETA, Treibstoff und Ausdauer jetzt und über dem Ziel, Reichweite, Reserven, Durchfluss je Triebwerk. PERF zeigt eine Zusammenfassung.
+6. LIST (mit Cursor im FPL oder im DTO): Flugplätze, VORs, NDBs oder Wegpunkte rund um das Flugzeug – Nummer eintippen, ENTER.
 
 ## Bekannte Grenzen
 
-- FMS: kein VNAV, FUEL, PERF, TUNE, SID/STAR, kein zweites FMS. Das FMS der Q400 ist ohne Funktion (Dateien fehlen schon im Original).
+- FMS: kein VNAV, TUNE, SID/STAR, kein zweites FMS. Das FMS der Q400 ist ohne Funktion (Dateien fehlen schon im Original).
 - Die Wetterradar-Echos sind eine erste Fassung und noch nicht im Flug getestet.
 - Nicht jede Textur wurde nachts oder auf Bildrate geprüft.
 

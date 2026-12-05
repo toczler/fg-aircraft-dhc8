@@ -45,26 +45,34 @@ setlistener("systems/hydraulic/psi-edp-2", func(i){
 		psi_edp_2_was=0;
 	}
 });
-setlistener("consumables/fuel/tank[0]/level-kg", func(i){
-	if(i.getValue()<60){
-		if(!fuel_1_was){
-			master_caution_sw.setValue(1);
-			fuel_1_was=1;
+# Low fuel per tank: polled once per second. A listener does not work here: level-kg is a tied
+# property of the flight model ("Cannot add listener to tied property"), so the caution never triggered.
+var fuel_low_check = func {
+	var l0 = getprop("consumables/fuel/tank[0]/level-kg");
+	var l1 = getprop("consumables/fuel/tank[1]/level-kg");
+	if (l0 != nil) {
+		if (l0 < 60) {
+			if (!fuel_1_was) {
+				master_caution_sw.setValue(1);
+				fuel_1_was = 1;
+			}
+		} else {
+			fuel_1_was = 0;
 		}
-	}else{
-		fuel_1_was=0;
 	}
-});
-setlistener("consumables/fuel/tank[1]/level-kg", func(i){
-	if(i.getValue()<60){
-		if(!fuel_2_was){
-			master_caution_sw.setValue(1);
-			fuel_2_was=1;
+	if (l1 != nil) {
+		if (l1 < 60) {
+			if (!fuel_2_was) {
+				master_caution_sw.setValue(1);
+				fuel_2_was = 1;
+			}
+		} else {
+			fuel_2_was = 0;
 		}
-	}else{
-		fuel_2_was=0;
 	}
-});
+};
+var fuel_low_timer = maketimer(1, fuel_low_check);
+fuel_low_timer.start();
 setlistener("systems/electrical/outputs/pitot-heat[0]", func(i){
 	if(i.getValue()<15){
 		if(!ph1_was){

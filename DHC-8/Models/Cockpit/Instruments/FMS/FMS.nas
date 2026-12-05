@@ -27,6 +27,16 @@
 #                                               (it-autoflight.nas then leaves it alone)
 # While the FMS is off or has no TO waypoint, valid and sequencing are 0 and
 # the autopilot works as before.
+#
+# Stage 4:
+# Pages FUEL 1/5 - 5/5 (weights, reserves, fuel on board from the summed-up fuel flow,
+# range, fuel over destination, fuel flow per engine with FAIL and manual entry),
+# PERF 1/1 (summary), LIST (airports/VOR/NDB/waypoints around the present position, selected
+# by number in FPL and DTO), message FUEL FLOW FAIL.  Display and calculation in the FMS only:
+# none of it acts on the aircraft, the autopilot or the flight plan unless keys are pressed.
+# Values to read: /instrumentation/FMS/fuel/...
+# VNAV (its use is prohibited in the -200/-300) and TUNE (the radios have their own control
+# units) are not built; the keys have no effect.
 
 # ---------------------------------------------------------------------------------------
 # Settings
@@ -49,6 +59,15 @@ var STEER_MAX = 45.0;           # largest intercept angle (documented: "maximum 
 var DTO_TURN_SEC = 90.0;         # maximum time for turning onto the waypoint after a DTO (own choice)
 var DTO_TURN_DEG = 3.0;         # turn complete when the ground track points this accurately at the waypoint
 var ALERT_SEC = 15.0;           # waypoint alert this many seconds before sequencing (own choice)
+# Stage 4
+var AVG_PAX_LB = 200;           # weight per passenger on FUEL 1/5 (example value of the training manual)
+var FF_MIN_PPH = 20.0;          # below this the fuel flow counts as "no signal" (own choice)
+var FF_FAIL_SEC = 240.0;        # this long without a signal in flight -> FAIL (documented: "longer than four minutes")
+var LIST_PER_PAGE = 7;          # entries per LIST page (as in the picture of the second source)
+var LIST_MAX = 35;              # at most this many entries (own choice)
+var LIST_RANGE_APT = 150;       # search radius in NM (own choice)
+var LIST_RANGE_NAV = 200;
+var LIST_RANGE_INT = 25;
 
 var LAYERS = ["w", "g", "m", "c", "a", "k"];
 var COLORS = {
@@ -83,7 +102,7 @@ var wpt_alert = props.globals.initNode(PROP ~ "nav/wpt-alert", 0, "BOOL");
 # ---------------------------------------------------------------------------------------
 var st = {
 	power: 0,           # 0 off, 1 self test, 2 on
-	page: "OFF",        # INIT, DATA, NAV, DTO, FPL, FPLMENU, WPT, MSG
+	page: "OFF",        # INIT, DATA, NAV, DTO, FPL, FPLMENU, WPT, MSG, FUEL, PERF, LIST
 	prev: "NAV",        # page for RETURN
 	pg: 1,              # page number
 	entry: "",          # entry in the cursor field
@@ -106,6 +125,38 @@ var st = {
 	note_until: 0,
 	steer_warned: 0,    # steering error already reported
 	nav: { valid: 0 }
+};
+
+# Stage 4: fuel (all weights in LBS) and LIST
+var fu = {
+	basic: 0,           # BASIC WT: empty weight + crew (from the model)
+	pax_n: nil,         # number of passengers
+	pax_wt: 0,
+	cargo: 0,
+	zfw_man: nil,       # ZFW entered directly (PAX/CARGO then not used)
+	alt: nil,           # reserves: ALTERNATE, HOLD, EXTRA
+	hold: nil,
+	extra: nil,
+	res_man: nil,       # TOTAL RESRVS entered directly
+	fob: 0,             # FUEL ONBOARD: initial value minus summed-up fuel flow
+	confirmed: 0,       # FUEL ONBOARD confirmed with ENTER
+	used: [0, 0],       # used per engine
+	man_ff: [nil, nil], # fuel flow entered by hand (FUEL 5/5)
+	fail: [0, 0],       # FAIL shown
+	low_since: [nil, nil],
+	last_t: nil,
+	airborne: 0,
+	seen_ground: 0,
+	to_time: nil,       # take-off time (UTC seconds)
+	ldg_time: nil,
+	utc_off: 0,         # hours local time - UTC (FUEL 2/5, L3)
+	field: ""           # field with the cursor on the FUEL pages
+};
+var ls = {
+	kind: "VOR",        # APT, VOR, NDB, INT, FPLAN
+	items: [],
+	pg: 1,
+	entry: ""
 };
 
 var FMS_display = nil;
@@ -475,7 +526,7 @@ var plan_insert = func(cand, i, make_to = 0) {
 			call(func { fp.insertWP(wp, i); }, [], nil, nil, err);
 		}
 		if (size(err) > 0) {
-			warn("Einfuegen " ~ cand.ident, err);
+			warn("Insert " ~ cand.ident, err);
 			return 0;
 		}
 	}
@@ -485,7 +536,7 @@ var plan_insert = func(cand, i, make_to = 0) {
 	if (make_to) {
 		after_edit(i, 1);
 	} else {
-		after_edit((c >= 0 and i < c) ? c + 1 : c);
+		after_edit((c >= 0 and i <= c) ? c + 1 : c);
 	}
 	return 1;
 };
@@ -503,7 +554,7 @@ var plan_delete = func(i) {
 	var err = [];
 	call(func { fp.deleteWP(i); }, [], nil, nil, err);
 	if (size(err) > 0) {
-		warn("Loeschen " ~ name, err);
+		warn("Delete " ~ name, err);
 		return 0;
 	}
 	if (was_dep) { call(func { fp.departure = nil; }, [], nil, nil, err); }
@@ -533,7 +584,7 @@ var plan_clear = func {
 		err = [];
 		call(func { fp.deleteWP(0); }, [], nil, nil, err);
 		if (size(err) > 0) {
-			warn("Flugplan loeschen", err);
+			warn("Delete flight plan", err);
 			break;
 		}
 		guard += 1;
@@ -871,7 +922,7 @@ var do_dto = func(i) {
 # Pages
 # ---------------------------------------------------------------------------------------
 var open_page = func(name) {
-	if (st.page != name and st.page != "WPT" and st.page != "FPLMENU" and st.page != "OFF") {
+	if (st.page != name and st.page != "WPT" and st.page != "FPLMENU" and st.page != "LIST" and st.page != "OFF") {
 		st.prev = st.page;
 	}
 	st.page = name;
@@ -943,6 +994,10 @@ var data_key = func(k) {
 # ---- MESSAGE ----
 var msg_draw = func {
 	title("MESSAGE", 1, 1);
+	var m = msgs_now();
+	for (var i = 0; i < size(m) and i < 7; i += 1) {
+		put(2 + i, 0, m[i], "a");
+	}
 	putr(10, "RETURN>");
 };
 
@@ -1230,6 +1285,36 @@ var wpt_back = func {
 	mainpage.setValue(kind);
 };
 
+# take over a waypoint (after ACCEPT or selection from LIST): st.pend says where to
+var accept_cand = func(cand) {
+	if (st.pend.kind == "FPL") {
+		var n = plan_size();
+		var i = st.pend.index;
+		var ok = plan_insert(cand, i);
+		wpt_back();
+		st.entry = "";
+		if (ok) {
+			# cursor follows: at the end to the new empty line, otherwise to the moved waypoint
+			st.cursor = (i >= n) ? plan_size() : i + 1;
+			st.pg = int(st.cursor / PER_PAGE) + 1;
+		} else {
+			set_note("NOT INSERTED");
+		}
+	} else {
+		# DTO to a waypoint not in the flight plan: insert before the TO waypoint
+		var t = to_index();
+		if (t < 0) { t = 0; }
+		var ok = plan_insert(cand, t, 1);
+		wpt_back();
+		st.entry = "";
+		if (ok) {
+			do_dto(t);
+		} else {
+			set_note("NOT INSERTED");
+		}
+	}
+};
+
 var wpt_key = func(k) {
 	var total = size(st.cands);
 	if (k == "NEXT") {
@@ -1239,33 +1324,7 @@ var wpt_key = func(k) {
 	} elsif (k == "R5") {
 		wpt_back();
 	} elsif (k == "ENTER" or k == "L5") {
-		var cand = st.cands[st.cand_i];
-		if (st.pend.kind == "FPL") {
-			var n = plan_size();
-			var i = st.pend.index;
-			var ok = plan_insert(cand, i);
-			wpt_back();
-			st.entry = "";
-			if (ok) {
-				# cursor follows: at the end to the new empty line, otherwise to the moved waypoint
-				st.cursor = (i >= n) ? plan_size() : i + 1;
-				st.pg = int(st.cursor / PER_PAGE) + 1;
-			} else {
-				set_note("NOT INSERTED");
-			}
-		} else {
-			# DTO to a waypoint not in the flight plan: insert before the TO waypoint
-			var t = to_index();
-			if (t < 0) { t = 0; }
-			var ok = plan_insert(cand, t, 1);
-			wpt_back();
-			st.entry = "";
-			if (ok) {
-				do_dto(t);
-			} else {
-				set_note("NOT INSERTED");
-			}
-		}
+		accept_cand(st.cands[st.cand_i]);
 	}
 };
 
@@ -1358,6 +1417,755 @@ var dto_key = func(k) {
 	}
 };
 
+# ---------------------------------------------------------------------------------------
+# Stage 4: fuel (FUEL 1/5 - 5/5), PERF 1/1, LIST
+# Sources: see CHANGES.md (FMS)
+# ---------------------------------------------------------------------------------------
+
+# fuel flow of one engine from its sensor (LBS/h)
+var sensor_ff = func(i) {
+	var v = getprop("/engines/engine[" ~ i ~ "]/fuel-flow_pph");
+	if (v == nil or v < 0) { return 0; }
+	return v;
+};
+
+# fuel flow the FMS calculates with: manual entry before sensor; FAIL without manual entry gives 0
+var eng_ff = func(i) {
+	if (fu.man_ff[i] != nil) { return fu.man_ff[i]; }
+	if (fu.fail[i]) { return 0; }
+	return sensor_ff(i);
+};
+
+var sim_sec = func {
+	var t = getprop("/sim/time/elapsed-sec");
+	if (t == nil) { return systime(); }
+	return t;
+};
+
+var is_airborne = func {
+	var w1 = getprop("/gear/gear[1]/wow");
+	var w2 = getprop("/gear/gear[2]/wow");
+	if (w1 == nil or w2 == nil) {
+		return ((getprop("/velocities/groundspeed-kt") or 0) > 60) ? 1 : 0;
+	}
+	return (!w1 and !w2) ? 1 : 0;
+};
+
+var rnd = func(v) {
+	return v < 0 ? -int(-v + 0.5) : int(v + 0.5);
+};
+
+var num5 = func(v) {
+	if (v == nil) { return "-----"; }
+	return sprintf("%5d", rnd(v));
+};
+
+# duration in minutes as hh+mm (ENDURANCE, ELAPSED) or hh:mm (ETE)
+var fmt_dur = func(minutes, sep = "+") {
+	if (minutes == nil or minutes < 0) { return "--" ~ sep ~ "--"; }
+	var h = int(minutes / 60);
+	var m = int(minutes - h * 60);
+	if (h > 99) { return "--" ~ sep ~ "--"; }
+	return sprintf("%02d%s%02d", h, sep, m);
+};
+
+# specific range NM/LB: below 1 without leading zero (.227)
+var fmt_sr = func(v) {
+	if (v == nil) { return "----"; }
+	if (v >= 10) { return sprintf("%4.1f", v); }
+	if (v >= 1) { return sprintf("%4.2f", v); }
+	return substr(sprintf("%5.3f", v), 1);
+};
+
+# preset at power-up: weights and fuel quantity from the model.
+# (In the real unit the crew enters these values on FUEL 1/5; the preset is our own
+# choice.  After that the FMS, like the original, only counts down with the fuel flow.)
+var fuel_reset = func {
+	var pm = "/fdm/jsbsim/inertia/pointmass-weight-lbs";
+	fu.basic = (getprop("/fdm/jsbsim/inertia/empty-weight-lbs") or 0) + (getprop(pm ~ "[0]") or 0);
+	var pw = (getprop(pm ~ "[1]") or 0) + (getprop(pm ~ "[2]") or 0);
+	fu.pax_n = rnd(pw / AVG_PAX_LB);
+	fu.pax_wt = pw;
+	fu.cargo = getprop(pm ~ "[3]") or 0;
+	fu.zfw_man = nil;
+	fu.alt = nil;
+	fu.hold = nil;
+	fu.extra = nil;
+	fu.res_man = nil;
+	var tot = getprop("/consumables/fuel/total-fuel-lbs");
+	if (tot == nil) {
+		tot = (getprop("/consumables/fuel/tank[0]/level-lbs") or 0) + (getprop("/consumables/fuel/tank[1]/level-lbs") or 0);
+	}
+	fu.fob = tot;
+	fu.confirmed = 0;
+	fu.used = [0, 0];
+	fu.man_ff = [nil, nil];
+	fu.fail = [0, 0];
+	fu.low_since = [nil, nil];
+	fu.last_t = nil;
+	fu.airborne = 0;
+	fu.seen_ground = 0;
+	fu.to_time = nil;
+	fu.ldg_time = nil;
+	fu.utc_off = 0;
+	fu.field = "";
+};
+
+# destination = last waypoint of the flight plan; distance along the flight plan to it
+var dest_calc = func {
+	var d = { valid: 0, id: "", dist: nil, ete: nil, eta: nil };
+	var r = st.nav;
+	var n = plan_size();
+	if (!r.valid or n < 1) { return d; }
+	var last = wp_info(n - 1);
+	var to = wp_info(r.to_idx);
+	if (last == nil or to == nil) { return d; }
+	var dist = r.dist;
+	var prev = wp_coord(to);
+	for (var i = r.to_idx + 1; i < n; i += 1) {
+		var info = wp_info(i);
+		if (info == nil) { continue; }
+		var c = wp_coord(info);
+		dist = dist + prev.distance_to(c) * M2NM;
+		prev = c;
+	}
+	d.valid = 1;
+	d.id = last.ident;
+	d.dist = dist;
+	if (r.gs > 30) {
+		d.ete = dist / r.gs * 60;
+		d.eta = utc_sec() + d.ete * 60;
+	}
+	return d;
+};
+
+# all values of the pages FUEL 2-5 and PERF
+var fuel_now = func {
+	var f = {};
+	f.ff1 = eng_ff(0);
+	f.ff2 = eng_ff(1);
+	f.ff = f.ff1 + f.ff2;
+	f.ff_ok = (f.ff >= FF_MIN_PPH) ? 1 : 0;
+	f.gs = st.nav.gs;
+	f.fob = fu.fob;
+	if (fu.zfw_man != nil) {
+		f.zfw = fu.zfw_man;
+	} else {
+		f.zfw = fu.basic + (fu.pax_wt == nil ? 0 : fu.pax_wt) + (fu.cargo == nil ? 0 : fu.cargo);
+	}
+	f.gross = f.zfw + f.fob;
+	if (fu.res_man != nil) {
+		f.res = fu.res_man;
+	} elsif (fu.alt != nil and fu.hold != nil and fu.extra != nil) {
+		f.res = fu.alt + fu.hold + fu.extra;
+	} else {
+		f.res = nil;
+	}
+	f.dest = dest_calc();
+	f.end_now = nil;
+	f.rng_now = nil;
+	f.burn = nil;
+	f.fob_ovhd = nil;
+	f.end_ovhd = nil;
+	f.rng_ovhd = nil;
+	f.gross_ovhd = nil;
+	f.excess = nil;
+	f.gnd_sr = nil;
+	f.air_sr = nil;
+	f.esad = nil;
+	f.tas = getprop("/fdm/jsbsim/velocities/vtrue-kts");
+	if (f.tas == nil) { f.tas = getprop("/instrumentation/airspeed-indicator/true-speed-kt"); }
+	f.sat = getprop("/environment/temperature-degc");
+	f.headwind = (st.nav.valid) ? st.nav.headwind : nil;
+	var moving = (f.gs > 30) ? 1 : 0;
+	if (f.ff_ok) {
+		f.end_now = f.fob / f.ff * 60;
+		if (moving) {
+			f.rng_now = f.end_now / 60 * f.gs;
+			f.gnd_sr = f.gs / f.ff;
+			if (f.tas != nil) { f.air_sr = f.tas / f.ff; }
+		}
+		if (f.dest.ete != nil) {
+			f.burn = f.ff * f.dest.ete / 60;
+			f.fob_ovhd = f.fob - f.burn;
+			f.gross_ovhd = f.gross - f.burn;
+			if (f.res != nil) { f.excess = f.fob_ovhd - f.res; }
+			if (f.fob_ovhd > 0) {
+				f.end_ovhd = f.fob_ovhd / f.ff * 60;
+				f.rng_ovhd = f.end_ovhd / 60 * f.gs;
+			} else {
+				f.end_ovhd = 0;
+				f.rng_ovhd = 0;
+			}
+		}
+	}
+	if (moving and f.tas != nil and f.dest.dist != nil) {
+		f.esad = f.dest.dist * f.tas / f.gs;
+	}
+	f.elapsed = nil;
+	if (fu.to_time != nil) {
+		var bis = (fu.ldg_time != nil) ? fu.ldg_time : utc_sec();
+		var e = bis - fu.to_time;
+		if (e < 0) { e = e + 86400; }
+		f.elapsed = e / 60;
+	}
+	return f;
+};
+
+var fuel_export = func(f) {
+	var p = PROP ~ "fuel/";
+	setprop(p ~ "onboard-lbs", f.fob);
+	setprop(p ~ "flow-pph", f.ff);
+	setprop(p ~ "used-lbs[0]", fu.used[0]);
+	setprop(p ~ "used-lbs[1]", fu.used[1]);
+	setprop(p ~ "gross-weight-lbs", f.gross);
+	setprop(p ~ "flow-fail[0]", fu.fail[0]);
+	setprop(p ~ "flow-fail[1]", fu.fail[1]);
+	setprop(p ~ "overhead-lbs", f.fob_ovhd == nil ? -1 : f.fob_ovhd);
+	setprop(p ~ "endurance-min", f.end_now == nil ? -1 : f.end_now);
+	setprop(p ~ "range-nm", f.rng_now == nil ? -1 : f.rng_now);
+	setprop(p ~ "reserves-lbs", f.res == nil ? -1 : f.res);
+	setprop(p ~ "destination-distance-nm", f.dest.dist == nil ? -1 : f.dest.dist);
+	setprop(PROP ~ "msg/count", size(msgs_now()));
+};
+
+# fuel calculation: fuel on board = initial value minus summed-up fuel flow (like the original:
+# no link to the tank gauges).  Runs twice per second in simulation time.
+var fuel_tick = func {
+	if (st.power != 2 or !has_power()) {
+		fu.last_t = nil;
+		return;
+	}
+	var now = sim_sec();
+	var dt = (fu.last_t == nil) ? 0 : now - fu.last_t;
+	fu.last_t = now;
+	if (dt < 0) { dt = 0; }
+	if (dt > 10) { dt = 10; }
+	var air = is_airborne();
+	if (air and !fu.airborne) {
+		# lift-off happened during this step: take its start, as the fuel burn does (otherwise ELAPSED lags 1 s)
+		fu.to_time = fu.seen_ground ? utc_sec() - dt : nil;
+		if (fu.to_time != nil and fu.to_time < 0) { fu.to_time = fu.to_time + 86400; }    # lift-off just before 00:00 UTC
+		fu.ldg_time = nil;
+	}
+	if (!air and fu.airborne) { fu.ldg_time = utc_sec(); }
+	if (!air) { fu.seen_ground = 1; }
+	fu.airborne = air;
+	for (var i = 0; i < 2; i += 1) {
+		# sensor gives nothing in flight: after FF_FAIL_SEC show FAIL and message FUEL FLOW FAIL
+		if (air and sensor_ff(i) < FF_MIN_PPH) {
+			if (fu.low_since[i] == nil) {
+				fu.low_since[i] = now;
+			} elsif (now - fu.low_since[i] >= FF_FAIL_SEC and fu.man_ff[i] == nil) {
+				fu.fail[i] = 1;
+			}
+		} else {
+			fu.low_since[i] = nil;
+		}
+		var burn = eng_ff(i) * dt / 3600;
+		fu.used[i] = fu.used[i] + burn;
+		fu.fob = fu.fob - burn;
+	}
+	if (fu.fob < 0) { fu.fob = 0; }
+	fuel_export(fuel_now());
+};
+
+var fuel_warned = 0;
+var fuel_safe_tick = func {
+	var err = [];
+	call(fuel_tick, [], nil, nil, err);
+	if (size(err) > 0 and !fuel_warned) {
+		warn("Fuel calculation", err);
+		fuel_warned = 1;
+	}
+};
+
+var msgs_now = func {
+	var m = [];
+	if (fu.fail[0] or fu.fail[1]) { append(m, "FUEL FLOW FAIL"); }
+	return m;
+};
+
+# ---- FUEL 1/5 - 5/5 ----
+var fuel_open = func {
+	open_page("FUEL");
+	fu.field = "";
+	# on the ground before the first take-off and before the quantity is confirmed page 1, otherwise
+	# (in flight and after landing, to see ELAPSED) page 2
+	st.pg = (!fu.confirmed and !is_airborne() and fu.to_time == nil) ? 1 : 2;
+};
+
+var fuel_field = func(row, col, name, v, layer = "g") {
+	if (fu.field == name) {
+		puti(row, col, sprintf("%5s", st.entry));
+	} else {
+		put(row, col, num5(v), layer);
+	}
+};
+
+var fuel_head = func(f) {
+	put(1, 0, "FUELFLOW");
+	put(1, 9, "LBS", "c");
+	putr(1, "GS");
+	put(2, 0, num5(f.ff), "g");
+	put(2, 19, num5(f.gs), "g");
+};
+
+var fuel_now_ovhd = func(row, f) {
+	put(row, 2, "NOW");
+	put(row, 12, "OVHD");
+	if (f.dest.valid) { putr(row, f.dest.id, "g"); }
+};
+
+var fuel_draw = func {
+	if (st.pg > 5) { st.pg = 1; }
+	if (st.pg < 1) { st.pg = 5; }
+	title("FUEL", st.pg, 5);
+	var f = fuel_now();
+	if (st.pg == 1) {
+		put(1, 0, "BASIC WT");
+		put(1, 9, "LBS", "c");
+		putr(1, "ALTERNATE");
+		put(2, 0, num5(fu.basic), "g");
+		fuel_field(2, 19, "ALT", fu.alt);
+		if (fu.field == "PAX") {
+			put(3, 0, "PAX(");
+			puti(3, 4, sprintf("%3s", st.entry));
+			put(3, 7, sprintf(")@%d", AVG_PAX_LB));
+		} elsif (fu.pax_n != nil) {
+			put(3, 0, sprintf("PAX(%d)@%d", fu.pax_n, AVG_PAX_LB));
+		} else {
+			put(3, 0, "PAX");
+		}
+		putr(3, "HOLD");
+		put(4, 0, num5(fu.pax_wt), "g");
+		fuel_field(4, 19, "HOLD", fu.hold);
+		put(5, 0, "CARGO");
+		putr(5, "EXTRA");
+		fuel_field(6, 0, "CARGO", fu.cargo);
+		fuel_field(6, 19, "EXTRA", fu.extra);
+		put(7, 0, "ZFW");
+		putr(7, "TOTAL RESRVS");
+		fuel_field(8, 0, "ZFW", f.zfw);
+		fuel_field(8, 19, "RES", f.res);
+		put(9, 0, "GROSS WT");
+		putr(9, "FUEL ONBOARD");
+		put(10, 0, num5(f.gross), "g");
+		fuel_field(10, 19, "FOB", f.fob, fu.confirmed ? "g" : "a");
+	} elsif (st.pg == 2) {
+		fuel_head(f);
+		put(3, 0, "T/O");
+		put(3, 4, fmt_utc(fu.to_time), "g");
+		put(3, 10, "ELAPSED");
+		put(3, 19, fmt_dur(f.elapsed), "g");
+		put(4, 0, "TO");
+		if (f.dest.valid) {
+			put(4, 3, pad(f.dest.id, 5), "g");
+			put(4, 10, fmt_dur(f.dest.ete, ":"), "g");
+			put(4, 18, sprintf("%4dNM", rnd(f.dest.dist)), "g");
+		} else {
+			put(4, 3, "-----", "g");
+		}
+		put(5, 0, "ETA UTC");
+		put(5, 10, fmt_utc(f.dest.eta), "g");
+		if (fu.field == "UTC") {
+			puti(6, 0, sprintf("%3s", st.entry));
+		} else {
+			put(6, 0, sprintf("%3d", fu.utc_off), "g");
+		}
+		put(6, 4, "LCL");
+		put(6, 10, fmt_utc(f.dest.eta == nil ? nil : f.dest.eta + fu.utc_off * 3600 + 86400), "g");
+		fuel_now_ovhd(7, f);
+		put(8, 0, num5(f.fob), "g");
+		put(8, 7, "FUEL ONBRD");
+		put(8, 19, num5(f.fob_ovhd), "g");
+		put(9, 0, fmt_dur(f.end_now), "g");
+		put(9, 7, "ENDURANCE");
+		put(9, 19, fmt_dur(f.end_ovhd), "g");
+		put(10, 0, num5(f.rng_now), "g");
+		put(10, 7, "RANGE");
+		put(10, 19, num5(f.rng_ovhd), "g");
+	} elsif (st.pg == 3) {
+		# line layout of this page: own choice (documented is only "current fuel summary")
+		fuel_head(f);
+		put(4, 0, "FUEL ONBRD");
+		put(4, 19, num5(f.fob), "g");
+		put(5, 0, "REQUIRED");
+		put(5, 19, num5(f.burn), "g");
+		put(6, 0, "OVHD");
+		if (f.dest.valid) { put(6, 5, f.dest.id, "g"); }
+		put(6, 19, num5(f.fob_ovhd), "g");
+		put(7, 0, "RESERVES");
+		put(7, 19, num5(f.res), "g");
+		put(8, 0, "EXCESS");
+		put(8, 19, num5(f.excess), (f.excess != nil and f.excess < 0) ? "a" : "g");
+	} elsif (st.pg == 4) {
+		# line layout: own choice (documented: weights, specific range)
+		fuel_now_ovhd(1, f);
+		put(2, 0, num5(f.gross), "g");
+		put(2, 7, "GROSS WT");
+		put(2, 19, num5(f.gross_ovhd), "g");
+		put(4, 0, "GND NM/LB");
+		put(4, 20, fmt_sr(f.gnd_sr), "g");
+		put(5, 0, "AIR NM/LB");
+		put(5, 20, fmt_sr(f.air_sr), "g");
+		put(7, 0, "TAS");
+		put(7, 4, f.tas == nil ? " ---" : sprintf("%4d", rnd(f.tas)), "g");
+		if (f.headwind != nil) {
+			put(7, 10, f.headwind >= 0 ? "HEADWIND" : "TAILWIND");
+			put(7, 20, sprintf("%4d", rnd(absf(f.headwind))), "g");
+		}
+	} else {
+		# line layout: own choice (documented: fuel flow per engine, manual entry, FAIL, USED)
+		put(1, 0, "FUEL FLOW");
+		put(1, 10, "LBS", "c");
+		putr(1, "USED");
+		for (var i = 0; i < 2; i += 1) {
+			var row = 2 + 2 * i;
+			put(row, 0, "ENG " ~ (i + 1));
+			if (fu.field == "FF" ~ (i + 1)) {
+				puti(row, 6, sprintf("%5s", st.entry));
+			} elsif (fu.man_ff[i] != nil) {
+				put(row, 6, num5(fu.man_ff[i]), "c");
+			} elsif (fu.fail[i]) {
+				put(row, 6, " FAIL", "a");
+			} else {
+				put(row, 6, num5(sensor_ff(i)), "g");
+			}
+			fuel_field(row, 19, "USED" ~ (i + 1), fu.used[i]);
+		}
+		put(6, 0, "TOTAL");
+		put(6, 6, num5(f.ff), "g");
+		put(6, 19, num5(fu.used[0] + fu.used[1]), "g");
+	}
+};
+
+# ENTER on a field of the FUEL pages: take the value, cursor moves on
+var fuel_enter = func {
+	var v = (st.entry != "") ? num(st.entry) : nil;
+	var f = fu.field;
+	var next = "";
+	if (f == "PAX") {
+		if (v != nil) {
+			fu.pax_n = v;
+			fu.pax_wt = v * AVG_PAX_LB;
+			fu.zfw_man = nil;
+			if (fu.cargo == nil) { fu.cargo = 0; }
+		}
+		next = "CARGO";
+	} elsif (f == "CARGO") {
+		if (v != nil) {
+			fu.cargo = v;
+			fu.zfw_man = nil;
+			if (fu.pax_wt == nil) { fu.pax_wt = 0; fu.pax_n = 0; }
+		}
+		next = "FOB";
+	} elsif (f == "ZFW") {
+		if (v != nil) {
+			# direct entry: PAX and CARGO not used
+			fu.zfw_man = v;
+			fu.pax_n = nil;
+			fu.pax_wt = nil;
+			fu.cargo = nil;
+		}
+		next = "FOB";
+	} elsif (f == "FOB") {
+		if (v != nil) { fu.fob = v; }
+		fu.confirmed = 1;
+	} elsif (f == "ALT") {
+		if (v != nil) { fu.alt = v; fu.res_man = nil; }
+		next = "HOLD";
+	} elsif (f == "HOLD") {
+		if (v != nil) { fu.hold = v; fu.res_man = nil; }
+		next = "EXTRA";
+	} elsif (f == "EXTRA") {
+		if (v != nil) { fu.extra = v; fu.res_man = nil; }
+	} elsif (f == "RES") {
+		if (v != nil) {
+			fu.res_man = v;
+			fu.alt = nil;
+			fu.hold = nil;
+			fu.extra = nil;
+		}
+	} elsif (f == "UTC") {
+		if (v != nil and v >= -12 and v <= 14) { fu.utc_off = v; }
+	} elsif (f == "FF1" or f == "FF2") {
+		var i = (f == "FF1") ? 0 : 1;
+		if (v != nil) {
+			fu.man_ff[i] = v;              # manual entry (e.g. 0 for the failed engine)
+		} else {
+			fu.man_ff[i] = nil;            # no entry: back to the sensor
+			fu.low_since[i] = nil;
+		}
+		fu.fail[i] = 0;
+	} elsif (f == "USED1" or f == "USED2") {
+		if (v != nil) { fu.used[(f == "USED1") ? 0 : 1] = v; }
+	}
+	fu.field = next;
+	st.entry = "";
+};
+
+var fuel_key = func(k) {
+	if (k == "NEXT" or k == "FUEL") {
+		st.pg = (st.pg >= 5) ? 1 : st.pg + 1;
+		fu.field = "";
+		st.entry = "";
+	} elsif (k == "PREV") {
+		st.pg = (st.pg <= 1) ? 5 : st.pg - 1;
+		fu.field = "";
+		st.entry = "";
+	} elsif (k == "BACK") {
+		if (size(st.entry) > 0) {
+			st.entry = substr(st.entry, 0, size(st.entry) - 1);
+		}
+	} elsif (k == "ENTER") {
+		if (fu.field != "") { fuel_enter(); }
+	} elsif (k == "PM") {
+		if (fu.field == "UTC") {
+			if (size(st.entry) > 0 and substr(st.entry, 0, 1) == "-") {
+				st.entry = substr(st.entry, 1);
+			} else {
+				st.entry = "-" ~ st.entry;
+			}
+		}
+	} elsif (size(k) == 1) {
+		var lim = (fu.field == "PAX" or fu.field == "UTC") ? 3 : 5;
+		if (fu.field != "" and only_digits(k) and size(st.entry) < lim) {
+			st.entry = st.entry ~ k;
+		}
+	} else {
+		var name = "";
+		if (st.pg == 1) {
+			if (k == "L2") { name = "PAX"; }
+			elsif (k == "L3") { name = "CARGO"; }
+			elsif (k == "L4") { name = "ZFW"; }
+			elsif (k == "R1") { name = "ALT"; }
+			elsif (k == "R2") { name = "HOLD"; }
+			elsif (k == "R3") { name = "EXTRA"; }
+			elsif (k == "R4") { name = "RES"; }
+			elsif (k == "R5") { name = "FOB"; }
+		} elsif (st.pg == 2) {
+			if (k == "L3") { name = "UTC"; }
+		} elsif (st.pg == 5) {
+			if (k == "L1") { name = "FF1"; }
+			elsif (k == "L2") { name = "FF2"; }
+			elsif (k == "R1") { name = "USED1"; }
+			elsif (k == "R2") { name = "USED2"; }
+		}
+		if (name != "") {
+			# same line key again: cursor away, nothing changed
+			fu.field = (fu.field == name) ? "" : name;
+			st.entry = "";
+		}
+	}
+};
+
+# ---- PERF 1/1 (summary, no entries) ----
+var perf_draw = func {
+	title("PERF", 1, 1);
+	var f = fuel_now();
+	put(1, 0, "GS");
+	put(1, 5, sprintf("%4d", rnd(f.gs)), "g");
+	if (f.headwind != nil) {
+		put(1, 11, f.headwind >= 0 ? "HEADWIND" : "TAILWIND");      # two blanks after the value, as on FUEL 4/5
+		put(1, 20, sprintf("%4d", rnd(absf(f.headwind))), "g");
+	}
+	put(2, 0, "ESAD");
+	put(2, 5, f.esad == nil ? " ---" : sprintf("%4d", rnd(f.esad)), "g");
+	put(2, 10, "TEMP");
+	if (f.sat != nil) { put(2, 20, sprintf("%4d", rnd(f.sat)), "g"); }
+	put(3, 0, "DIST");
+	put(3, 5, f.dest.dist == nil ? " ---" : sprintf("%4d", rnd(f.dest.dist)), "g");
+	put(3, 10, "GND NM/LB");
+	put(3, 20, fmt_sr(f.gnd_sr), "g");
+	put(4, 0, "ETE");
+	put(4, 4, fmt_dur(f.dest.ete, ":"), "g");
+	put(4, 10, "AIR NM/LB");
+	put(4, 20, fmt_sr(f.air_sr), "g");
+	put(5, 4, "ETA");
+	put(5, 8, fmt_utc(f.dest.eta == nil ? nil : f.dest.eta + fu.utc_off * 3600 + 86400), "g");
+	put(5, 15, "LCL");
+	fuel_now_ovhd(6, f);
+	put(7, 0, num5(f.gross), "g");
+	put(7, 7, "WT");
+	put(7, 15, "WT");
+	put(7, 19, num5(f.gross_ovhd), "g");
+	put(8, 0, num5(f.fob), "g");
+	put(8, 7, "FUEL ONBRD");
+	put(8, 19, num5(f.fob_ovhd), "g");
+	put(9, 0, fmt_dur(f.end_now), "g");
+	put(9, 7, "ENDURANCE");
+	put(9, 19, fmt_dur(f.end_ovhd), "g");
+	put(10, 0, num5(f.rng_now), "g");
+	put(10, 7, "RANGE");
+	put(10, 19, num5(f.rng_ovhd), "g");
+};
+
+var perf_key = func(k) {
+};
+
+# ---- LIST: select a waypoint from a list around the present position (from FPL or DTO) ----
+var LIST_TITLES = { APT: "APTS", VOR: "VORS", NDB: "NDBS", INT: "INTS", FPLAN: "FPLAN" };
+
+var list_build = func(kind) {
+	var res = [];
+	var pos = geo.aircraft_position();
+	var add = func(g, k, ident, name, lat, lon, idx) {
+		var c = geo.Coord.new().set_latlon(lat, lon);
+		append(res, {
+			ghost: g, kind: k, ident: ident, name: name, lat: lat, lon: lon,
+			dist: pos.distance_to(c) * M2NM, brg: pos.course_to(c), plan_idx: idx
+		});
+	};
+	if (kind == "FPLAN") {
+		var n = plan_size();
+		for (var i = 0; i < n and size(res) < LIST_MAX; i += 1) {
+			var info = wp_info(i);
+			if (info != nil) { add(nil, "WPT", info.ident, "", info.lat, info.lon, i); }
+		}
+		return res;
+	}
+	var err = [];
+	var found = nil;
+	var k = "WPT";
+	if (kind == "APT") {
+		k = "APT";
+		found = call(func { return findAirportsWithinRange(LIST_RANGE_APT); }, [], nil, nil, err);
+	} elsif (kind == "VOR") {
+		k = "VOR";
+		found = call(func { return findNavaidsWithinRange(LIST_RANGE_NAV, "vor"); }, [], nil, nil, err);
+	} elsif (kind == "NDB") {
+		k = "NDB";
+		found = call(func { return findNavaidsWithinRange(LIST_RANGE_NAV, "ndb"); }, [], nil, nil, err);
+	} else {
+		found = call(func { return findNavaidsWithinRange(LIST_RANGE_INT, "fix"); }, [], nil, nil, err);
+	}
+	if (size(err) > 0 or found == nil) { return res; }
+	foreach (var g; found) {
+		var ident = g.id;
+		if (ident == nil or ident == "" or size(ident) > MAX_ENTRY) { continue; }
+		var nm = "";
+		if (kind != "INT" and g.name != nil) { nm = g.name; }
+		add(g, k, ident, nm, g.lat, g.lon, -1);
+	}
+	var sorted = sort(res, func(a, b) { return a.dist < b.dist ? -1 : (a.dist > b.dist ? 1 : 0); });
+	var out = [];
+	for (var i = 0; i < size(sorted) and i < LIST_MAX; i += 1) {
+		append(out, sorted[i]);
+	}
+	return out;
+};
+
+var list_set = func(kind) {
+	ls.kind = kind;
+	ls.items = list_build(kind);
+	ls.pg = 1;
+	ls.entry = "";
+};
+
+var list_pages = func {
+	var p = int((size(ls.items) + LIST_PER_PAGE - 1) / LIST_PER_PAGE);
+	return p < 1 ? 1 : p;
+};
+
+# LIST only works when a waypoint is to be entered: FPL with cursor or DTO
+var list_open = func {
+	if (st.page == "FPL" and st.cursor >= 0) {
+		st.pend = { kind: "FPL", index: st.cursor };
+	} elsif (st.page == "DTO") {
+		st.pend = { kind: "DTO" };
+	} else {
+		return;
+	}
+	list_set("VOR");
+	st.note = "";
+	st.page = "LIST";
+	mainpage.setValue("LIST");
+};
+
+var list_draw = func {
+	var total = list_pages();
+	if (ls.pg > total) { ls.pg = total; }
+	if (ls.pg < 1) { ls.pg = 1; }
+	title("LIST", ls.pg, total);
+	put(1, 7, LIST_TITLES[ls.kind]);
+	put(1, 16, "#", "a");
+	puti(1, 17, sprintf("%2s", ls.entry));
+	put(2, 0, "<APT");
+	put(4, 0, "<NDB");
+	put(6, 0, "<INT");
+	put(8, 0, "<FPLAN");
+	putr(2, "VOR>");
+	putr(10, "RTN>");
+	for (var s = 0; s < LIST_PER_PAGE; s += 1) {
+		var i = (ls.pg - 1) * LIST_PER_PAGE + s;
+		if (i >= size(ls.items)) { break; }
+		var it = ls.items[i];
+		put(2 + s, 7, sprintf("%2d", i + 1));
+		put(2 + s, 10, pad(it.ident, 5), "g");
+		put(2 + s, 15, sprintf("%4d", rnd(it.dist)), "g");
+	}
+	var note = note_now();
+	if (note != "") { put(9, 7, note, "a"); }
+};
+
+# take the selected entry: FPL = insert at the cursor, DTO = direct to it
+var list_accept = func(it) {
+	if (st.pend.kind == "DTO") {
+		var i = it.plan_idx;
+		if (i >= 0) {
+			var info = wp_info(i);
+			if (info == nil or info.ident != it.ident) { i = -1; }
+		}
+		if (i < 0) { i = find_in_plan(it.ident); }
+		if (i >= 0) {
+			wpt_back();
+			st.entry = "";
+			do_dto(i);
+			return;
+		}
+	}
+	accept_cand(it);
+};
+
+var list_key = func(k) {
+	if (k == "NEXT" or k == "LIST") {
+		ls.pg = (ls.pg >= list_pages()) ? 1 : ls.pg + 1;
+	} elsif (k == "PREV") {
+		ls.pg = (ls.pg <= 1) ? list_pages() : ls.pg - 1;
+	} elsif (k == "L1") {
+		list_set("APT");
+	} elsif (k == "L2") {
+		list_set("NDB");
+	} elsif (k == "L3") {
+		list_set("INT");
+	} elsif (k == "L4") {
+		list_set("FPLAN");
+	} elsif (k == "R1") {
+		list_set("VOR");
+	} elsif (k == "R5") {
+		wpt_back();
+	} elsif (k == "BACK") {
+		if (size(ls.entry) > 0) {
+			ls.entry = substr(ls.entry, 0, size(ls.entry) - 1);
+		}
+	} elsif (k == "ENTER") {
+		if (ls.entry != "") {
+			var i = num(ls.entry) - 1;
+			ls.entry = "";
+			if (i >= 0 and i < size(ls.items)) {
+				list_accept(ls.items[i]);
+			} else {
+				set_note("INVALID NUMBER");
+			}
+		}
+	} elsif (size(k) == 1) {
+		if (only_digits(k) and size(ls.entry) < 2) {
+			ls.entry = ls.entry ~ k;
+		}
+	}
+};
+
 # ---- Menu of the ON/OFF DIM key (over the right half of the screen) ----
 var dim_draw = func {
 	putr(2, "    BRIGHT>");
@@ -1390,7 +2198,10 @@ var PAGES = {
 	FPL: { draw: fpl_draw, key: fpl_key },
 	FPLMENU: { draw: fplmenu_draw, key: fplmenu_key },
 	WPT: { draw: wpt_draw, key: wpt_key },
-	DTO: { draw: dto_draw, key: dto_key }
+	DTO: { draw: dto_draw, key: dto_key },
+	FUEL: { draw: fuel_draw, key: fuel_key },
+	PERF: { draw: perf_draw, key: perf_key },
+	LIST: { draw: list_draw, key: list_key }
 };
 
 # ---------------------------------------------------------------------------------------
@@ -1404,6 +2215,7 @@ var selftest_timer = maketimer(3, func {
 	if (st.power != 1) { return; }
 	st.power = 2;
 	st.init_done = 0;
+	fuel_reset();
 	var a = nearest_airport();
 	st.init_id = (a != nil) ? a.id : "";
 	open_page("INIT");
@@ -1485,7 +2297,7 @@ var steer_tick = func {
 	if (size(err) > 0) {
 		steer_off();
 		if (!st.steer_warned) {
-			warn("Lenkung", err);
+			warn("Steering", err);
 			st.steer_warned = 1;
 		}
 	}
@@ -1493,6 +2305,7 @@ var steer_tick = func {
 
 var update = func {
 	steer_tick();
+	fuel_safe_tick();       # stage 4: own error catching, does not touch the steering
 	redraw();
 };
 
@@ -1500,7 +2313,7 @@ var update_timer = maketimer(0.5, update);
 var steer_timer = maketimer(0.2, steer_tick);    # steering five times per second
 
 # Key press.  Names: L1-L5, R1-R5, DATA NAV VNAV DTO LIST FUEL FPL PERF TUNE MENU,
-# PREV NEXT BACK ENTER MSG ONOFF PM, letters A-Z, digits 0-9
+# PREV NEXT BACK ENTER MSG ONOFF PM (= sign key), letters A-Z, digits 0-9
 var key = func(k) {
 	if (k == nil) { return; }
 	k = "" ~ k;
@@ -1530,8 +2343,14 @@ var key = func(k) {
 		if (st.page != "DATA") { open_page("DATA"); }
 	} elsif (k == "MSG") {
 		if (st.page != "MSG") { open_page("MSG"); }
-	} elsif (k == "VNAV" or k == "FUEL" or k == "PERF" or k == "TUNE" or k == "LIST" or k == "PM") {
-		# stage 4 or not implemented: key has no effect
+	} elsif (k == "FUEL" and st.page != "FUEL") {
+		fuel_open();
+	} elsif (k == "PERF") {
+		if (st.page != "PERF") { open_page("PERF"); }
+	} elsif (k == "LIST" and st.page != "LIST") {
+		list_open();
+	} elsif (k == "VNAV" or k == "TUNE") {
+		# not built (see head of the file): key has no effect
 	} elsif (PAGES[st.page] != nil) {
 		PAGES[st.page].key(k);
 	}

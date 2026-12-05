@@ -50,7 +50,15 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 - The computing core is FlightGear's route manager: the FMS shows and edits its active flight plan (activation can be switched off with `/instrumentation/FMS/config/activate-route-manager`).
 - Control without a mouse: `/instrumentation/FMS/inputs/key` (key name) and `inputs/text` (string); screen text in `/instrumentation/FMS/screen/line[0..10]`.
 - The FMS was moved 1 cm forward (`front-pedestal-123.xml`); it overlapped the upper key row of the EFIS control panel.
-- Not implemented: VNAV, FUEL, PERF, TUNE, LIST, SID/STAR, second FMS.
+- Not implemented: VNAV (its use is not approved in the -200/-300), TUNE (the radios have their own control units), SID/STAR, second FMS.
+
+### FMS fuel, performance and waypoint lists (-100/-200/-300) – `FMS.nas`
+- FUEL 1/5 – 5/5: weights (BASIC WT from empty weight and crew, passengers, cargo, ZFW, GROSS WT; preset from the model at power-up, editable), reserves (alternate, hold, extra or total), fuel on board, take-off time and elapsed time, ETE/ETA to the destination (UTC and local), fuel and endurance now and over the destination, range, required fuel and excess, gross weight over the destination, specific range (ground and air NM/LB), TAS and wind component, fuel flow and fuel used per engine with manual entry.
+- As in the real unit, fuel on board is the initial quantity minus the summed-up fuel flow; it is not linked to the tank gauges. A fuel flow sensor without signal for more than four minutes in flight shows FAIL and the message FUEL FLOW FAIL until the crew enters a value or resets it.
+- PERF 1/1: summary (GS, wind, ESAD, temperature, distance, ETE/ETA, weights, fuel, endurance, range now and over the destination).
+- LIST from FPL or DTO: airports, VORs, NDBs and waypoints around the present position, and the flight plan, selected by number.
+- Values for scripts: `/instrumentation/FMS/fuel/*` (onboard-lbs, flow-pph, used-lbs[n], gross-weight-lbs, overhead-lbs, endurance-min, range-nm, reserves-lbs, destination-distance-nm, flow-fail[n]).
+- Inserting a waypoint at the TO waypoint keeps the TO waypoint (the active leg does not change).
 
 ### LNAV: the autopilot flies the FMS flight plan (-100/-200/-300)
 - Select AUX on the autopilot panel (source FMS), then NAV → LNAV. Before, LNAV only flew the bearing to the waypoint, never the leg.
@@ -109,11 +117,13 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 
 - Four fictional "Air Toczler" liveries for the -200: D-BTOC (purple), D-BTOR (red/white), D-BTOX (red) and D-BTOC "YouTube". Generated with a script.
 
+### Low fuel master caution – `Nasal/cautionlights.nas`
+- The check of the tank quantities (`consumables/fuel/tank[n]/level-kg` below 60 kg) used listeners, which cannot be added to these tied properties ("Cannot add listener to tied property"), so MASTER CAUTION never came on for low fuel. Now checked once per second by a timer.
+
 ## Known, not changed
 
 - After FUEL OFF the model resets `propeller-feather`; the propeller windmills.
 - Warning "Error in mk-viii config logic" (GPWS): harmless.
 - The forward passenger door with stairs is wired inversely (`passengerF/position-norm`: 1 = closed).
 - Q400 FMS without function (files missing upstream).
-- `Nasal/cautionlights.nas` (original code, now also loaded by the -100/-200/-300) cannot add listeners to the tied fuel properties `consumables/fuel/tank[n]/level-kg` ("Cannot add listener to tied property"); the low-fuel caution therefore does not trigger.
 - FlightGear 2024.1 logs "technique scheme hdr-forward/hdr-geometry is undefined" for the extra FlightGear next techniques. Harmless: 2024.1 skips them.
