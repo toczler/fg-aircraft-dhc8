@@ -134,4 +134,9 @@
 		</offsets>
 	</model>
 	
+	<!-- Rudder pedals with toe brakes (not in the original model) -->
+	<model>
+		<path>Pedals/pedals.xml</path>
+		<offsets> <x-m>0</x-m> <y-m>0</y-m> <z-m>0</z-m> </offsets>
+	</model>
 </PropertyList>

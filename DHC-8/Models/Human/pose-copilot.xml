@@ -24,9 +24,9 @@
         </limb>
         <limb n="3">
             <!-- arm1.R -->
-            <x-deg type="double">-70</x-deg>
+            <x-deg type="double">-90</x-deg>
             <y-deg type="double">-7.37069</y-deg>
-            <z-deg type="double">-46.2264</z-deg>
+            <z-deg type="double">-10</z-deg>
         </limb>
         <limb n="4">
             <!-- arm2.R -->
@@ -37,14 +37,14 @@
             <!-- hand.R -->
             <x-deg type="double">0</x-deg>
             <y-deg type="double">0</y-deg>
-            <hand-pose type="double">1</hand-pose>
+            <hand-pose type="double">0</hand-pose>
             <!-- 1 == grip -->
         </limb>
         <limb n="6">
             <!-- arm2.L -->
-            <x-deg type="double">-70</x-deg>
+            <x-deg type="double">-90</x-deg>
             <y-deg type="double">6.20689</y-deg>
-            <z-deg type="double">-44.3585</z-deg>
+            <z-deg type="double">-10</z-deg>
         </limb>
         <limb n="7">
             <!-- arm2.L -->
@@ -66,7 +66,7 @@
         </limb>
         <limb n="10">
             <!-- leg2.R -->
-            <y-deg type="double">20.1053</y-deg>
+            <y-deg type="double">75</y-deg>
         </limb>
         <limb n="11">
             <!-- foot.R -->
@@ -80,7 +80,7 @@
         </limb>
         <limb n="13">
             <!-- leg2.L -->
-            <y-deg type="double">18.2105</y-deg>
+            <y-deg type="double">75</y-deg>
         </limb>
         <limb n="14">
             <!-- foot.L -->

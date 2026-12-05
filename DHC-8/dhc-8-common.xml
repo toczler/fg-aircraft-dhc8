@@ -92,7 +92,17 @@
 						<label>Autostart</label>
 						<binding>
 							<command>nasal</command>
-							<script>autochecklist.complete_checklists("startup");</script>
+							<script><![CDATA[
+								autochecklist.complete_checklists("startup");
+								# Doors closed before engine start. The front door with the airstair is wired the
+								# other way round in the model: open() = position 1 = closed.
+								setprop("/sim/model/open-cabin-doors", 0);
+								if (contains(globals, "dhc_8") and contains(dhc_8, "doors")) {
+									foreach (var d; keys(dhc_8.doors)) dhc_8.doors[d].close();
+									dhc_8.doors.passengerF.open();
+								}
+								setprop("/instrumentation/FMS/onoff", 1);
+							]]></script>
 						</binding>
 					</item>                   
 					<item n="1">
