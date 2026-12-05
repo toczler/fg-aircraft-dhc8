@@ -10,7 +10,7 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 
 - **Realistischer Verbrauch** des PW123 (war etwa dreimal zu hoch) und **ruhigeres Propeller- und Triebwerksverhalten** im Anflug (-100/-200/-300 und Q400).
 - **Bedienbares FMS Universal UNS-1** in der -100/-200/-300: Flugplan, Direct-To, NAV-Seiten, Treibstoff- und Leistungsseiten (FUEL, PERF), Wegpunktlisten (LIST) – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
-- **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter.
+- **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter: weite Regengebiete, Schauer- und Gewitterzellen, Farben nach Regenmenge.
 - **Master Warning und Caution** funktionieren in der -100/-200/-300, auch die Warnung bei wenig Treibstoff.
 - **Cockpit in HD**: viele Texturen auf 4096² hochgerechnet, neue matte Verkleidung, dunkel blaugraue Tafel wie in der echten -100/-200/-300.
 - **Neue Pilotensitze**, dunklere matte Steuerhörner mit **Checkliste** im Kartenhalter, **Kapitän und Erste Offizierin** im Cockpit.
@@ -58,8 +58,9 @@ Lackierungen: Menü *De Havilland Canada DHC-8-200 → Select Livery*.
 
 ## Bekannte Grenzen
 
-- FMS: kein VNAV, TUNE, SID/STAR, kein zweites FMS. Das FMS der Q400 ist ohne Funktion (Dateien fehlen schon im Original).
-- Die Wetterradar-Echos sind eine erste Fassung und noch nicht im Flug getestet.
+- FMS: kein VNAV, SID/STAR, kein zweites FMS. Das FMS der Q400 ist ohne Funktion (Dateien fehlen schon im Original).
+- TUNE im FMS ist bewusst weggelassen: Die Funkgeräte der -100/-200/-300 werden an eigenen Collins-Bediengeräten eingestellt; ein Einstellen über das FMS ist für diese Muster nicht belegt.
+- Die Wetterradar-Echos werden aus dem METAR-Wetter von FlightGear erzeugt (Regengebiete, Schauer- und Gewitterzellen), nicht aus einem 3D-Wettermodell.
 - Nicht jede Textur wurde nachts oder auf Bildrate geprüft.
 
 ## Mitwirkende

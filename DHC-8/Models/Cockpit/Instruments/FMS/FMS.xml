@@ -783,9 +783,9 @@
 		<object-name>FMS.screen</object-name>
 		<base-color-factor><red><value>0.02</value></red><green><value>0.02</value></green><blue><value>0.02</value></blue><alpha><value>1</value></alpha></base-color-factor>
 		<emissive-factor>
-			<red><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></red>
-			<green><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></green>
-			<blue><property>/sim/time/sun-angle-rad</property><scale>-1.74</scale><offset>3.045</offset><min>0.008</min><max>1.5</max></blue>
+			<red><property>/sim/time/sun-angle-rad</property><scale>-6.23</scale><offset>10.91</offset><min>0.008</min><max>2.5</max></red>
+			<green><property>/sim/time/sun-angle-rad</property><scale>-6.23</scale><offset>10.91</offset><min>0.008</min><max>2.5</max></green>
+			<blue><property>/sim/time/sun-angle-rad</property><scale>-6.23</scale><offset>10.91</offset><min>0.008</min><max>2.5</max></blue>
 		</emissive-factor>
 	</animation>
 </PropertyList>

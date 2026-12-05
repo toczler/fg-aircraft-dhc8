@@ -100,7 +100,7 @@ var zeichne_echos = func(winkel, tilt_grad) {
 		var r0 = R * k / BINS; var r1 = R * (k + 1) / BINS;
 		var a = punkt(r0, winkel); var b = punkt(r1, winkel);
 		g.createChild("path").setColor(wx_echo.FARBEN[st])
-			.setStrokeLineWidth(math.max(3, r1 * 3 * D2R + 1))
+			.setStrokeLineWidth(math.max(3, r1 * 3 * D2R + 2))   # +2: no gaps between beam strips
 			.moveTo(a[0], a[1]).lineTo(b[0], b[1]);
 	}
 };

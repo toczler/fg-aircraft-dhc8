@@ -50,7 +50,7 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 - The computing core is FlightGear's route manager: the FMS shows and edits its active flight plan (activation can be switched off with `/instrumentation/FMS/config/activate-route-manager`).
 - Control without a mouse: `/instrumentation/FMS/inputs/key` (key name) and `inputs/text` (string); screen text in `/instrumentation/FMS/screen/line[0..10]`.
 - The FMS was moved 1 cm forward (`front-pedestal-123.xml`); it overlapped the upper key row of the EFIS control panel.
-- Not implemented: VNAV (its use is not approved in the -200/-300), TUNE (the radios have their own control units), SID/STAR, second FMS.
+- Not implemented: VNAV (its use is not approved in the -200/-300), SID/STAR, second FMS. TUNE is left out on purpose: the -100/-200/-300 radios are tuned on their own Collins control heads, and FMS radio tuning is not documented for these models (UNS-1 remote tuning needs dedicated radio tuning hardware; in the Q400 the FMS tunes the radios through the ARCDU).
 
 ### FMS fuel, performance and waypoint lists (-100/-200/-300) – `FMS.nas`
 - FUEL 1/5 – 5/5: weights (BASIC WT from empty weight and crew, passengers, cargo, ZFW, GROSS WT; preset from the model at power-up, editable), reserves (alternate, hold, extra or total), fuel on board, take-off time and elapsed time, ETE/ETA to the destination (UTC and local), fuel and endurance now and over the destination, range, required fuel and excess, gross weight over the destination, specific range (ground and air NM/LB), TAS and wind component, fuel flow and fuel used per engine with manual entry.
@@ -81,7 +81,14 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 ## Weather radar Primus 660 (-100/-200/-300)
 
 - Before, the radar screen was a black part without function. New canvas display (`primus660.nas`): 120° sector, range arcs, sweep, WX/STBY, range by height above ground, tilt. The display face sat 5 mm behind the bezel facing backwards (`primus660.ac`) – moved and turned.
-- Echoes (`wx_echo.nas`): localized precipitation cells generated from FlightGear's weather (cloud layers, rain intensity), fixed to the terrain, green/yellow/red; fair-weather clouds give no echo, very thick layers give thunderstorm cells. Antenna tilt is taken into account. Status: draft, not yet tested in flight.
+- Echoes (`wx_echo.nas`), generated from FlightGear's weather (METAR text, cloud layers, rain intensity) and fixed to the terrain:
+  - stratiform rain (RA/DZ/SN with broken/overcast clouds): large connected areas, mostly light – real stratiform rain covers tens to hundreds of km;
+  - showers (SH): single cells, core a few nm with a light rim;
+  - thunderstorms (TS, CB or a very thick layer): small hard cores with a wide light rim, light rain in between;
+  - fair weather and few/scattered clouds without precipitation: no echo.
+- Colours by rain rate as on the Primus 660: green 1–4 mm/h, yellow 4–12, red 12–50, magenta above 50 (Primus 660 pilot's guide). Light/moderate/heavy (`-`, none, `+` in the METAR) sets the peak rate.
+- Antenna tilt is taken into account. FlightGear's cloud layers are only 750–1000 ft thick, so the top of the precipitation is at least 12 000 ft (stratiform), 15 000 ft (showers) or 35 000 ft (thunderstorms) – otherwise the radar was empty when flying above a rain layer.
+- The first version drew only small cells of 2–5 nm, even for widespread rain, and showed red already for moderate rain. Tested in flight (Erfurt – Leipzig at 6000 ft): thunderstorm METAR in 2024.1, rain METAR in next; the cells stay fixed to the ground.
 
 ## Cockpit
 
@@ -113,6 +120,7 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 - **Livery** (`Models/DH8B.xml`): FlightGear next no longer knows the `material` animation, the aircraft was white. An additional `pbr` animation sets the livery texture; 2024.1 skips it.
 - **Night lighting and light layers**: in next the old shaders have no emission and `*.lit` layers without an effect were drawn as white areas. New effects `lit-panel.eff` and `lit-opaque.eff` with an extra technique from next; 2024.1 ignores the technique but needs the shader files, so copies from FGData next are included in `Shaders/HDR/`. 43 model XML files got the matching effect, emissive textures (`*-leucht.png`, `*-leucht-opak.png`) and a `pbr` animation; conditional warning lights as well.
 - **Screens**: canvases are also placed in the emissive texture; `display-crt.eff` has an extra PBR technique.
+- **Screen brightness by day**: the screens glow by sun angle because next's automatic exposure darkens the cockpit a lot by day. Full brightness was only reached above about 39° sun elevation, so in winter (16° at noon in December) EHSI, radar and FMS were hard to read. Now full brightness (2.5) from about 13° sun elevation, night unchanged (10 files: EADI, EHSI, FMS, ID-802, IESI, M811, Primus 660, VSI, engine instruments, Q400 pedestal).
 - **Grey-scale textures** converted to RGB(A) (next showed them red/green), altimeter glass via a texture instead of material transparency, JPEG textures also as PNG.
 - 2024.1 checked by day and night after every change: unchanged.
 

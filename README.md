@@ -10,7 +10,7 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 
 - **Realistic fuel flow** for the PW123 (it was about three times too high) and **smoother propeller and engine behaviour** on approach (-100/-200/-300 and Q400).
 - **Working FMS Universal UNS-1** in the -100/-200/-300: flight plan, Direct-To, NAV pages, fuel and performance pages (FUEL, PERF), waypoint lists (LIST) – and the autopilot flies the FMS route in **LNAV**, shown on the EHSI as RNV1.
-- **Weather radar Primus 660** with a real display and echoes from FlightGear's weather.
+- **Weather radar Primus 660** with a real display and echoes from FlightGear's weather: wide rain areas, shower and thunderstorm cells, colours by rain rate.
 - **Master warning and caution** work in the -100/-200/-300, including the low fuel caution.
 - **Cockpit in HD**: many textures upscaled to 4096², new matte lining, darker blue-grey panel like the real -100/-200/-300.
 - **New crew seats**, darker matte yokes with a **checklist card** in the chart holder, a **captain and first officer** in the cockpit.
@@ -58,8 +58,9 @@ Liveries: menu *De Havilland Canada DHC-8-200 → Select Livery*.
 
 ## Known limitations
 
-- FMS: no VNAV, TUNE, SID/STAR, no second FMS. The Q400 FMS has no function (its files are missing upstream).
-- Weather radar echoes are a first version and not yet tested in flight.
+- FMS: no VNAV, SID/STAR, no second FMS. The Q400 FMS has no function (its files are missing upstream).
+- FMS TUNE is left out on purpose: the -100/-200/-300 radios are tuned on their own Collins control heads; FMS radio tuning is not documented for these models.
+- Weather radar echoes are generated from FlightGear's METAR weather (rain areas, shower and thunderstorm cells), not from a 3D weather model.
 - Not every texture was checked at night or for frame rate.
 
 ## Credits
