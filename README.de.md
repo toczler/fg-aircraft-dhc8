@@ -11,9 +11,9 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 - **Realistischer Verbrauch** des PW123 (war etwa dreimal zu hoch) und **ruhigeres Propeller- und Triebwerksverhalten** im Anflug (-100/-200/-300 und Q400).
 - **Bedienbares FMS Universal UNS-1** in der -100/-200/-300: Flugplan, Direct-To, NAV-Seiten, Treibstoff- und Leistungsseiten (FUEL, PERF), Wegpunktlisten (LIST) – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
 - **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter.
-- **Master Warning und Caution** funktionieren in der -100/-200/-300.
+- **Master Warning und Caution** funktionieren in der -100/-200/-300, auch die Warnung bei wenig Treibstoff.
 - **Cockpit in HD**: viele Texturen auf 4096² hochgerechnet, neue matte Verkleidung, dunkel blaugraue Tafel wie in der echten -100/-200/-300.
-- **Neue Pilotensitze**, dunklere matte Steuerhörner, **Kapitän und Erste Offizierin** im Cockpit.
+- **Neue Pilotensitze**, dunklere matte Steuerhörner mit **Checkliste** im Kartenhalter, **Kapitän und Erste Offizierin** im Cockpit.
 - **FlightGear next**: Lackierung, Nachtbeleuchtung, Leuchtschichten und Bildschirme funktionieren mit dem neuen Renderer.
 - **Q400**: Leerlaufleistung, Propellerdrehzahl über den Zustandshebel, Widerstand Klappen 35, Raste RATING korrigiert; lädt ohne Fehlermeldung.
 - Mehrere Fehlerkorrekturen (EADI, ID-802, Heading-Marke im EHSI, CRT-Shader, Frachtgrenze der -200).
@@ -31,6 +31,9 @@ Vollständige Liste mit Begründungen und Quellen (englisch): [CHANGES.md](CHANG
 
 ![Dunklere, matte Steuerhörner](docs/images/yokes.jpg)
 *Dunklere, matte Steuerhörner*
+
+![Checkliste im Kartenhalter am Steuerhorn](docs/images/yoke-checklist.jpg)
+*Checkliste im Kartenhalter am Steuerhorn*
 
 ![EHSI-Heading-Marke korrigiert](docs/images/ehsi-heading-bug.jpg)
 *EHSI-Heading-Marke korrigiert*
