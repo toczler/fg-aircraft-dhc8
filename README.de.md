@@ -13,7 +13,7 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 - **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter: weite Regengebiete, Schauer- und Gewitterzellen, Farben nach Regenmenge.
 - **Master Warning und Caution** funktionieren in der -100/-200/-300, auch die Warnung bei wenig Treibstoff.
 - **Cockpit in HD**: viele Texturen auf 4096² hochgerechnet, neue matte Verkleidung, dunkel blaugraue Tafel wie in der echten -100/-200/-300.
-- **Neue Pilotensitze**, dunklere matte Steuerhörner mit **Checkliste** im Kartenhalter, **Kapitän und Erste Offizierin** im Cockpit.
+- **Neue Pilotensitze**, dunklere matte Steuerhörner mit **Checkliste** im Kartenhalter, **Seitenruderpedale mit Fußbremse**, **Kapitän und Erste Offizierin** im Cockpit.
 - **FlightGear next**: Lackierung, Nachtbeleuchtung, Leuchtschichten und Bildschirme funktionieren mit dem neuen Renderer.
 - **Q400**: Leerlaufleistung, Propellerdrehzahl über den Zustandshebel, Widerstand Klappen 35, Raste RATING korrigiert; lädt ohne Fehlermeldung.
 - Mehrere Fehlerkorrekturen (EADI, ID-802, Heading-Marke im EHSI, CRT-Shader, Frachtgrenze der -200).

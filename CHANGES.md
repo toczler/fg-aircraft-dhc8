@@ -94,11 +94,17 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 
 ### Crew
 - Captain and first officer in the cockpit (`Models/Human/`, figures from FGData `Aircraft/Generic/Human`, seated poses from the c172p). The captain is hidden in the captain's view, the first officer in the copilot's view. All figures off: `/sim/model/crew/hide = true`.
-- Positions and poses adjusted so that both sit on the cushion with their hands on the yokes.
+- Positions and poses adjusted so that both sit on the cushion. The captain holds the yoke; the first officer sits with hands resting and knees bent.
+
+### Rudder pedals with toe brakes (-100/-200/-300) – `Models/Cockpit/Pedals/`
+- The original model has no pedals. New floor-pivoted pedals for both pilots, built by a script (`pedals.ac`); they move with the rudder (±12°) and the toe brakes tilt the pads with the left and right brake. Generic layout: the exact Dash 8 pedal shape is not documented (no detail photos). The Q400 has no pedals yet.
 
 ### New crew seats
 - `Models/Cockpit/Seats/` (new): Ipeco-type seats built in Blender – floor rails, column with bellows, shaped cushions with sheepskin, headrest on chrome rods, armrests, 5-point harness; 8 tileable textures. The loose harness is only shown when no crew figure sits on the seat.
 - The old seat object stays in `cockpit.ac` and is hidden; `/sim/model/dhc8/old-seats = true` shows it again for comparison.
+
+### Autostart closes the doors – `dhc-8-common.xml`
+- Menu Autostart ran the start-up checklist but left the doors open and the FMS off. It now closes all doors (including the forward airstair door, which is wired inversely) and switches the FMS on.
 
 ### Darker and matte yokes
 - `yoke.png` darker, material less glossy (looked like chrome in next), grain effect removed (gave a green tint in 2024.1).
