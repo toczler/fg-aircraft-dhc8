@@ -42,6 +42,8 @@ var hyd_init = func {
 	setprop("/systems/hydraulic/psi1", 0);
 	setprop("/systems/hydraulic/psi2", 0);
 	setprop("/systems/hydraulic/psi3", 0);
+	setprop("/systems/hydraulic/psi-stby", 0);
+	setprop("/systems/hydraulic/psi-pkbrk", 0);
 	setprop("/systems/hydraulic/spoiler3and4-inhibit", 0);
 	setprop("/systems/hydraulic/spoiler-inhibit", 0);
 	setprop("/controls/gear/brake-parking", 0);
@@ -120,6 +122,13 @@ var master_hyd = func {
             interpolate("/systems/hydraulic/psi1", 0, 2);
         }
         
+	# Gauges STBY (standby power unit) and PK BRK (accumulator, charged by system 2; keeps its pressure)
+	var stby_on = spu_act and !spu_fail and (getprop("/systems/electrical/AC/lvarfreq-bus/volts") or 0)>20;
+	interpolate("/systems/hydraulic/psi-stby", stby_on ? 3000 : 0, 2);
+	if(psi2 > getprop("/systems/hydraulic/psi-pkbrk")){
+		setprop("/systems/hydraulic/psi-pkbrk", psi2);
+	}
+	
 	if((eng2_pump_sw and !eng2_pump_fail and runningR) and !leak2){
             interpolate("/systems/hydraulic/psi-edp-2", 3000, 2);
         }else{
@@ -145,6 +154,7 @@ var master_hyd = func {
         }
         
         if(psi1>2900){
+            setprop("/controls/flight/flaps-int", flaps);	# also when the lever was moved without pressure
             setprop("/controls/gear/brake-left-int", brakeLInp);
             setprop("/controls/gear/brake-right-int", brakeRInp);
         }else{

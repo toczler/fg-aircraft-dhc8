@@ -151,10 +151,10 @@ setprop("/systems/electrical/aux_battery/serviceable", 1);
 
 var main_battery = Battery.new("main","/systems/electrical/main_battery/serviceable",24,30,40,1.0,7.0);
 var aux_battery  = Battery.new("aux", "/systems/electrical/aux_battery/serviceable", 24,30,40,1.0,7.0);
-var dcgen1 = Alternator.new(0,"controls/electric/engine[0]/dc-generator","/engines/engine[0]/n2",30.0,28.0,60.0);
-var dcgen2 = Alternator.new(1,"controls/electric/engine[1]/dc-generator","/engines/engine[1]/n2",30.0,28.0,60.0);
-var acgen1 = Alternator.new(2,"controls/electric/engine[0]/ac-generator","/engines/engine[0]/n2",30.0,115.0,60.0);
-var acgen2 = Alternator.new(3,"controls/electric/engine[1]/ac-generator","/engines/engine[1]/n2",30.0,115.0,60.0);
+var dcgen1 = Alternator.new(0,"controls/electric/engine[0]/dc-generator","/engines/engine[0]/nh-percent", 30.0,28.0,60.0);
+var dcgen2 = Alternator.new(1,"controls/electric/engine[1]/dc-generator","/engines/engine[1]/nh-percent", 30.0,28.0,60.0);
+var acgen1 = Alternator.new(2,"controls/electric/engine[0]/ac-generator","/engines/engine[0]/nh-percent", 30.0,115.0,60.0);
+var acgen2 = Alternator.new(3,"controls/electric/engine[1]/ac-generator","/engines/engine[1]/nh-percent", 30.0,115.0,60.0);
 var apu_gen = Alternator.new(4,"controls/APU/generator","/engines/APU/rpm",50.0,28.0,60.0);
 
 #####################################
@@ -181,6 +181,7 @@ busses.left_essential = bus.new(
 	"DC",
 	func( bv ) {
 		var power_source = "none";
+		me.bus_volts = 0.0;	# otherwise the bus keeps the last voltage without any source
 		
 		if( switches.battery_master.getBoolValue() == 1 ){
 			var main_battery_volts = main_battery.get_output_volts();
@@ -194,7 +195,9 @@ busses.left_essential = bus.new(
 					power_source = "main_battery";
 				}
 			}
-		} else if ( lessential_lmain.getValue() and lmain_lessential.getValue() ) {
+		}
+		# The main bus feeds the essential bus as soon as it has more voltage than the batteries
+		if( bv > me.bus_volts and lessential_lmain.getValue() and lmain_lessential.getValue() ){
 			power_source = "lmain_bus";
 			me.bus_volts = bv;
 		}
@@ -249,6 +252,7 @@ busses.right_essential = bus.new(
 	"DC",
 	func( bv ) {
 		var power_source = "none";
+		me.bus_volts = 0.0;	# otherwise the bus keeps the last voltage without any source
 	
 		if( switches.battery_master.getBoolValue() ){
 			var main_battery_volts = main_battery.get_output_volts();
@@ -262,7 +266,8 @@ busses.right_essential = bus.new(
 					power_source = "main_battery";
 				}
 			}
-		}else{
+		}
+		if( bv > me.bus_volts ){
 			power_source = "rmain_bus";
 			me.bus_volts = bv;
 		}
@@ -310,6 +315,8 @@ busses.right_essential = bus.new(
 );
 	
 	
+var feed_from_rmain = 0;
+
 busses.left_main = bus.new( 
 	"lmain",  
 	"DC",
@@ -317,6 +324,7 @@ busses.left_main = bus.new(
 		
 		var aux_battery_volts = aux_battery.get_output_volts();
 		var dcgen1_volts = dcgen1.get_output_volts();
+		var rmain_bus_volts = busses.right_main.bus_volts;
 		var external_volts = 28.0 * ext_power_avail.getBoolValue();
 		
 		load = 0.0;
@@ -339,6 +347,13 @@ busses.left_main = bus.new(
 		if( autostart.getBoolValue() and ( me.bus_volts < 25 ) ){
 			power_source="temporary_autostart";
 			me.bus_volts = 28;
+		}
+		
+		feed_from_rmain = 0;
+		if ( rmain_bus_volts > (me.bus_volts+1) ){ #Main Bus Connector
+			power_source="rmain_bus";
+			me.bus_volts=rmain_bus_volts;
+			feed_from_rmain = 1;
 		}
 		
 		me.bus_volts *= me.serviceable.getBoolValue();
@@ -406,6 +421,7 @@ busses.right_main = bus.new(
 	func( dt ) {
 		var main_battery_volts = main_battery.get_output_volts();
 		var dcgen2_volts = dcgen2.get_output_volts();
+		var lmain_bus_volts = busses.left_main.bus_volts;
 		var external_volts = 28.0 * ext_power_avail.getBoolValue();
 		
 		load = 0.0;
@@ -430,6 +446,11 @@ busses.right_main = bus.new(
 			power_source="temporary_autostart";
 		}
 		
+		if ( lmain_bus_volts > (me.bus_volts+1) and !feed_from_rmain ){ #Main Bus Connector
+			power_source="lmain_bus";
+			me.bus_volts=lmain_bus_volts;
+		}
+		
 		me.bus_volts *= me.serviceable.getBoolValue();
 		
 		var load = me.update_consumers();
@@ -450,10 +471,10 @@ busses.right_main = bus.new(
 		var ammeter = 0.0;
 		
 		if ( power_source == "main_battery" ) {
-			aux_battery.apply_load( load, dt );
+			main_battery.apply_load( load, dt );
 			ammeter = -load;
 		} elsif ( me.bus_volts > main_battery_volts ) {
-			aux_battery.apply_load( -main_battery.charge_amps, dt );
+			main_battery.apply_load( -main_battery.charge_amps, dt );
 			ammeter = main_battery.charge_amps;
 		}
 		
@@ -461,7 +482,7 @@ busses.right_main = bus.new(
 		me.ammeter_ave = 0.8 * me.ammeter_ave + 0.2 * ammeter;
 		
 		me.amps.setDoubleValue( me.ammeter_ave );
-		dcgen1.apply_load( load );
+		dcgen2.apply_load( load );
 		me.volts.setDoubleValue( me.bus_volts );   
 	},
 	[	
@@ -577,6 +598,7 @@ busses.left_variable_freq = bus.new(
 		var acgen1_volts = acgen1.get_output_volts();
 		var external_volts = 115.0 * ext_power_avail.getBoolValue();
 		
+		me.bus_volts = 0.0;	# otherwise the bus keeps the last voltage without any source
 		load = 0.0;
 		power_source = "none";
 		
@@ -624,6 +646,7 @@ busses.right_variable_freq = bus.new(
 		var acgen2_volts = acgen2.get_output_volts();
 		var external_volts = 115.0 * ext_power_avail.getBoolValue();
 		
+		me.bus_volts = 0.0;	# otherwise the bus keeps the last voltage without any source
 		load = 0.0;
 		power_source = "none";
 		

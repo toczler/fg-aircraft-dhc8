@@ -20,6 +20,7 @@ var IAS = props.globals.getNode("/instrumentation/airspeed-indicator/indicated-s
 var IAS_10 = props.globals.getNode("/instrumentation/pfd/asi-10", 1);
 var IAS_100 = props.globals.getNode("/instrumentation/pfd/asi-100", 1);
 var Heading_magnetic = props.globals.getNode("/orientation/heading-magnetic-deg", 1);
+var Heading_true = props.globals.getNode("/orientation/heading-deg", 1);
 var ALT_bugdiff = props.globals.getNode("/instrumentation/pfd/alt-bug-diff", 1);
 var ALT = props.globals.getNode("/instrumentation/altimeter/indicated-altitude-ft", 1);
 var ALT_1000 = props.globals.getNode("/instrumentation/EHSI/alt-1000", 1);
@@ -73,6 +74,7 @@ var FMS_valid = props.globals.getNode("/instrumentation/FMS/steer/valid", 1);
 var FMS_course = props.globals.getNode("/instrumentation/FMS/nav/course-mag-deg", 1);
 var FMS_xtk = props.globals.getNode("/instrumentation/FMS/nav/xtk-nm", 1);
 var FMS_dist = props.globals.getNode("/instrumentation/FMS/nav/to-distance-nm", 1);
+var FMS_brg = props.globals.getNode("/instrumentation/FMS/nav/to-bearing-true-deg", 1);
 var FMS_alert = props.globals.getNode("/instrumentation/FMS/nav/wpt-alert", 1);
 # Deviation with FMS source: 3.75 NM per dot (en route and terminal; Dash8-200-300-Navigation.pdf p. 25)
 var FMS_NM_PER_DOT = 3.75;
@@ -142,6 +144,7 @@ var canvas_EHSI_base = {
 var shown = {
 	gs: 1,
 	brg_wpt: 1,
+	brg_vor: 1,
 	wpt_alert: 1,
 	rnv: 0,
 };
@@ -211,7 +214,7 @@ var canvas_EHSI_main = {
 			if( nav[ i ].dme_in_range.getBoolValue() ){
 				var nav0_dist = nav[ i ].dme.getDoubleValue() * M2NM;
 				if(nav0_dist>=10){
-					me["nav.dist"].setText(sprintf("%3d", nav0_dist));
+					me["nav.dist"].setText(sprintf("%3d", math.round(nav0_dist)));
 				}else{
 					me["nav.dist"].setText(sprintf("%2.1f", nav0_dist));
 				}
@@ -220,13 +223,14 @@ var canvas_EHSI_main = {
 			}
 			course = nav[ i ].rad.getDoubleValue();
 			if( nav[ i ].is_loc.getBoolValue() ){
-				deviation = nav[ i ].defl.getDoubleValue();
+				# full scale 10 = 2.5 deg = 2 dots
+				deviation = nav[ i ].defl.getDoubleValue() / 5;
 				if( nav[ i ].has_gs.getBoolValue() ){
 					if( !shown.gs ){
 						me["gs.scale"].show();
 						shown.gs = 1;
 					}
-					me["gs.ind"].setTranslation(0,-nav[0].gs_defl.getDoubleValue() * 149);
+					me["gs.ind"].setTranslation(0,-nav[ i ].gs_defl.getDoubleValue() * 149);
 				} elsif( shown.gs ){
 					me["gs.scale"].hide();
 					shown.gs = 0;
@@ -247,7 +251,7 @@ var canvas_EHSI_main = {
 				deviation = -FMS_xtk.getDoubleValue() / FMS_NM_PER_DOT;
 				var fms_dist = FMS_dist.getDoubleValue();
 				if(fms_dist>=10){
-					me["nav.dist"].setText(sprintf("%3d", fms_dist));
+					me["nav.dist"].setText(sprintf("%3d", math.round(fms_dist)));
 				}else{
 					me["nav.dist"].setText(sprintf("%2.1f", fms_dist));
 				}
@@ -274,14 +278,23 @@ var canvas_EHSI_main = {
 		me["pointer.course"].setRotation( ( course - current_heading ) * D2R );
 		me["course_deviation_bar"].setTranslation( math.clamp( deviation, -3, 3 ) * 70, 0 );
 		
-		me["bearing.vor"].setRotation( ( nav[0].bearing.getDoubleValue() - current_heading ) * D2R );
-		var cur_wp = RM_cur_wp.getIntValue();
-		if( cur_wp >= 0 and getprop("/autopilot/route-manager/wp[" ~ RM_cur_wp.getIntValue() ~ "]/bearing-deg") != nil ){
+		# Both bearings are true bearings, so they need the true heading. VOR pointer only with a VOR in range.
+		var true_heading = Heading_true.getDoubleValue();
+		var brg_vor = nav[0].in_range.getBoolValue() and !nav[0].is_loc.getBoolValue();
+		if( brg_vor != shown.brg_vor ){
+			me["bearing.vor"].setVisible( brg_vor );
+			shown.brg_vor = brg_vor;
+		}
+		me["bearing.vor"].setRotation( ( nav[0].bearing.getDoubleValue() - true_heading ) * D2R );
+		# Active waypoint: from the FMS, otherwise from the route manager (its wp[0] is always the current waypoint)
+		var brg_wpt = FMS_valid.getBoolValue() ? FMS_brg.getValue() :
+			( RM_cur_wp.getIntValue() >= 0 ? getprop("/autopilot/route-manager/wp/true-bearing-deg") : nil );
+		if( brg_wpt != nil ){
 			if( !shown.brg_wpt ){
 				me["bearing.wpt"].show();
 				shown.brg_wpt = 1;
 			}
-			me["bearing.wpt"].setRotation( ( getprop("/autopilot/route-manager/wp[" ~ RM_cur_wp.getIntValue() ~ "]/bearing-deg") - current_heading ) * D2R );
+			me["bearing.wpt"].setRotation( ( brg_wpt - true_heading ) * D2R );
 		} elsif( shown.brg_wpt ) {
 			me["bearing.wpt"].hide();
 			shown.brg_wpt = 0;

@@ -21,8 +21,29 @@
 		<pure_gain>
 			<input>fcs/castor-norm</input>
 			<gain>120.0</gain>
-			<output>fcs/castor-deg</output>
+			<output>fcs/castor-cmd-deg</output>
 		</pure_gain>
+		
+		<!--	The pushback truck can only turn the nose wheel while rolling: 10 degrees per metre.
+			Without the truck there is no limit.	-->
+		<fcs_function name="fcs/castor-rate-deg_sec">
+			<function>
+				<ifthen>
+					<eq><property>/sim/model/autopush/connected</property><value>1</value></eq>
+					<product>
+						<value>3.048</value>
+						<abs><property>gear/unit[0]/wheel-speed-fps</property></abs>
+					</product>
+					<value>1000</value>
+				</ifthen>
+			</function>
+		</fcs_function>
+		
+		<actuator name="fcs/castor-actuator">
+			<input>fcs/castor-cmd-deg</input>
+			<rate_limit>fcs/castor-rate-deg_sec</rate_limit>
+			<output>fcs/castor-deg</output>
+		</actuator>
 		
 		<fcs_function name="hydraulics/tiller/steer-cmd-deg">
 			<function>

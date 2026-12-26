@@ -119,6 +119,7 @@ var master_hyd = func {
         }
         
         if(psi_main_1>2900){
+            setprop("/controls/flight/flaps-int", flaps);	# also when the lever was moved without pressure
             setprop("/controls/gear/brake-left-int", brakeLInp);
             setprop("/controls/gear/brake-right-int", brakeRInp);
         }else{

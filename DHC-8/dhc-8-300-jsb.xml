@@ -112,7 +112,7 @@ xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
 			<rolling_friction> 0.02 </rolling_friction>
 			<spring_coeff unit="LBS/FT"> 30935.5 </spring_coeff>
 			<damping_coeff unit="LBS/FT/SEC"> 16978.5 </damping_coeff>
-			<max_steer unit="DEG"> 70 </max_steer>
+			<max_steer unit="DEG"> 120 </max_steer>
 			<brake_group> NOSE </brake_group>
 			<retractable>1</retractable>
 		</contact>
@@ -502,7 +502,7 @@ xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
 	<aerodynamics file="Systems/FDM/dhc-8-300-aerodynamics.xml" />
 
 	<external_reactions>
-		<force name="pushback" frame="BODY">
+		<force name="tractor" frame="BODY">
 			<location unit="M">
 				<x> -8.02179 </x>
 				<y> 0 </y>

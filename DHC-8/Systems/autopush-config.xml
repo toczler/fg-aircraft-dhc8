@@ -1,6 +1,14 @@
 <PropertyList>
 	<steer-cmd-norm	alias="/fdm/jsbsim/fcs/castor-norm"/>
-	<yaw alias="/gear/gear[0]/steering-norm"/>
+	<!-- Not /gear/gear[0]/steering-norm: FlightGear resets that one to the pedal position in every frame, so in
+	     frames without an FDM step (more than 120 fps) the truck jumped to straight ahead ("two trucks" in turns). -->
+	<yaw alias="/fdm/jsbsim/fcs/steer-pos-norm"/>
+	<!-- Animation of the truck, see _animate() in Nasal/Autopush/autopush.nas -->
+	<truck-yaw-deg type="float">0.0</truck-yaw-deg>
+	<truck-steer-deg type="float">0.0</truck-steer-deg>
+	<truck-wheel-deg type="float">0.0</truck-wheel-deg>
+	<!-- Acceleration and braking of the truck, (km/h) / s -->
+	<speed-rate type="float">2.0</speed-rate>
 	<yaw-mult type="float">120.0</yaw-mult>
 	<pitch-deg type="float">0.0</pitch-deg>
 	<min-turn-radius-m type="float">15</min-turn-radius-m>

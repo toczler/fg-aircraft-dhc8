@@ -31,6 +31,11 @@ var _to_wp = 0;
 var _is_last_wp = 0;
 var _is_reverse_wp = 0;
 
+# Alignment with the last leg (Toczler): course of the last leg, look-ahead distance in m, braking for the last point.
+var _psi_end = 0.0;
+var _LOOKAHEAD = 15.0;
+var _braking = 0;
+
 
 var _advance_wp = func(flip_sign = 0) {
 	_to_wp += 1;
@@ -55,6 +60,22 @@ var _loop = func() {
 	var (psi_leg, D_leg) = courseAndDistance(_route[_to_wp - 1], _route[_to_wp]);
 	var deltapsi = geo.normdeg180(A - psi_leg);
 	var psi = getprop("/orientation/heading-deg") + _push * 180.0;
+	var D_stop = _D_stop;
+	if (_is_last_wp) {
+		# Follow the line through the last point instead of only heading for the point,
+		# so that the aircraft is aligned when it stops.
+		var dev = geo.normdeg180(A - _psi_end) * D2R;
+		A = _psi_end + R2D * math.atan2(D * math.sin(dev), _LOOKAHEAD);
+		# Distance along the last leg, braking distance from the actual speed.
+		D *= math.cos(dev);
+		var v = getprop("/gear/gear[0]/rollspeed-ms");
+		D_stop = v * v * 3.6 / (2.0 * (getprop("/sim/model/autopush/speed-rate") or 2.0));
+		deltapsi = 0.0;
+		if (_braking and (abs(v) < 0.1)) {
+			_done();
+			return;
+		}
+	}
 	var deltaA = math.min(math.max(_K_psi * geo.normdeg180(A - psi), -_F_psi), _F_psi);
 	var time = getprop("/sim/time/elapsed-sec");
 	var dt = time - _time;
@@ -65,10 +86,9 @@ var _loop = func() {
 	# TODO Make slider input override speed.
 	var V = _F_V;
 	if (_is_reverse_wp or _is_last_wp) {
-		if ((D < _D_stop) or (abs(deltapsi) > 90.0)) {
+		if ((D < D_stop) or (abs(deltapsi) > 90.0)) {
 			if (_is_last_wp) {
-				_done();
-				return;
+				_braking = 1;
 			}
 			if (_is_reverse_wp) {
 				_advance_wp(1);
@@ -83,7 +103,7 @@ var _loop = func() {
 	if (_debug > 1) {
 		print("autopush_driver to_wp " ~ _to_wp ~ ", A " ~ geo.normdeg(A) ~ ", deltaA " ~ deltaA ~ ", minus_psidot " ~ minus_psidot);
 	}
-	setprop("/sim/model/autopush/target-speed-km_h", _sign * V);
+	setprop("/sim/model/autopush/target-speed-km_h", _braking ? 0.0 : _sign * V);
 	setprop("/sim/model/autopush/steer-cmd-norm", steering);
 }
 
@@ -128,6 +148,8 @@ var start = func() {
 		_advance_wp();
 		_psi = 0.0;
 	}
+	_psi_end = autopush_route.end_course();
+	_braking = 0;
 	_time = getprop("/sim/time/elapsed-sec");
 	_timer.start();
 	var endsign = _sign;

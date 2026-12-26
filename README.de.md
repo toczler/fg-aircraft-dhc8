@@ -9,13 +9,16 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 ## Was anders ist
 
 - **Realistischer Verbrauch** des PW123 (war etwa dreimal zu hoch) und **ruhigeres Propeller- und Triebwerksverhalten** im Anflug (-100/-200/-300 und Q400).
-- **Bedienbares FMS Universal UNS-1** in der -100/-200/-300: Flugplan, Direct-To, NAV-Seiten, Treibstoff- und Leistungsseiten (FUEL, PERF), Wegpunktlisten (LIST) – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
+- **Bedienbares FMS Universal UNS-1** in allen Varianten: Flugplan, Direct-To, NAV-Seiten, Treibstoff- und Leistungsseiten (FUEL, PERF), Wegpunktlisten (LIST) – und der Autopilot fliegt die FMS-Strecke in **LNAV**, auf dem EHSI als RNV1 angezeigt.
 - **Wetterradar Primus 660** mit echter Anzeige und Echos aus dem FlightGear-Wetter: weite Regengebiete, Schauer- und Gewitterzellen, Farben nach Regenmenge.
 - **Master Warning und Caution** funktionieren in der -100/-200/-300, auch die Warnung bei wenig Treibstoff.
 - **Cockpit in HD**: viele Texturen auf 4096² hochgerechnet, neue matte Verkleidung, dunkel blaugraue Tafel wie in der echten -100/-200/-300.
 - **Neue Pilotensitze**, dunklere matte Steuerhörner mit **Checkliste** im Kartenhalter, **Seitenruderpedale mit Fußbremse**, **Kapitän und Erste Offizierin** im Cockpit.
 - **FlightGear next**: Lackierung, Nachtbeleuchtung, Leuchtschichten und Bildschirme funktionieren mit dem neuen Renderer.
-- **Q400**: Leerlaufleistung, Propellerdrehzahl über den Zustandshebel, Widerstand Klappen 35, Raste RATING korrigiert; lädt ohne Fehlermeldung.
+- **Q400-Geschwindigkeiten**: V1/VR/V2/VREF nach Gewicht und Klappen, auf Knopfdruck im PFD und mit Ansagen; Maßstab der Fahrtskala, Geschwindigkeitsmarken und Trendpfeil korrigiert. **Rollfenster** für alle Varianten.
+- **Schlepper**: schiebt jetzt auch die -300, kein Flackern in Kurven, Schlepper mit Gelenk und drehenden Rädern, sanftes Anfahren und Halten.
+- **Instrumente geprüft** in der -200 und der Q400: Zeiger von Flight Director und Gleitweg liefen verkehrt herum, Drehmoment-, NH-, Öl- und Bordnetzwerte korrigiert.
+- **Q400**: realistischer Verbrauch, Besatzung im Cockpit, Leerlaufleistung, Propellerdrehzahl über den Zustandshebel, Widerstand Klappen 35, Raste RATING korrigiert; lädt ohne Fehlermeldung.
 - Mehrere Fehlerkorrekturen (EADI, ID-802, Heading-Marke im EHSI, CRT-Shader, Frachtgrenze der -200).
 - Vier erfundene **Air-Toczler**-Lackierungen für die -200.
 
@@ -47,18 +50,18 @@ Vollständige Liste mit Begründungen und Quellen (englisch): [CHANGES.md](CHANG
 
 Lackierungen: Menü *De Havilland Canada DHC-8-200 → Select Livery*.
 
-## FMS und LNAV (-100/-200/-300)
+## FMS und LNAV
 
 1. FMS einschalten (Taste ON/OFF), INIT-Seite mit ACCEPT bestätigen.
 2. FPL: Wegpunktkennungen eintippen und ENTER drücken, jeweils mit ACCEPT bestätigen. Der Flugplan ist der des FlightGear-Routen-Managers.
-3. Bedienteil des Autopiloten: AUX (Quelle FMS), dann NAV → LNAV. Das EHSI zeigt RNV1, Kurs und Ablage der aktiven Strecke.
+3. Bedienteil des Autopiloten: AUX (Quelle FMS), dann NAV → LNAV. Das EHSI zeigt RNV1, Kurs und Ablage der aktiven Strecke. Q400: Drehknopf NAV SOURCE am Blendschutz auf FMS, dann NAV drücken.
 4. DTO: Direct-To zu einem Wegpunkt über Nummer oder Kennung.
 5. FUEL: vor dem Start Seite 1/5 mit Gewichten und Treibstoff an Bord (aus dem Flugzeug vorbelegt, mit den Zeilentasten änderbar, Treibstoff mit ENTER bestätigen); im Flug Seiten 2/5 – 5/5 mit Flugzeit, ETE/ETA, Treibstoff und Ausdauer jetzt und über dem Ziel, Reichweite, Reserven, Durchfluss je Triebwerk. PERF zeigt eine Zusammenfassung.
 6. LIST (mit Cursor im FPL oder im DTO): Flugplätze, VORs, NDBs oder Wegpunkte rund um das Flugzeug – Nummer eintippen, ENTER.
 
 ## Bekannte Grenzen
 
-- FMS: kein VNAV, SID/STAR, kein zweites FMS. Das FMS der Q400 ist ohne Funktion (Dateien fehlen schon im Original).
+- FMS: kein VNAV, SID/STAR, kein unabhängiges zweites FMS (in der Q400 zeigen beide Geräte dasselbe FMS).
 - TUNE im FMS ist bewusst weggelassen: Die Funkgeräte der -100/-200/-300 werden an eigenen Collins-Bediengeräten eingestellt; ein Einstellen über das FMS ist für diese Muster nicht belegt.
 - Die Wetterradar-Echos werden aus dem METAR-Wetter von FlightGear erzeugt (Regengebiete, Schauer- und Gewitterzellen), nicht aus einem 3D-Wettermodell.
 - Nicht jede Textur wurde nachts oder auf Bildrate geprüft.

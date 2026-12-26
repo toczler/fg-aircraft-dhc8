@@ -1114,8 +1114,8 @@
 		<object-name>taxi-light</object-name>
 		<object-name>taxilight</object-name>
 		<object-name>taxilight-ALS</object-name>
-		<property>gear/gear/steering-norm</property>
-		<factor>-70</factor>
+		<property>fdm/jsbsim/fcs/steer-pos-norm</property>
+		<factor>-120</factor>
 		<center>
 			<x-m>-7.91518</x-m>
 		</center>

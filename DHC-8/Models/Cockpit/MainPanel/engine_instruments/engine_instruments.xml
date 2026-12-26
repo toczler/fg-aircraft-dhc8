@@ -366,15 +366,15 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>trq1.needle</object-name>
-		<property>engines/engine/thruster/torque</property>
+		<property>engines/engine/thruster/torque-pct</property>
 		<interpolation>
 			<entry>
 				<ind>   0.00 </ind>
 				<dep>   0.0 </dep>
 			</entry>
 			<entry>
-				<ind>  -8000 </ind>
-				<dep>  200</dep>
+				<ind>  120 </ind>
+				<dep>  240</dep>
 			</entry>
 		</interpolation>
 		<center>
@@ -390,15 +390,15 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>trq2.needle</object-name>
-		<property>engines/engine[1]/thruster/torque</property>
+		<property>engines/engine[1]/thruster/torque-pct</property>
 		<interpolation>
 			<entry>
 				<ind>   0.00 </ind>
 				<dep>   0.0 </dep>
 			</entry>
 			<entry>
-				<ind>  -8000 </ind>
-				<dep>  200</dep>
+				<ind>  120 </ind>
+				<dep>  240</dep>
 			</entry>
 		</interpolation>
 		<center>
@@ -529,7 +529,7 @@
 				<value>10</value>
 			</greater-than>
 		</condition>
-		<property>engines/engine/n2</property>
+		<property>engines/engine/nh-percent</property>
 		<interpolation>
 			<entry>
 				<ind>   0.00 </ind>
@@ -559,7 +559,7 @@
 				<value>10</value>
 			</greater-than>
 		</condition>
-		<property>engines/engine[1]/n2</property>
+		<property>engines/engine[1]/nh-percent</property>
 		<interpolation>
 			<entry>
 				<ind>   0.00 </ind>

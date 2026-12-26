@@ -23,9 +23,11 @@ var doors = {
 	baggage_r:	props.globals.getNode("sim/model/door-positions/cargo/position-norm"),
 	service:	props.globals.getNode("sim/model/door-positions/passengerRH/position-norm"),
 };
+var BATT_AMPS = 40;	# main and aux battery: 40 Ah
 var elec = {
-	dc_ext_flag:	props.globals.getNode("/systems/electrical/DC/external-power", 1),
-	ac_ext_flag:	props.globals.getNode("/systems/electrical/AC/external-power", 1),
+	ext_avail:	props.globals.getNode("/services/ext-pwr/enable", 1),
+	dc_ext_flag:	props.globals.getNode("/controls/electric/dc-external-power", 1),
+	ac_ext_flag:	props.globals.getNode("/controls/electric/ac-external-power", 1),
 	powersource:	props.globals.getNode("/systems/electrical/power-source"),
 	generator:{
 		load:	[
@@ -35,17 +37,17 @@ var elec = {
 			props.globals.getNode("/systems/electrical/gen-load[3]"),
 			props.globals.getNode("/systems/electrical/gen-load[4]"),
 		],
-		volts:	[
-			props.globals.initNode("/systems/electrical/gen-volts[0]", 0.0, "DOUBLE"),
-			props.globals.initNode("/systems/electrical/gen-volts[1]", 0.0, "DOUBLE"),
-			props.globals.initNode("/systems/electrical/gen-volts[2]", 0.0, "DOUBLE"),
-			props.globals.initNode("/systems/electrical/gen-volts[3]", 0.0, "DOUBLE"),
-			props.globals.initNode("/systems/electrical/gen-volts[4]", 0.0, "DOUBLE"),
+		volts:	[	# output of the generators in Nasal/400/electrical.nas (0, 1: DC; 2, 3: AC; 4: APU)
+			props.globals.getNode("/engines/engine[0]/amp-v", 1),
+			props.globals.getNode("/engines/engine[1]/amp-v", 1),
+			props.globals.getNode("/engines/engine[2]/amp-v", 1),
+			props.globals.getNode("/engines/engine[3]/amp-v", 1),
+			props.globals.getNode("/engines/engine[4]/amp-v", 1),
 		],
 	},
-	battery_load: {
-		main:	props.globals.initNode("systems/electrical/main-battery-load", 0.0, "DOUBLE"),
-		aux:	props.globals.initNode("systems/electrical/aux-battery-load", 0.0, "DOUBLE"),
+	battery_load: {	# battery current in A (+ charging); shown as a fraction of BATT_AMPS
+		main:	props.globals.initNode("systems/electrical/DC/rmain-bus/amps", 0.0, "DOUBLE"),
+		aux:	props.globals.initNode("systems/electrical/DC/lmain-bus/amps", 0.0, "DOUBLE"),
 		stby:	props.globals.initNode("systems/electrical/stby-battery-load", 0.0, "DOUBLE"),
 	},
 	bus_volts: {
@@ -59,7 +61,8 @@ var elec = {
 };
 #	Properties for the Engine and Fuel Pages are set up in eis-setup.nas because they are also used by the ESID
 var sysdata_pilot = {
-	rudder:		props.globals.getNode("sim/model/blunt-nose"),
+	rudder:		props.globals.getNode("fdm/jsbsim/hydraulics/rudder/final", 1),
+	spoiler:	props.globals.getNode("fdm/jsbsim/fcs/speedbrake-pos-norm", 1),
 	elevator:	props.globals.getNode("fdm/jsbsim/hydraulics/elevators/final"),
 };
 var sysdata_copilot = {
@@ -69,6 +72,8 @@ var sysdata_copilot = {
 		props.globals.getNode("systems/hydraulic/psi2"),
 		props.globals.getNode("systems/hydraulic/psi3"),
 	],
+	pkbrk:	props.globals.initNode("systems/hydraulic/psi-pkbrk", 0.0, "DOUBLE"),
+	stby:	props.globals.initNode("systems/hydraulic/psi-stby", 0.0, "DOUBLE"),
 };
 
 var canvas_MFD_base = {
@@ -124,12 +129,12 @@ var canvas_MFD_elec = {
 	},
 	update: func() {
 		
-		if( elec.dc_ext_flag.getBoolValue() ){
+		if( elec.dc_ext_flag.getBoolValue() and elec.ext_avail.getBoolValue() ){
 			me["DCext"].show();
 		}else{
 			me["DCext"].hide();
 		}
-		if( elec.ac_ext_flag.getBoolValue() ){
+		if( elec.ac_ext_flag.getBoolValue() and elec.ext_avail.getBoolValue() ){
 			me["ACext"].show();
 		}else{
 			me["ACext"].hide();
@@ -149,18 +154,18 @@ var canvas_MFD_elec = {
 		me["acgen2.b.load"].setText(sprintf("%.2f", acgen2_load ));
 		me["acgen2.c.load"].setText(sprintf("%.2f", acgen2_load ));
 		
-		var acgen1_volts = elec.generator.volts[2].getDoubleValue();
+		var acgen1_volts = elec.generator.volts[2].getValue() or 0;
 		me["acgen1.a.volt"].setText(sprintf("%3d", acgen1_volts ));
 		me["acgen1.b.volt"].setText(sprintf("%3d", acgen1_volts ));
 		me["acgen1.c.volt"].setText(sprintf("%3d", acgen1_volts ));
 		
-		var acgen2_volts = elec.generator.volts[3].getDoubleValue();
+		var acgen2_volts = elec.generator.volts[3].getValue() or 0;
 		me["acgen2.a.volt"].setText(sprintf("%3d", acgen2_volts ));
 		me["acgen2.b.volt"].setText(sprintf("%3d", acgen2_volts ));
 		me["acgen2.c.volt"].setText(sprintf("%3d", acgen2_volts ));
 		
-		me["mainbatt.load"].setText(sprintf("%+.2f", elec.battery_load.main.getDoubleValue() ));
-		me["auxbatt.load"].setText( sprintf("%+.2f", elec.battery_load.aux.getDoubleValue()  ));
+		me["mainbatt.load"].setText(sprintf("%+.2f", elec.battery_load.main.getDoubleValue() / BATT_AMPS ));
+		me["auxbatt.load"].setText( sprintf("%+.2f", elec.battery_load.aux.getDoubleValue() / BATT_AMPS ));
 		me["stbybatt.load"].setText(sprintf("%+.2f", elec.battery_load.stby.getDoubleValue() ));
 		
 		me["dcbus.essL"].setText(sprintf("%.1f", elec.bus_volts.lessential.getDoubleValue() ));
@@ -189,8 +194,9 @@ var canvas_MFD_eng = {
 		me["thrustdtL"].setText( eng.thrustmode[0].getValue() );
 		me["thrustdtR"].setText( eng.thrustmode[1].getValue() );
 		
-		me["TRQL"].setText(sprintf("%3d", math.round( eng.torque[0].getDoubleValue() / (-150) )));
-		me["TRQR"].setText(sprintf("%3d", math.round( eng.torque[1].getDoubleValue() / (-150) )));
+		# Same scale as on the ED: 100% = 26110 lbf ft (5071 shp at 1020 rpm)
+		me["TRQL"].setText(sprintf("%3d", math.round( eng.torque[0].getDoubleValue() / (-261.1) )));
+		me["TRQR"].setText(sprintf("%3d", math.round( eng.torque[1].getDoubleValue() / (-261.1) )));
 		
 		me["PROPRPML"].setText(sprintf("%4d", math.round( eng.rpm[0].getDoubleValue() )));
 		me["PROPRPMR"].setText(sprintf("%4d", math.round( eng.rpm[1].getDoubleValue() )));
@@ -220,8 +226,9 @@ var canvas_MFD_eng = {
 		
 		var n2L = eng.n2[0].getDoubleValue();
 		var n2R = eng.n2[1].getDoubleValue();
-		me["NHL"].setText(sprintf("%s", math.round(n2L)));
-		me["NHR"].setText(sprintf("%s", math.round(n2R)));
+		# The decimal is a text of its own, so the integer part must not be rounded up
+		me["NHL"].setText(sprintf("%s", int(n2L)));
+		me["NHR"].setText(sprintf("%s", int(n2R)));
 		me["NHL.decimal"].setText(sprintf("%1d", int( 10 * math.mod( n2L, 1 ))));
 		me["NHR.decimal"].setText(sprintf("%1d", int( 10 * math.mod( n2R, 1 ))));
 	},
@@ -360,15 +367,21 @@ var canvas_MFD_sysdata_pilot = {
 		return m;
 	},
 	getKeys: func () {
-		return ["rudder", "Lelev", "Relev"];
+		return ["rudder", "Lelev", "Relev", "path5297", "path5293", "path5301", "path5305"];
 	},
 	update: func() {
-		me["rudder"].setRotation( sysdata_pilot.rudder.getDoubleValue() * -D2R * 41.4 );
+		# Spoiler position (LO, L1, R1, RO); the FDM has one position for all four panels
+		var spoiler = (sysdata_pilot.spoiler.getValue() or 0) * D2R * 72;
+		me["path5297"].setCenter(219, 796).setRotation(spoiler);
+		me["path5293"].setCenter(318, 796).setRotation(spoiler);
+		me["path5301"].setCenter(712, 795).setRotation(-spoiler);
+		me["path5305"].setCenter(810, 795).setRotation(-spoiler);
+		me["rudder"].setRotation( (sysdata_pilot.rudder.getValue() or 0) * -D2R * 41.4 );
 		var elevator = sysdata_pilot.elevator.getDoubleValue();
 		if(elevator>0){
 			me["Lelev"].setRotation(elevator * -D2R * 30);
 			me["Relev"].setRotation(elevator *  D2R * 30);
-		}else if(elevator<0){
+		}else{
 			me["Lelev"].setRotation(elevator * -D2R * 43);
 			me["Relev"].setRotation(elevator *  D2R * 43);
 		}
@@ -388,6 +401,8 @@ var canvas_MFD_sysdata_copilot = {
 	update: func() {
 		me["flaps.pointer"].setRotation( sysdata_copilot.flaps.getDoubleValue() * D2R * 210 );	
 		
+		me["pkbrk.pointer"].setTranslation(0, sysdata_copilot.pkbrk.getDoubleValue() * (-0.045) );
+		me["stby.pointer"].setTranslation( 0, sysdata_copilot.stby.getDoubleValue() * (-0.045) );
 		me["one.pointer"].setTranslation(  0, sysdata_copilot.press[0].getDoubleValue() * (-0.045) );		
 		me["two.pointer"].setTranslation(  0, sysdata_copilot.press[1].getDoubleValue() * (-0.045) );		
 		me["three.pointer"].setTranslation(0, sysdata_copilot.press[2].getDoubleValue() * (-0.045) );
@@ -485,6 +500,7 @@ var MFD_display = {
 			}
 				
 		} else {
+			me.sysdata.page.hide();
 			me.elec.page.hide();
 			me.eng.page.hide();
 			me.fuel.page.hide();

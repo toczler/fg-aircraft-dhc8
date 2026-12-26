@@ -240,7 +240,8 @@
 	</filter>
 	
 	<!--Engine Instruments-->
-	<!--Torque (PCT)-->
+	<!--Torque (PCT): 100% = 10417 lbf ft (2380 shp at 1200 rpm). With it the take-off power of the PW123C/D (2150 shp) is
+		 90%, where the gauge has its red line.-->
 	<filter>
 		<name>TRQ L</name>
 		<type>gain</type>
@@ -248,7 +249,7 @@
 			<expression>
 				<div>
 					<property>engines/engine[0]/thruster/torque</property>
-					<value>-80</value>
+					<value>-104.17</value>
 				</div>
 			</expression>
 		</input>
@@ -262,7 +263,7 @@
 			<expression>
 				<div>
 					<property>engines/engine[1]/thruster/torque</property>
-					<value>-80</value>
+					<value>-104.17</value>
 				</div>
 			</expression>
 		</input>

@@ -584,7 +584,7 @@ var ITAF = {
 				}
 				Internal.lnavAdvanceNm.setValue(FPLN.turnDist);
 				
-				# If the FMS UNS-1 is navigating (-100/-200/-300), only the FMS sequences the
+				# If the FMS UNS-1 is navigating, only the FMS sequences the
 				# waypoint (Models/Cockpit/Instruments/FMS/FMS.nas) - otherwise it would be sequenced twice.
 				# Without the FMS (property missing or 0) everything stays as before.
 				if (!getprop("/instrumentation/FMS/steer/sequencing") and FPLN.wp0Dist.getValue() <= FPLN.turnDist and flightplan().getWP(FPLN.currentWp.getValue()).fly_type == "flyBy") { # Don't care unless we are flyBy-ing

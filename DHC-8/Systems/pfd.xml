@@ -151,6 +151,17 @@
 
 	<!-- SPEED PREDICTOR -->
 
+	<!-- Predicted airspeed for the trend arrows of PFD and HUD (Q400). Nothing computed it before, so the HUD
+	     always showed the full downward arrow. 10 s as in the filters below; the real look-ahead time is not known. -->
+	<predict-simple>
+		<name>airspeed predictor</name>
+		<update-interval-secs type="double">0.1</update-interval-secs>
+		<input>instrumentation/airspeed-indicator/indicated-speed-kt</input>
+		<output>instrumentation/pfd/speed-lookahead</output>
+		<seconds>10.0</seconds>
+		<filter-gain>0.05</filter-gain>
+	</predict-simple>
+
 	<filter>
 		<name>PFD preprocessor (spd trend up)</name>
 		<type>gain</type>

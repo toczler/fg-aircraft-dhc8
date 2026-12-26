@@ -942,7 +942,7 @@
 		<condition>
 			<or>
 				<less-than>
-					<property>engines/engine[0]/oil-pressure-psi-actual</property>
+					<property>engines/engine[1]/oil-pressure-psi-actual</property>
 					<value>40</value>
 				</less-than>
 				<property>controls/panel/cautiontest</property>

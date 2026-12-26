@@ -52,8 +52,8 @@ var eng = {
 	],
 	oil: {
 		pressure: [
-			props.globals.initNode("engines/engine[0]/oil-pressure-psi", 0.0, "DOUBLE"),
-			props.globals.initNode("engines/engine[1]/oil-pressure-psi", 0.0, "DOUBLE"),
+			props.globals.initNode("engines/engine[0]/oil-pressure-psi-actual", 0.0, "DOUBLE"),
+			props.globals.initNode("engines/engine[1]/oil-pressure-psi-actual", 0.0, "DOUBLE"),
 		],
 		temperature: [
 			props.globals.getNode("engines/engine[0]/oil-temperature-degc"),
@@ -62,11 +62,11 @@ var eng = {
 	},
 	n1: [
 		props.globals.getNode("engines/engine[0]/n1"),
-		props.globals.getNode("engines/engine[0]/n1"),
+		props.globals.getNode("engines/engine[1]/n1"),
 	],
-	n2: [
-		props.globals.getNode("engines/engine[0]/n2"),
-		props.globals.getNode("engines/engine[1]/n2"),
+	n2: [	# NH, see Systems/MFD.xml
+		props.globals.initNode("engines/engine[0]/nh-percent", 0.0, "DOUBLE"),
+		props.globals.initNode("engines/engine[1]/nh-percent", 0.0, "DOUBLE"),
 	],
 	thrustmode: [
 		props.globals.getNode("FADEC/thrust-mode[0]"),
@@ -132,10 +132,10 @@ setlistener( volts.ed, func () {
 });
 
 setlistener( volts.mfd[0], func () {
-	if( volts.mfd[1].getDoubleValue() > 10 and du_status[1] == 0 ){
+	if( volts.mfd[0].getDoubleValue() > 10 and du_status[1] == 0 ){
 		du_status[1] = 1;
 		settimer( func() { du_status[1] = 2; }, 5 * rand() );
-	} else if( volts.mfd[1].getDoubleValue() <= 10 and du_status[1] > 0 ){
+	} else if( volts.mfd[0].getDoubleValue() <= 10 and du_status[1] > 0 ){
 		du_status[1] = 0;
 	}
 });

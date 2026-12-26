@@ -127,6 +127,13 @@
 							<dialog-name>groundservices</dialog-name>
 						</binding>
 					</item>
+					<item n="6">
+						<label>Taxi Info</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>taxi-info</dialog-name>
+						</binding>
+					</item>
 					<!--item n="4">
 						<label>Fuel and Payload</label>
 						<binding>

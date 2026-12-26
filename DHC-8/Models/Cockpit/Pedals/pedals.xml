@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rudder pedals for the DHC-8-100/200/300 flight deck (none in the original model). Floor-pivoted pedals
+<!-- Rudder pedals for the DHC-8 flight deck (none in the original model). Floor-pivoted pedals
      with toe brakes at the top of each pedal; generic layout, exact Dash 8 shape not
-     documented. Built by a script; cockpit coordinates of cockpit-123.xml. -->
+     documented. Built by a script; cockpit coordinates of cockpit.xml. -->
 <PropertyList>
   <path>pedals.ac</path>
   <animation>
@@ -9,7 +9,7 @@
     <object-name>Pedal_Capt_L_Pad</object-name>
     <property>/controls/gear/brake-left</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.5923</x-m> <y-m>-0.5900</y-m> <z-m>-0.7106</z-m> </center>
+    <center> <x-m>0.5923</x-m> <y-m>-0.6300</y-m> <z-m>-0.7106</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -18,7 +18,7 @@
     <object-name>Pedal_Capt_L_Pad</object-name>
     <property>/controls/flight/rudder</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.6000</x-m> <y-m>-0.5900</y-m> <z-m>-0.8000</z-m> </center>
+    <center> <x-m>0.6000</x-m> <y-m>-0.6300</y-m> <z-m>-0.8000</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -26,7 +26,7 @@
     <object-name>Pedal_Capt_R_Pad</object-name>
     <property>/controls/gear/brake-right</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.5923</x-m> <y-m>-0.3300</y-m> <z-m>-0.7106</z-m> </center>
+    <center> <x-m>0.5923</x-m> <y-m>-0.3700</y-m> <z-m>-0.7106</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -35,7 +35,7 @@
     <object-name>Pedal_Capt_R_Pad</object-name>
     <property>/controls/flight/rudder</property>
     <factor>12.0</factor>
-    <center> <x-m>0.6000</x-m> <y-m>-0.3300</y-m> <z-m>-0.8000</z-m> </center>
+    <center> <x-m>0.6000</x-m> <y-m>-0.3700</y-m> <z-m>-0.8000</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -43,7 +43,7 @@
     <object-name>Pedal_FO_L_Pad</object-name>
     <property>/controls/gear/brake-left</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.5923</x-m> <y-m>0.3300</y-m> <z-m>-0.7106</z-m> </center>
+    <center> <x-m>0.5923</x-m> <y-m>0.3700</y-m> <z-m>-0.7106</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -52,7 +52,7 @@
     <object-name>Pedal_FO_L_Pad</object-name>
     <property>/controls/flight/rudder</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.6000</x-m> <y-m>0.3300</y-m> <z-m>-0.8000</z-m> </center>
+    <center> <x-m>0.6000</x-m> <y-m>0.3700</y-m> <z-m>-0.8000</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -60,7 +60,7 @@
     <object-name>Pedal_FO_R_Pad</object-name>
     <property>/controls/gear/brake-right</property>
     <factor>-12.0</factor>
-    <center> <x-m>0.5923</x-m> <y-m>0.5900</y-m> <z-m>-0.7106</z-m> </center>
+    <center> <x-m>0.5923</x-m> <y-m>0.6300</y-m> <z-m>-0.7106</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
   <animation>
@@ -69,7 +69,7 @@
     <object-name>Pedal_FO_R_Pad</object-name>
     <property>/controls/flight/rudder</property>
     <factor>12.0</factor>
-    <center> <x-m>0.6000</x-m> <y-m>0.5900</y-m> <z-m>-0.8000</z-m> </center>
+    <center> <x-m>0.6000</x-m> <y-m>0.6300</y-m> <z-m>-0.8000</z-m> </center>
     <axis> <x>0</x> <y>1</y> <z>0</z> </axis>
   </animation>
 </PropertyList>

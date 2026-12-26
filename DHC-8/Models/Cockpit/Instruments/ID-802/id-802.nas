@@ -53,6 +53,7 @@ var canvas_id802_base = {
 			id802_main.update();
 		} else {
 			id802_main.page.hide();
+			state = 0;	# system test again after the next power-up
 		}
 	},
 };
@@ -107,12 +108,17 @@ var canvas_id802_main = {
 	mom_op_msg: func( msg ){
 		if( msg == "ongnd" ){
 			me["op_msg"].setText("ACFT ON GND");
-		} elsif( "enginh" ){
+		} elsif( msg == "enginh" ){
 			me["op_msg"].setText("ENGAGE INHIBIT");
 		}
 		me.timer_clear_op_msg( 1.0 );
 	},
-	timer_clear_op_msg: func( time ){ maketimer( time, me.clear_op_msg ); },
+	timer_clear_op_msg: func( time ){
+		me.op_timer = maketimer( time, func { me.clear_op_msg(); } );
+		me.op_timer.singleShot = 1;
+		me.op_timer.simulatedTime = 1;
+		me.op_timer.start();
+	},
 };
 
 var id802_update = maketimer( 0.1, func(){ canvas_id802_base.update() } );

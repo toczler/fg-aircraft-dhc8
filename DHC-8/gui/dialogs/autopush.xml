@@ -18,6 +18,9 @@ Distribute under the terms of GPLv2.
 
 	<name>autopush</name>
 	<layout>vbox</layout>
+	<!-- At the right edge, so that the aircraft stays visible in the top view used for drawing the route. -->
+	<x>-20</x>
+	<y>-80</y>
 
 	<group>
 

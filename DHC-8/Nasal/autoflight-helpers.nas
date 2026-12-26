@@ -10,7 +10,7 @@ setlistener("/it-autoflight/settings/nav-source", func{
 	# while the lateral mode depends on it, the mode drops out ("FD NAV DATA INVLD",
 	# Dash8-200-300-Automatic_Flight.pdf p. 5 and 23).  The autopilot then holds the heading (HDG hold).
 	# LNAV (1) belongs to the FMS source, VOR/LOC (2) to NAV1/NAV2.
-	# Only -100/-200/-300 (FMS.nas creates the property steer/valid there); the Q400 is unchanged.
+	# FMS.nas creates the property steer/valid. The Q400 is assumed to behave in the same way.
 	if (getprop("/instrumentation/FMS/steer/valid") == nil) {
 		return;
 	}

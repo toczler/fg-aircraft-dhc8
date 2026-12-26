@@ -69,7 +69,8 @@ setlistener("/controls/engines/engine[0]/condition-lever-state", func (x) {
 	if(x.getValue()==0){ #CUTOFF
 		setprop("/controls/engines/engine[0]/cutoff-cmd", 1);
 		setprop("/controls/engines/engine[0]/condition", 0);
-		setprop("/controls/engines/engine[0]/propeller-feather", 0);
+		# Stay feathered: the lever comes from START&FEATHER, a windmilling propeller would add much drag.
+		setprop("/controls/engines/engine[0]/propeller-feather", 1);
 	}else if(x.getValue()==1){ #START&FEATHER
 		setprop("/controls/engines/engine[0]/cutoff-cmd", 0);
 		setprop("/controls/engines/engine[0]/condition", 0.5);
@@ -85,7 +86,8 @@ setlistener("/controls/engines/engine[1]/condition-lever-state", func (i) {
 	if(i.getValue()==0){ #CUTOFF
 		setprop("/controls/engines/engine[1]/cutoff-cmd", 1);
 		setprop("/controls/engines/engine[1]/condition", 0);
-		setprop("/controls/engines/engine[1]/propeller-feather", 0);
+		# Stay feathered: the lever comes from START&FEATHER, a windmilling propeller would add much drag.
+		setprop("/controls/engines/engine[1]/propeller-feather", 1);
 	}else if(i.getValue()==1){ #START&FEATHER
 		setprop("/controls/engines/engine[1]/cutoff-cmd", 0);
 		setprop("/controls/engines/engine[1]/condition", 0.5);

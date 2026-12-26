@@ -523,7 +523,7 @@
 		</input>
 		<!-- LNAV with a navigating FMS UNS-1: desired track from the FMS
 		     (leg course plus intercept angle when off track, after Direct-To the line from the present position).
-		     Without the FMS (steer/valid = 0 or property missing, e.g. Q400) the branch below applies as before. -->
+		     Without the FMS (steer/valid = 0, FMS off or no TO waypoint) the branch below applies as before. -->
 		<input>
 			<condition>
 				<and>

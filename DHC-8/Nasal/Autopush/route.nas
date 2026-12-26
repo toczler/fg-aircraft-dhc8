@@ -425,6 +425,12 @@ var route = func() {
 	return _route;
 }
 
+# Course of the last leg as entered by the user (the curve ends in this direction).
+var end_course = func() {
+	var p = _user_points.get_sliced();
+	return p[_N - 2].course_to(p[_N - 1]);
+}
+
 var route_reverse = func() {
 	if (_invalid or (_N < 2)) {
 		return nil;

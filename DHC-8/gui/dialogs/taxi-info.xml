@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+
+	<name>taxi-info</name>
+	<layout>vbox</layout>
+	<draggable>true</draggable>
+	<x>40</x>
+	<y>40</y>
+
+	<group>
+		<layout>hbox</layout>
+		<text><label>Taxi Info</label></text>
+		<empty><stretch>true</stretch></empty>
+		<button>
+			<pref-width>20</pref-width>
+			<pref-height>20</pref-height>
+			<legend>X</legend>
+			<key>Esc</key>
+			<binding><command>dialog-close</command></binding>
+		</button>
+	</group>
+	<hrule/>
+	<group>
+		<layout>table</layout>
+		<text><row>0</row><col>0</col><halign>left</halign><label>Ground speed</label></text>
+		<text><row>0</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%.0f kt</format><live>true</live><property>/velocities/groundspeed-kt</property></text>
+		<text><row>1</row><col>0</col><halign>left</halign><label>Heading (mag)</label></text>
+		<text><row>1</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%03.0f deg</format><live>true</live><property>/orientation/heading-magnetic-deg</property></text>
+		<text><row>2</row><col>0</col><halign>left</halign><label>Nose wheel</label></text>
+		<text><row>2</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%.0f deg</format><live>true</live><property>/fdm/jsbsim/fcs/steer-cmd-deg</property></text>
+		<text><row>3</row><col>0</col><halign>left</halign><label>Brake left</label></text>
+		<text><row>3</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%.1f</format><live>true</live><property>/controls/gear/brake-left</property></text>
+		<text><row>4</row><col>0</col><halign>left</halign><label>Brake right</label></text>
+		<text><row>4</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%.1f</format><live>true</live><property>/controls/gear/brake-right</property></text>
+	</group>
+	<checkbox>
+		<halign>left</halign>
+		<label>Parking brake</label>
+		<property>/controls/gear/brake-parking</property>
+		<live>true</live>
+		<binding><command>dialog-apply</command></binding>
+	</checkbox>
+	<group>
+		<layout>hbox</layout>
+		<text>
+			<label>Pushback truck connected</label>
+			<visible><property>/sim/model/autopush/connected</property></visible>
+		</text>
+		<text>
+			<label>Pushback truck not connected</label>
+			<visible><not><property>/sim/model/autopush/connected</property></not></visible>
+		</text>
+	</group>
+	<button>
+		<legend>Pushback ...</legend>
+		<binding>
+			<command>dialog-show</command>
+			<dialog-name>autopush</dialog-name>
+		</binding>
+	</button>
+
+</PropertyList>

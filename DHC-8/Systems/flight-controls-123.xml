@@ -56,19 +56,39 @@
 		<output>controls/gear/nose-steering-int</output>
 	</filter>
 
-	<!--Oil Pressure (corrected) -->
+	<!--Oil Pressure (corrected): green range of the gauge 55...65 psi -->
 	<filter>
 		<name>Oil Pressure Correction L</name>
 		<type>gain</type>
-		<input>/engines/engine[0]/oil-pressure-psi</input>
-		<gain>4.5</gain>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[0]/oil-pressure-psi</property>
+					<entry><ind>0</ind><dep>0</dep></entry>
+					<entry><ind>8</ind><dep>50</dep></entry>
+					<entry><ind>15</ind><dep>58</dep></entry>
+					<entry><ind>42</ind><dep>63</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<gain>1</gain>
 		<output>/engines/engine[0]/oil-pressure-psi-actual</output>
 	</filter>
 	<filter>
 		<name>Oil Pressure Correction R</name>
 		<type>gain</type>
-		<input>/engines/engine[1]/oil-pressure-psi</input>
-		<gain>4.5</gain>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[1]/oil-pressure-psi</property>
+					<entry><ind>0</ind><dep>0</dep></entry>
+					<entry><ind>8</ind><dep>50</dep></entry>
+					<entry><ind>15</ind><dep>58</dep></entry>
+					<entry><ind>42</ind><dep>63</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<gain>1</gain>
 		<output>/engines/engine[1]/oil-pressure-psi-actual</output>
 	</filter>
 </PropertyList>

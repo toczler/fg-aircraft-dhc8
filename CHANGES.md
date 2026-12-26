@@ -75,8 +75,25 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 - **EADI** (`EADI.xml`): load error "Unknown condition comparison left child: use" in FlightGear 2024.1 – `<use alias=…>` → `<property alias=…>`.
 - **ID-802** (`id-802.nas`): Nasal error ten times per second in IAS mode – the property is `/it-autoflight/input/kts`, not `ias`.
 - **Master warning/caution (-100/-200/-300)**: `Nasal/cautionlights.nas` was only loaded by the Q400, so MASTER WARNING and CAUTION stayed dark (e.g. engine failure). Now also loaded by `dhc-8-123-common.xml`. The `*.lit` faces of the master buttons lie behind the buttons; the buttons themselves now light up.
-- **Q400 loading errors** (`dhc-8-400-set.xml`): path to `cautionlights.nas` corrected; modules `procedures`, `displaypages`, `cdu` removed because their files are missing (also in the official 2024 package). The Q400 FMS stays without function.
+- **Q400 loading errors** (`dhc-8-400-set.xml`): path to `cautionlights.nas` corrected; modules `procedures`, `displaypages`, `cdu` removed because their files are missing (also in the official 2024 package). The Q400 FMS works since 2026-12-26, see below.
 - **CRT display shader** (`Models/Effects/interior/display-crt.vert`, new): fixes the error "fragment shader varying VNormal not written by vertex shader".
+
+## Speeds and taxiing
+
+### Q400: airspeed tape and speed bugs – `EIS/canvas/pfd/PFD.nas`, `Systems/pfd.xml`
+- The airspeed tape moved with the wrong scale and showed about twice the airspeed of the digital readout (scale 6.33 instead of 2.90 px per knot; the scale of the tape group was not included).
+- Setting a speed bug stopped the PFD code (undefined variables), and bug 2 used the wrong property node. Both bugs work now.
+- The speed trend arrows were drawn in the SVG but not connected; the predicted airspeed was not computed, so the HUD always showed a full downward arrow. Look-ahead 10 s (assumption, the real value is not known). No arrow within 1 kt of the predicted speed.
+- `IAS FAIL`: when the airspeed indicator fails, the tape is replaced by an open white rectangle with a red IAS FAIL.
+
+### Q400: V-speeds – menu *V-Speeds*, `Nasal/400/vspeeds.nas`
+- V1, VR, V2, VFRI, VCLIMB and VREF for the current weight and flaps, from a Q400 takeoff and landing data card of 12 Dec 2012 (values from the AFM, no icing). One button puts them on the PFD: marks 1, R, 2 beside the tape, VFRI as solid and VCLIMB as open bug. The style of the 1/R/2 marks is our own.
+- Callouts "V1, rotate" and "V2" as text, spoken if FlightGear's voices are switched on.
+- Scripts: set `/instrumentation/vspeeds/request` to `takeoff`, `landing-15`, `landing-35` or `clear`.
+- Not for the -100/-200/-300: no reliable table found.
+
+### Taxi window (all variants) – menu *Taxi Info*
+- Ground speed, heading, nose wheel angle, brakes, parking brake and pushback state in one small window.
 
 ## Weather radar Primus 660 (-100/-200/-300)
 
@@ -139,8 +156,62 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 
 ## Known, not changed
 
-- After FUEL OFF the model resets `propeller-feather`; the propeller windmills.
 - Warning "Error in mk-viii config logic" (GPWS): harmless.
 - The forward passenger door with stairs is wired inversely (`passengerF/position-norm`: 1 = closed).
-- Q400 FMS without function (files missing upstream).
 - FlightGear 2024.1 logs "technique scheme hdr-forward/hdr-geometry is undefined" for the extra FlightGear next techniques. Harmless: 2024.1 skips them.
+
+## Pushback truck (2026-12-26, tested in FlightGear 2024.1 only)
+
+- **"Two trucks" in turns** – `Systems/autopush-config.xml`, `Models/DH8B.xml`, `DH8C.xml`, `DH8D.xml`: truck and nose wheel used `/gear/gear[0]/steering-norm`. FlightGear resets that value to the pedal position in every frame; in frames without an FDM step (more than 120 fps) the truck jumped to straight ahead. Both now use `fdm/jsbsim/fcs/steer-pos-norm`.
+- **-300 did not move at all** – `dhc-8-300-jsb.xml`: the external force was called `pushback`, but `tractor` is driven. Renamed. `max_steer` 70 → 120 like the other variants, because the common steering code divides by 120 (full pedal gave only 41° instead of 70°).
+- **Truck model**: split into towbar, body and wheels (geometry unchanged). The truck is hinged at the towbar and bends into the turn, the wheels roll and the axle at the cab steers (assumption). It swings only while rolling, also the nose wheel (10° per metre).
+- **Smooth start and stop**: 2 km/h per second (`speed-rate`) instead of full force.
+- The steering command is centred when the truck is connected or disconnected; before, the nose wheel stayed turned.
+- **Automatic push ends on the drawn course** – `Nasal/Autopush/driver.nas`, `route.nas`: it used to stop about 10–15 m early and 9–13° short after a corner. On the last leg it now follows the line through the last point and brakes for the point itself (test after a 60° corner: heading within 0.2°, 0.5 m (-400) and 2 m (-200) from the point).
+- Speed and steering commands are reset when the truck is disconnected.
+
+## Rudder pedals (2026-12-26)
+
+- **Q400**: the pedals of the -100/-200/-300 are now fitted here as well (`cockpit-400.xml`); it had none.
+- `Models/Cockpit/Pedals/`: each pair is now centred on its control column (0.50 m from the aircraft centre line instead of 0.46 m).
+
+## Q400: working FMS (2026-12-26, tested in FlightGear 2024.1 only)
+
+- `dhc-8-400-set.xml` loads the FMS UNS-1 of the -100/-200/-300 (`Models/Cockpit/Instruments/FMS/FMS.nas`). Both control units on the pedestal were already in the model, but dead. They show the same FMS; a second independent computer with crossfill is not built.
+- NAV SOURCE knob to FMS, then NAV: LNAV flies the legs of the flight plan with the same steering and waypoint sequencing as in the other variants. Changing the source cancels LNAV or VOR/LOC (assumed to be the same as in the -200/-300).
+- **PFD** (`PFD.nas`): with source FMS the course pointer, deviation bar, course, distance and waypoint name follow the FMS leg. Before, the pointer stood still and the course was true instead of magnetic. Full scale (2 dots) is 5 NM en route and 1 NM within 30 NM of the first or last waypoint (UNS-1E training document).
+- **PFD distance for NAV1/NAV2** was shown in metres, now in NM; source NAV2 used an undefined variable.
+- **Map** (`nd/style.nas`): the distance to the waypoint disappeared for good as soon as it was missing once. It now shows dashes. It is also rounded.
+- VNAV and TUNE have no function here either.
+
+## Smaller changes (2026-12-26)
+
+- **Feathered after FUEL OFF** – `Nasal/common.nas`: the condition lever at FUEL OFF took the propeller out of feather again. It now stays feathered; moving the lever to MIN/MAX unfeathers it.
+- **Pushback window** – `gui/dialogs/autopush.xml`: opens at the upper right edge instead of in the middle, where it covered the aircraft in the top view for drawing the route.
+
+## Q400: fuel flow, propeller and crew (2026-12-26, tested in FlightGear 2024.1 only)
+- `Engines/PW150A.xml`: the table `CombustionEfficiency_N1` was commented out as in the PW123D and `psfc` was 0.23. Table restored, `psfc` 0.433 lb/h/hp. Cruise at 15000 ft and 250 KIAS: 2223 instead of 3623 lb/h (standalone JSBSim); about 180 lb/h per engine at ground idle.
+- `Engines/R408.xml`: column at 85° and rows up to J 4.0 added. The power coefficient ended at 0.96, so with the levers in the RATING detent the blades ran against the coarse stop, where the thrust table goes to zero. The new values are assumptions, no propeller map was found. Maximum cruise about 346 KTAS at 15000 ft, 360 at 20000 ft, 372 at 25000 ft.
+- `Models/DH8D.xml`, `dhc-8-400-set.xml`: captain and first officer as in the -200.
+
+## Instrument check (2026-12-26, tested in FlightGear 2024.1 only)
+Every value on the screens and gauges of the -200 and the Q400 was compared with the simulation in 15 situations (cold and dark, battery, idle, unequal power, climb, turn, VOR, FMS, ILS above and below the glideslope, one engine out). The -100 and -300 share most of the changed files with the -200 and were not flown separately.
+
+### Wrong direction or wrong engine
+- PFD (Q400): the glideslope pointer was reversed. An ILS on NAV 2 stopped the PFD with a Nasal error.
+- EADI (-100/-200/-300): the pitch bar of the flight director was reversed; both bars are now scaled and limited.
+- ED (Q400): the right NL showed the left engine. MFD: engine 2 values and the first MFD page used the wrong index. Overhead panel: the #2 ENG OIL PRESS light depended on engine 1.
+- EHSI (-100/-200/-300): the localizer bar was five times too sensitive; glideslope from the selected NAV; the VOR and waypoint bearing pointers use the right reference and appear only with a valid source.
+- RMI: the compass card shows magnetic heading (was true heading).
+
+### Wrong values
+- Torque (-100/-200/-300), `Systems/instruments-123.xml`: 100 % is now 10417 lbf ft per engine (2380 shp at 1200 rpm). Take-off read up to 157 % before, **so torque readings are lower than in earlier versions**. MFD torque (Q400) uses the same scale as the ED.
+- NH: the displays used the propeller speed. New property `/engines/engine[n]/nh-percent`, derived from N1 (an approximation).
+- Oil pressure: tables from start to take-off power without the old factor 4.5 (approximate values). The Q400 had two different oil temperatures for needle and digits.
+- PFD (Q400): `SPD DES` instead of `SPD DSC`, armed modes, radio altitude 0 with the wheels on the ground, ground strip on the altitude tape. ND: heading no longer 1° too high. Distances only with DME in range and rounded.
+- MFD (Q400): AC volts, battery loads, external power, rudder, spoiler, PK BRK and STBY pressure pointers now follow the systems (some never moved).
+- ID-802: "SYSTEM TEST" disappears after the test.
+
+### Electrical system and flaps
+- `Nasal/400/electrical.nas`, `Nasal/123/electrical-123.nas`: battery loads were charged to the wrong battery, the essential buses kept their last voltage without a source, and in the -200 they stayed on the battery although the generators were running. The main buses are tied, so one generator supplies both sides. The variable frequency AC buses stayed at 115 V after both engines were shut down; they now follow the generators.
+- Flaps selected without hydraulic pressure now move as soon as pressure is available.

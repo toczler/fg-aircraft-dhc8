@@ -123,6 +123,37 @@
 		<usage>interior</usage>
 		<path>Interior/interior-400.xml</path>
 	</model>
+	<!--Pilots: captain on the left, first officer on the right-->
+	<model>
+		<name>Captain</name>
+		<path>Aircraft/DHC-8/Models/Human/captain.xml</path>
+		<offsets><x-m>-11.4244</x-m><y-m>-0.499</y-m><z-m>0.9522</z-m></offsets>
+	</model>
+	<model>
+		<name>FirstOfficer</name>
+		<path>Aircraft/DHC-8/Models/Human/first-officer.xml</path>
+		<offsets><x-m>-11.4244</x-m><y-m>0.499</y-m><z-m>0.9522</z-m></offsets>
+	</model>
+	<animation>
+		<type>select</type>
+		<object-name>Captain</object-name>
+		<condition>
+			<and>
+				<not-equals><property>sim/current-view/view-number</property><value>0</value></not-equals>
+				<not><property>sim/model/crew/hide</property></not>
+			</and>
+		</condition>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>FirstOfficer</object-name>
+		<condition>
+			<and>
+				<not-equals><property>sim/current-view/view-number</property><value>103</value></not-equals>
+				<not><property>sim/model/crew/hide</property></not>
+			</and>
+		</condition>
+	</animation>
 	<!--Cockpit-->
 	<model>
 		<name>Cockpit</name>
@@ -1057,7 +1088,7 @@
 		<object-name>taxi-light</object-name>
 		<object-name>taxilight</object-name>
 		<object-name>taxilight-ALS</object-name>
-		<property>gear/gear/steering-norm</property>
+		<property>fdm/jsbsim/fcs/steer-pos-norm</property>
 		<factor>-120</factor>
 		<center>
 			<x-m>-12.686933</x-m>

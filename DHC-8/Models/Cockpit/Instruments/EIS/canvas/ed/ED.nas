@@ -169,8 +169,8 @@ var canvas_ED_only = {
 		me["NHR.needle"].setRotation(nhR*D2R*1.63);
 		me["NHR.percent"].setText(sprintf("%4.1f",nhR));
 		
-		me["NLL.percent"].setText(sprintf("%3d", eng.n1[0].getDoubleValue() ));
-		me["NLR.percent"].setText(sprintf("%3d", eng.n1[0].getDoubleValue() ));
+		me["NLL.percent"].setText(sprintf("%3d", math.round( eng.n1[0].getDoubleValue() )));
+		me["NLR.percent"].setText(sprintf("%3d", math.round( eng.n1[1].getDoubleValue() )));
 		
 		oilPSIL = eng.oil.pressure[0].getDoubleValue();
 		oilPSIR = eng.oil.pressure[1].getDoubleValue();

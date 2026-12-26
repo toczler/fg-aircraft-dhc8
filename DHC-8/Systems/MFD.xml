@@ -151,4 +151,40 @@
 	</filter>
 	
 	
+	<!-- NH for the instruments. n2 of JSBSim is the speed of the propeller, not of the high pressure rotor: with the engine shut
+	     down and the propeller windmilling it stayed at 88%. Derived from n1 (gas generator): idle 65%, full power 98%. Approximation. -->
+	<filter>
+		<debug>false</debug>
+		<type>gain</type>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[0]/n1</property>
+					<entry><ind>  0</ind><dep> 0</dep></entry>
+					<entry><ind> 15</ind><dep>45</dep></entry>
+					<entry><ind> 24.6</ind><dep>65</dep></entry>
+					<entry><ind> 60</ind><dep>85</dep></entry>
+					<entry><ind>100</ind><dep>98</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<output>/engines/engine[0]/nh-percent</output>
+	</filter>
+	<filter>
+		<debug>false</debug>
+		<type>gain</type>
+		<input>
+			<expression>
+				<table>
+					<property>/engines/engine[1]/n1</property>
+					<entry><ind>  0</ind><dep> 0</dep></entry>
+					<entry><ind> 15</ind><dep>45</dep></entry>
+					<entry><ind> 24.6</ind><dep>65</dep></entry>
+					<entry><ind> 60</ind><dep>85</dep></entry>
+					<entry><ind>100</ind><dep>98</dep></entry>
+				</table>
+			</expression>
+		</input>
+		<output>/engines/engine[1]/nh-percent</output>
+	</filter>
 </PropertyList>

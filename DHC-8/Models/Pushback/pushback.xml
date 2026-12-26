@@ -25,23 +25,13 @@
 
 <PropertyList>
 	
-	<path>Kalmar_FB250.ac</path>
+	<!-- The towbar turns with the nose wheel, the truck is hinged at the end of the towbar (truck.xml). -->
+	<path>Kalmar_FB250_towbar.ac</path>
 	
 	<model>
-		<path>Models/Airport/Pushback/Goldhofert-warning-light.xml</path>
+		<path>truck.xml</path>
 		<offsets>
-			<x-m>-5.839</x-m>
-			<y-m>0.941</y-m>
-			<z-m>2.707</z-m>
-		</offsets>
-	</model>
-	
-	<model>
-		<path>Models/Airport/Pushback/Goldhofert-warning-light.xml</path>
-		<offsets>
-			<x-m>-5.839</x-m>
-			<y-m>-0.941</y-m>
-			<z-m>2.707</z-m>
+			<x-m>-5.13</x-m>
 		</offsets>
 	</model>
 	

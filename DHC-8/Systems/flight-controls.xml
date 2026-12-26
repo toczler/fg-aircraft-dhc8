@@ -85,7 +85,7 @@
 	</filter>
 
 
-	<!--Oil Pressure (corrected) -->
+	<!--Oil Pressure (corrected): normal range of the PW150A 61...72 psi (as coloured on the ED) -->
 	<filter>
 		<name>Oil Pressure Correction L</name>
 		<type>gain</type>
@@ -93,12 +93,14 @@
 			<expression>
 				<table>
 					<property>/engines/engine[0]/oil-pressure-psi</property>
-					<entry><ind>8</ind><dep>45</dep></entry>
-					<entry><ind>42</ind><dep>100</dep></entry>
+					<entry><ind>0</ind><dep>0</dep></entry>
+					<entry><ind>8</ind><dep>58</dep></entry>
+					<entry><ind>12</ind><dep>62</dep></entry>
+					<entry><ind>42</ind><dep>68</dep></entry>
 				</table>
 			</expression>
 		</input>
-		<gain>4.5</gain>
+		<gain>1</gain>
 		<output>/engines/engine[0]/oil-pressure-psi-actual</output>
 	</filter>
 	<filter>
@@ -108,12 +110,14 @@
 			<expression>
 				<table>
 					<property>/engines/engine[1]/oil-pressure-psi</property>
-					<entry><ind>8</ind><dep>45</dep></entry>
-					<entry><ind>42</ind><dep>100</dep></entry>
+					<entry><ind>0</ind><dep>0</dep></entry>
+					<entry><ind>8</ind><dep>58</dep></entry>
+					<entry><ind>12</ind><dep>62</dep></entry>
+					<entry><ind>42</ind><dep>68</dep></entry>
 				</table>
 			</expression>
 		</input>
-		<gain>4.5</gain>
+		<gain>1</gain>
 		<output>/engines/engine[1]/oil-pressure-psi-actual</output>
 	</filter>
 

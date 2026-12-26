@@ -369,41 +369,7 @@
 	
 	</channel>
 	
-	<channel name="Engine_Instruments">
-	
-		<fcs_function name="/engines/engine/oil-temperature-degc">
-			<function>
-				<sum>
-					<property>/environment/temperature-degc</property>
-					<table>
-						<independentVar lookup="row">/engines/engine/itt_degc</independentVar>
-						<independentVar lookup="column">/engines/engine/oil-pressure-psi</independentVar>
-						<tableData>
-								0	40
-							0	0	0
-							1000	0	200
-						</tableData>
-					</table>
-				</sum>
-			</function>
-		</fcs_function>
-	
-		<fcs_function name="/engines/engine[1]/oil-temperature-degc">
-			<function>
-				<sum>
-					<property>/environment/temperature-degc</property>
-					<table>
-						<independentVar lookup="row">/engines/engine[1]/itt_degc</independentVar>
-						<independentVar lookup="column">/engines/engine[1]/oil-pressure-psi</independentVar>
-						<tableData>
-								0	40
-							0	0	0
-							1000	0	200
-						</tableData>
-					</table>
-				</sum>
-			</function>
-		</fcs_function>
-	</channel>
+	<!-- Oil temperatures: Systems/MFD.xml, from the engine model. They were computed here a second time, so that the digits and
+	     the needles of the ED showed different values. -->
 
 </system>

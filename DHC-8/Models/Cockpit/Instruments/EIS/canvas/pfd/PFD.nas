@@ -23,15 +23,24 @@ var page = "only";
 #...in fast update:
 var IAS_bug1 = props.globals.getNode("/instrumentation/PFD/ias-bugs/bug1",1);
 var IAS_bug1diff = props.globals.getNode("/instrumentation/PFD/ias-bugs/bug1-diff", 1);
-var IAS_bug1 = props.globals.getNode("/instrumentation/PFD/ias-bugs/bug2",1);
+var IAS_bug2 = props.globals.getNode("/instrumentation/PFD/ias-bugs/bug2",1);
 var IAS_bug2diff = props.globals.getNode("/instrumentation/PFD/ias-bugs/bug2-diff", 1);
 var IAS = props.globals.getNode("/instrumentation/airspeed-indicator/indicated-speed-kt", 1);
+var IAS_ok = props.globals.initNode("/instrumentation/airspeed-indicator/serviceable", 1, "BOOL");
+var IAS_pred = props.globals.initNode("/instrumentation/pfd/speed-lookahead", 0.0, "DOUBLE");
+# Scale of the airspeed tape: labels every 20 kt are 126.7 units apart, group scale 0.4576 -> 2.90 px per kt.
+# Was 6.33 (without the group scale): the tape showed about twice the airspeed of the digital readout.
+var IAS_PX = 2.899;
+var V_marks = [ ["v1", "1"], ["vr", "R"], ["v2", "2"] ];
+foreach( var v; V_marks ){
+	props.globals.initNode("/instrumentation/PFD/ias-bugs/" ~ v[0], 0.0, "DOUBLE");
+}
 var IAS_10 = props.globals.getNode("/instrumentation/pfd/asi-10", 1);
 var IAS_100 = props.globals.getNode("/instrumentation/pfd/asi-100", 1);
 var Heading_magnetic = props.globals.getNode("/orientation/heading-magnetic-deg", 1);
 var ALT_bugdiff = props.globals.getNode("/instrumentation/pfd/alt-bug-diff", 1);
 var ALT = props.globals.getNode("/instrumentation/altimeter/indicated-altitude-ft", 1);
-var ALT_AGL = props.globals.getNode("/position/gear-agl-ft", 1);
+var ALT_AGL = props.globals.getNode("/position/altitude-agl-ft", 1);
 var VS = props.globals.getNode("/instrumentation/vertical-speed-indicator/indicated-speed-fpm", 1);
 var VS_needle = props.globals.getNode("/instrumentation/pfd/vs-needle", 1);
 var AI_pitch = props.globals.getNode("/orientation/pitch-deg", 1);
@@ -47,7 +56,9 @@ var NAV1_gsdefl = props.globals.getNode("/instrumentation/nav[1]/gs-needle-defle
 #in slow update:
 var AP_ap1 = props.globals.getNode("/it-autoflight/input/ap1", 1);
 var AP_modelat = props.globals.getNode("/it-autoflight/mode/lat", 1);
-var AP_modearm = props.globals.getNode("/it-autoflight/mode/arm", 1);
+var AP_locarm = props.globals.getNode("/it-autoflight/output/loc-arm", 1);
+var AP_lnavarm = props.globals.getNode("/it-autoflight/output/lnav-arm", 1);
+var AP_gsarm = props.globals.getNode("/it-autoflight/output/gs-arm", 1);
 var AP_modevert = props.globals.getNode("/it-autoflight/mode/vert", 1);
 var AP_vs = props.globals.getNode("/it-autoflight/input/vs", 1);
 var AP_ias = props.globals.getNode("/it-autoflight/input/kts", 1);
@@ -76,6 +87,13 @@ var ADF1_brg = props.globals.getNode("/instrumentation/adf[1]/indicated-bearing-
 var DME_dist = props.globals.getNode("/instrumentation/dme[0]/indicated-distance-nm", 1);
 var ALT_qnh = props.globals.getNode("/instrumentation/altimeter/setting-hpa", 1);
 var DecHei = props.globals.getNode("/instrumentation/PFD/DH", 1);
+# FMS UNS-1 (Models/Cockpit/Instruments/FMS/FMS.nas)
+var FMS_valid = props.globals.getNode("/instrumentation/FMS/steer/valid", 1);
+var FMS_to = props.globals.getNode("/instrumentation/FMS/nav/to-ident", 1);
+var FMS_crs = props.globals.getNode("/instrumentation/FMS/nav/course-mag-deg", 1);
+var FMS_dist = props.globals.getNode("/instrumentation/FMS/nav/to-distance-nm", 1);
+var FMS_xtk = props.globals.getNode("/instrumentation/FMS/nav/xtk-nm", 1);
+var FMS_phase = props.globals.getNode("/instrumentation/FMS/nav/phase", 1);
 var RM_cur_wp = props.globals.getNode("/autopilot/route-manager/current-wp", 1);
 
 #init
@@ -141,11 +159,70 @@ var canvas_PFD_main = {
 	new: func(canvas_group, file) {
 		var m = { parents: [canvas_PFD_main,canvas_PFD_base] };
 		m.init(canvas_group, file, "main");
+		m.init_airspeed();
 
 		return m;
 	},
 	getKeys: func() {
 		return ["ap-alt","ap-alt-capture","IASbug1","IASbug1symbol","IASbug1digit","IASbug2","IASbug2symbol","IASbug2digit","compass","IAS.10","ap-hdg","ap-hdg-bug","FMSNAVpointer","FMSNAVdeviation","FMSNAVId","FMSNAVRadial","FMSNAVdeflectionscale","FMSNAVtext","FMSNAVDist","FMSNAVtofrom","dh","radaralt","QNH","alt.1000","alt.100","VS","horizon","ladder","rollpointer","rollpointer2","asitape","asitapevmo","asi.trend.up","asi.trend.down","alt.tape","VS.needle","AP","ap.lat.engaged","ap.lat.armed","ap.vert.eng","ap.vert.value","ap.vert.arm","altTextLow1","altTextHigh1","altTextHigh2","alt.low.digits","alt.bug","asi.rollingdigits","ADF1symbol","ADF1text","ADF1ind","ADF2text","ADF2symbol","ADF2ind","DMEdist","alt.ground","LOCGroup","GSGroup","loc.pointer","gs.pointer"];
+	},
+	# Elements that are not in PFD.svg: marks for V1, VR and V2 beside the airspeed tape, and the failure indication
+	# (tape replaced by an open white rectangle with a red IAS FAIL). Tape: x 32...94, y 375...622, centre 498.3.
+	init_airspeed: func() {
+		var parent = me["IASbug1"].getParent();
+		me.vmark = {};
+		foreach( var v; V_marks ){
+			var g = parent.createChild("group");
+			g.createChild("path").moveTo(94,498.3).lineTo(107,498.3).setColor(0,1,1).setStrokeLineWidth(2);
+			g.text = g.createChild("text").setTranslation(109,504).setAlignment("left-baseline")
+				.setFont("LiberationFonts/LiberationSans-Bold.ttf").setFontSize(14).setColor(0,1,1).setText(v[1]);
+			g.hide();
+			me.vmark[v[0]] = g;
+		}
+		me.ias_fail = parent.createChild("group");
+		me.ias_fail.createChild("path").rect(33,376,61,245).setColorFill(0,0,0).setColor(1,1,1).setStrokeLineWidth(2);
+		me.ias_fail.createChild("text").setTranslation(63.5,494).setAlignment("center-baseline")
+			.setFont("LiberationFonts/LiberationSans-Bold.ttf").setFontSize(20).setColor(1,0,0).setText("IAS");
+		me.ias_fail.createChild("text").setTranslation(63.5,516).setAlignment("center-baseline")
+			.setFont("LiberationFonts/LiberationSans-Bold.ttf").setFontSize(20).setColor(1,0,0).setText("FAIL");
+		me.ias_fail.hide();
+		me.ias_failed = 0;
+	},
+	update_airspeed_marks: func(airspeed) {
+		var ok = IAS_ok.getBoolValue();
+		if( ok == me.ias_failed ){
+			me.ias_failed = !ok;
+			foreach( var k; ["asitape","asitapevmo","asi.rollingdigits"] ) me[k].setVisible(ok);
+			me.ias_fail.setVisible(!ok);
+		}
+		if( !ok ){
+			foreach( var k; ["IAS.10","asi.trend.up","asi.trend.down","IASbug1","IASbug2"] ) me[k].hide();
+			foreach( var v; V_marks ) me.vmark[v[0]].hide();
+			return;
+		}
+		# Trend arrow: removed when the predicted speed is within 1 kt of the indicated airspeed; none at standstill
+		var trend = IAS_pred.getValue() - airspeed;
+		var shown = airspeed > 30 and math.abs(trend) > 1;
+		me["asi.trend.up"].setVisible(shown and trend > 0);
+		me["asi.trend.down"].setVisible(shown and trend < 0);
+		if( shown ){
+			me[trend > 0 ? "asi.trend.up" : "asi.trend.down"].setTranslation(0, math.clamp(trend, -42, 42) * -IAS_PX);
+		}
+		# V1, VR, V2: only while they are on the tape; V1 = VR is one common mark "1R"
+		var v1 = getprop("/instrumentation/PFD/ias-bugs/v1");
+		var same = v1 == getprop("/instrumentation/PFD/ias-bugs/vr");
+		foreach( var v; V_marks ){
+			var g = me.vmark[v[0]];
+			var speed = getprop("/instrumentation/PFD/ias-bugs/" ~ v[0]);
+			var d = airspeed - speed;
+			if( speed < 50 or math.abs(d) > 41 or ( same and v[0] == "vr" ) ){
+				g.hide();
+			} else {
+				if( v[0] == "v1" ) g.text.setText( same ? "1R" : "1" );
+				g.setTranslation(0, d * IAS_PX);
+				g.show();
+			}
+		}
 	},
 	fast_update: func() {
 		if( du_status[0] != 2 and du_status[1] != 2 and du_status[3] != 2 and du_status[4] != 2 ){
@@ -167,8 +244,8 @@ var canvas_PFD_main = {
 			me["IASbug1symbol"].show();
 			me["IASbug1digit"].show();
 			me["IASbug1"].show();
-			me["IASbug1"].setTranslation(0,ias_bug_1_diff*6.34);
-			me["IASbug1digit"].setText(sprintf("%s", math.round(ias_bug1)));
+			me["IASbug1"].setTranslation(0,ias_bug_1_diff*IAS_PX);
+			me["IASbug1digit"].setText(sprintf("%s", math.round(ias_bug_1)));
 		}
 		if(ias_bug_2<50){
 			me["IASbug2symbol"].hide();
@@ -178,13 +255,13 @@ var canvas_PFD_main = {
 			me["IASbug2symbol"].show();
 			me["IASbug2digit"].show();
 			me["IASbug2"].show();
-			me["IASbug2"].setTranslation(0,ias_bug_2_diff*6.34);
-			me["IASbug2digit"].setText(sprintf("%s", math.round(ias_bug2)));
+			me["IASbug2"].setTranslation(0,ias_bug_2_diff*IAS_PX);
+			me["IASbug2digit"].setText(sprintf("%s", math.round(ias_bug_2)));
 		}
 		var airspeed=IAS.getValue();
 		#Airspeed Tape
-		me["asitape"].setTranslation(0,airspeed*6.33);
-		me["asitapevmo"].setTranslation(0,airspeed*6.33);
+		me["asitape"].setTranslation(0,airspeed*IAS_PX);
+		me["asitapevmo"].setTranslation(0,airspeed*IAS_PX);
 		#Airspeed Digital Indication
 		var asi10=IAS_10.getValue();
 		if(asi10!=0){
@@ -194,6 +271,7 @@ var canvas_PFD_main = {
 			me["IAS.10"].hide();
 		}
 		me["asi.rollingdigits"].setTranslation(0,math.round((10*math.mod(airspeed/10,1))*42.86, 0.1));
+		me.update_airspeed_marks(airspeed);
 		
 		var heading=Heading_magnetic.getValue();
 		me["compass"].setRotation(heading * -D2R);
@@ -245,11 +323,18 @@ var canvas_PFD_main = {
 		me["alt.1000"].setText(sprintf("%2d", math.round( math.floor( altitude / 1000, 1 ) )));
 		
 		#Alt above Ground, Radar alt and ground on alt tape
-		var agl = ALT_AGL.getValue() + 5.5;
+		var agl = math.max( ALT_AGL.getValue() - 5.3, 0 );	# 5.3 ft with the wheels on the ground
 		if(agl<2500){
 			me["radaralt"].show();
 			me["radaralt"].setText(sprintf("%4d", math.round(agl)));
-			me["alt.ground"].set( "coord[1]", alt_gnd_coord[1] + ( alt_gnd_coord[0] - alt_gnd_coord[1] ) * ( agl / 550 ) );
+			# Ground on the altitude tape: from the ground elevation (0.2263 px per ft like the tape) to the lower end
+			var gnd = agl * 0.2263;
+			if( alt_gnd_coord[0] + gnd < alt_gnd_coord[1] ){
+				me["alt.ground"].set( "coord[1]", alt_gnd_coord[0] + gnd );
+				me["alt.ground"].show();
+			}else{
+				me["alt.ground"].hide();
+			}
 		}else{
 			me["radaralt"].hide();
 			me["alt.ground"].hide();
@@ -258,7 +343,7 @@ var canvas_PFD_main = {
 		
 		#Vertical Speed Indicator
 		var fpm=VS.getValue();
-		me["VS"].setText(sprintf("%.1f", fpm/1000));
+		me["VS"].setText(sprintf("%.1f", math.abs(fpm) < 50 ? 0 : fpm/1000));	# no "-0.0"
 		me["VS.needle"].setRotation(VS_needle.getValue()*D2R);
 		
 		#Attitude Indicator
@@ -286,7 +371,7 @@ var canvas_PFD_main = {
 			if(nav0isgs==1){
 				me["GSGroup"].show();
 				var nav0gs = NAV0_gsdefl.getValue() or 0;
-				me["gs.pointer"].setTranslation(0,nav0gs*129);
+				me["gs.pointer"].setTranslation(0,nav0gs*-129);
 			}else{
 				me["GSGroup"].hide();
 			}
@@ -303,7 +388,7 @@ var canvas_PFD_main = {
 			if(nav1isgs==1){
 				me["GSGroup"].show();
 				var nav0gs = NAV1_gsdefl.getValue() or 0;
-				me["gs.pointer"].setTranslation(0,nav1gs*129);
+				me["gs.pointer"].setTranslation(0,nav0gs*-129);
 			}else{
 				me["GSGroup"].hide();
 			}
@@ -340,10 +425,9 @@ var canvas_PFD_main = {
 			me["ap.lat.engaged"].setText("");
 		}
 		
-		var ap_mode_arm=AP_modearm.getValue();
-		if(ap_mode_arm=="HDG"){
-			me["ap.lat.armed"].setText("HDG");
-		}else if(ap_mode_arm=="LOC" or ap_mode_arm=="ILS"){
+		if(AP_lnavarm.getBoolValue()){
+			me["ap.lat.armed"].setText("LNAV");
+		}else if(AP_locarm.getBoolValue()){
 			me["ap.lat.armed"].setText("LOC");
 		}else{
 			me["ap.lat.armed"].setText("");
@@ -369,7 +453,7 @@ var canvas_PFD_main = {
 		}else if(ap_mode_vert=="G/A CLB"){
 			me["ap.vert.eng"].setText("GA");
 			me["ap.vert.value"].hide();
-		}else if(ap_mode_vert=="SPD CLB" or ap_mode_vert=="SPD DSC"){
+		}else if(ap_mode_vert=="SPD CLB" or ap_mode_vert=="SPD DES"){
 			me["ap.vert.eng"].setText("IAS");
 			me["ap.vert.value"].show();
 			me["ap.vert.value"].setText(sprintf("%3d", math.round(AP_ias.getValue())));
@@ -379,7 +463,8 @@ var canvas_PFD_main = {
 		}
 		
 			
-		me["ap.vert.arm"].hide();
+		me["ap.vert.arm"].setText("GS");
+		me["ap.vert.arm"].setVisible(AP_gsarm.getBoolValue());
 				
 		me["ap-alt"].setText(sprintf("%5d", math.round(AP_alt.getValue())));
 		
@@ -408,9 +493,9 @@ var canvas_PFD_main = {
 				me["FMSNAVdeflectionscale"].setRotation(nav0_radialdiff*(-D2R));
 				me["FMSNAVdeviation"].setTranslation(NAV0_defl.getValue()*130, 0);
 				if(NAV0_dme_inrange.getValue()==1 and NAV0_dme.getValue() != nil ){
-					var nav0_dist = NAV0_dme.getValue();
+					var nav0_dist = NAV0_dme.getValue() * M2NM;
 					if(nav0_dist>=10){
-						me["FMSNAVDist"].setText(sprintf("%3d", nav0_dist));
+						me["FMSNAVDist"].setText(sprintf("%3d", math.round(nav0_dist)));
 					}else{
 						me["FMSNAVDist"].setText(sprintf("%2.1f", nav0_dist));
 					}
@@ -439,10 +524,10 @@ var canvas_PFD_main = {
 				var nav1_radialdiff=heading-trgt_radial1;
 				me["FMSNAVpointer"].setRotation(nav1_radialdiff*(-D2R));
 				me["FMSNAVdeflectionscale"].setRotation(nav1_radialdiff*(-D2R));				
-				if(NAV1_dme_inrange.getValue()==1){
-					var nav1_dist = NAV1_dme.getValue();
-					if(nav0_dist>=10){
-						me["FMSNAVDist"].setText(sprintf("%3d", nav1_dist));
+				if(NAV1_dme_inrange.getValue()==1 and NAV1_dme.getValue() != nil){
+					var nav1_dist = NAV1_dme.getValue() * M2NM;
+					if(nav1_dist>=10){
+						me["FMSNAVDist"].setText(sprintf("%3d", math.round(nav1_dist)));
 					}else{
 						me["FMSNAVDist"].setText(sprintf("%2.1f", nav1_dist));
 					}
@@ -463,7 +548,21 @@ var canvas_PFD_main = {
 			me["FMSNAVId"].setColor(1,0,1);
 			me["FMSNAVpointer"].show();
 			var current_wp = RM_cur_wp.getValue();
-			if(current_wp==-1){
+			if(FMS_valid.getBoolValue() and FMS_crs.getValue() != nil){
+				# FMS navigating: magnetic course, distance and deviation from the current leg. Full scale (2 dots)
+				# 5 NM en route, 1 NM in the terminal area (UNS-1E training document).
+				var fms_crs = FMS_crs.getValue();
+				var fms_dist = FMS_dist.getValue() or 0;
+				var fms_dev = -(FMS_xtk.getValue() or 0) / (FMS_phase.getValue() == "T" ? 1.0 : 5.0);
+				if(fms_dev > 1) fms_dev = 1;
+				if(fms_dev < -1) fms_dev = -1;
+				me["FMSNAVpointer"].setRotation((fms_crs-heading)*D2R);
+				me["FMSNAVdeflectionscale"].setRotation((fms_crs-heading)*D2R);
+				me["FMSNAVdeviation"].setTranslation(fms_dev*130, 0);
+				me["FMSNAVRadial"].setText(sprintf("%3d", math.round(fms_crs)));
+				me["FMSNAVDist"].setText(fms_dist >= 10 ? sprintf("%3d", math.round(fms_dist)) : sprintf("%2.1f", fms_dist));
+				me["FMSNAVId"].setText(FMS_to.getValue() or "---");
+			}else if(current_wp==-1){
 				me["FMSNAVRadial"].setText("---");
 			}else{
 				var brg = getprop("/autopilot/route-manager/route/wp["~current_wp~"]/leg-bearing-true-deg") or 0;

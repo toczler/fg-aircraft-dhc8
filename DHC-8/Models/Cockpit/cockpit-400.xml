@@ -186,4 +186,9 @@
 			<roll-deg>90</roll-deg>
 		</offsets>
 	</model>
+	<!-- Rudder pedals with toe brakes (not in the original model), same part as in the -100/-200/-300 -->
+	<model>
+		<path>Pedals/pedals.xml</path>
+		<offsets> <x-m>0</x-m> <y-m>0</y-m> <z-m>0</z-m> </offsets>
+	</model>
 </PropertyList>

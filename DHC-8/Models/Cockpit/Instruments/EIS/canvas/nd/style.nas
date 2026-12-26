@@ -801,7 +801,7 @@ canvas.NDStyles["Airbus"] = {
 						else
 							hdgText = nd.aircraft_source.get_hdg_mag();
 					}
-					nd.symbols.hdg.setText(sprintf("%03.0f", hdgText+0.5));
+					nd.symbols.hdg.setText(sprintf("%03.0f", hdgText));
 				},
 				is_false: NOTHING,
 			},
@@ -877,36 +877,17 @@ canvas.NDStyles["Airbus"] = {
 			impl: {
 				init:func(nd,symbol),
 				common: func(nd) {
+						# Dashes when no distance is available (it was hidden before and never shown again)
 						var navsource=getprop("/it-autoflight/settings/nav-source") or "";
+						var dist=nil;
 						if(navsource=="FMS"){
-							nd.symbols.dist.setText(getprop("/autopilot/route-manager/wp/dist") or "XXX");
-						}else if(navsource=="NAV1"){
-							var dist=getprop("/instrumentation/nav[0]/nav-distance");
-							if(dist!=nil){
-								dist=dist*M2NM;
-								if(dist<100){
-									nd.symbols.dist.setText(sprintf("%2.1f", dist));
-								}else{
-									nd.symbols.dist.setText(sprintf("%3d", dist));
-								}
-							}else{
-								nd.symbols.dist.hide();
-							}
-						}else if(navsource=="NAV2"){
-							var dist=getprop("/instrumentation/nav[1]/nav-distance");
-							if(dist!=nil){
-								dist=dist*M2NM;
-								if(dist<100){
-									nd.symbols.dist.setText(sprintf("%2.1f", dist));
-								}else{
-									nd.symbols.dist.setText(sprintf("%3d", dist));
-								}
-							}else{
-								nd.symbols.dist.hide();
-							}
-						}else{
-							nd.symbols.dist.hide();
+							dist=getprop("/autopilot/route-manager/wp/dist");
+						}else if(navsource=="NAV1" or navsource=="NAV2"){
+							var nav="/instrumentation/nav["~(navsource=="NAV2" ? 1 : 0)~"]/";
+							if(getprop(nav~"dme-in-range")) dist=getprop(nav~"nav-distance");
+							if(dist!=nil) dist=dist*M2NM;
 						}
+						nd.symbols.dist.setText(dist==nil ? "---" : sprintf(dist<100 ? "%2.1f" : "%3d", dist));
 				},
 			},
 		},

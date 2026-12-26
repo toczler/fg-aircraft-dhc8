@@ -18,8 +18,8 @@ var engine_properties = {
 		props.globals.getNode("engines/engine[1]/itt_degc", 1),
 	],
 	nh: [
-		props.globals.getNode("engines/engine[0]/n2", 1),
-		props.globals.getNode("engines/engine[1]/n2", 1),
+		props.globals.getNode("engines/engine[0]/nh-percent", 1),
+		props.globals.getNode("engines/engine[1]/nh-percent", 1),
 	],
 	ff: [
 		props.globals.getNode("engines/engine[0]/fuel-flow_kgph", 1),

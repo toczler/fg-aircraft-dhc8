@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+
+	<name>vspeeds-400</name>
+	<layout>vbox</layout>
+	<draggable>true</draggable>
+	<nasal>
+		<open>vspeeds.update(); vspeeds.dialog_timer.start();</open>
+		<close>vspeeds.dialog_timer.stop();</close>
+	</nasal>
+
+	<group>
+		<layout>hbox</layout>
+		<text><label>V-Speeds DHC-8-400 (kt)</label></text>
+		<empty><stretch>true</stretch></empty>
+		<button>
+			<pref-width>20</pref-width>
+			<pref-height>20</pref-height>
+			<legend>X</legend>
+			<key>Esc</key>
+			<binding><command>dialog-close</command></binding>
+		</button>
+	</group>
+	<hrule/>
+	<group>
+		<layout>table</layout>
+		<text><row>0</row><col>0</col><halign>left</halign><label>Weight</label></text>
+		<text><row>0</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/weight</property></text>
+		<text><row>1</row><col>0</col><halign>left</halign><label>Flaps</label></text>
+		<text><row>1</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/flaps</property></text>
+		<text><row>2</row><col>0</col><halign>left</halign><label>V1 = VR</label></text>
+		<text><row>2</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/v1</property></text>
+		<text><row>3</row><col>0</col><halign>left</halign><label>V2</label></text>
+		<text><row>3</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/v2</property></text>
+		<text><row>4</row><col>0</col><halign>left</halign><label>VFRI (flap retraction)</label></text>
+		<text><row>4</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/vfri</property></text>
+		<text><row>5</row><col>0</col><halign>left</halign><label>VCLIMB (flaps 0)</label></text>
+		<text><row>5</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/vclimb</property></text>
+		<text><row>6</row><col>0</col><halign>left</halign><label>VREF flaps 15</label></text>
+		<text><row>6</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/vref15</property></text>
+		<text><row>7</row><col>0</col><halign>left</halign><label>VREF flaps 35</label></text>
+		<text><row>7</row><col>1</col><halign>right</halign><label>-----------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/vref35</property></text>
+	</group>
+	<text><label>----------------------------------------</label><format>%s</format><live>true</live><property>/instrumentation/vspeeds/text/note</property></text>
+	<hrule/>
+	<text><halign>left</halign><label>Set the marks on the PFD:</label></text>
+	<group>
+		<layout>hbox</layout>
+		<button>
+			<legend>Takeoff</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>/instrumentation/vspeeds/request</property>
+				<value>takeoff</value>
+			</binding>
+		</button>
+		<button>
+			<legend>Landing 15</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>/instrumentation/vspeeds/request</property>
+				<value>landing-15</value>
+			</binding>
+		</button>
+		<button>
+			<legend>Landing 35</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>/instrumentation/vspeeds/request</property>
+				<value>landing-35</value>
+			</binding>
+		</button>
+		<button>
+			<legend>Clear</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>/instrumentation/vspeeds/request</property>
+				<value>clear</value>
+			</binding>
+		</button>
+	</group>
+	<checkbox>
+		<halign>left</halign>
+		<label>Callouts V1, rotate, V2</label>
+		<property>/instrumentation/vspeeds/callouts</property>
+		<live>true</live>
+		<binding><command>dialog-apply</command></binding>
+	</checkbox>
+
+</PropertyList>

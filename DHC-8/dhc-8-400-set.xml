@@ -116,6 +116,21 @@
 		
 		<model>
 			<path>Models/DH8D.xml</path>
+			<crew>
+				<pilot n="0">
+					<pose include="Aircraft/DHC-8/Models/Human/pose-pilot.xml"/>
+					<character type="int">0</character>
+					<outfit type="int">2</outfit>
+					<equipment type="int">0</equipment>
+				</pilot>
+				<pilot n="1">
+					<pose include="Aircraft/DHC-8/Models/Human/pose-copilot.xml"/>
+					<character type="int">0</character>
+					<outfit type="int">2</outfit>
+					<equipment type="int">0</equipment>
+				</pilot>
+				<hide type="bool">false</hide>
+			</crew>
 			<livery> 
 				<file type="string"/>
 				<enable-hud type="bool">0</enable-hud>
@@ -256,6 +271,13 @@
 						<binding>
 							<command>dialog-show</command>
 							<dialog-name>system-failures-400</dialog-name>
+						</binding>
+					</item>
+					<item n="7">
+						<label>V-Speeds</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>vspeeds-400</dialog-name>
 						</binding>
 					</item>
 				</menu>
@@ -588,6 +610,9 @@
 			<file>Nasal/fuel.nas</file>
 			<file>Nasal/pneumatics.nas</file>
 		</dhc_8_400>
+		<vspeeds>
+			<file>Nasal/400/vspeeds.nas</file>
+		</vspeeds>
 		<!--	Call Instruments last as they may rely on other systems being available	-->
 		<canvas_eis>
 			<file>Models/Cockpit/Instruments/EIS/canvas/eis-setup.nas</file>
@@ -602,6 +627,9 @@
 			<file>Models/Cockpit/Instruments/ARCDU/ARCDU.nas</file>
 			<file>Models/Cockpit/Pedestal/Front/comm1.nas</file>
 		</canvas_arcdu>
+		<canvas_fms>
+			<file>Models/Cockpit/Instruments/FMS/FMS.nas</file>
+		</canvas_fms>
 		<canvas_iesi>
 			<file>Models/Cockpit/Instruments/IESI/IESI.nas</file>
 		</canvas_iesi>

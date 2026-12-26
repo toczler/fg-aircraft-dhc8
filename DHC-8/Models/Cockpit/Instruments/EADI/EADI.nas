@@ -164,8 +164,9 @@ var canvas_EADI_main = {
 				me["fd.vert"].show();
 				shown.fd = 1;
 			}
-			me["fd.lat"].setTranslation( FD_roll.getDoubleValue() * 10.63, 0 );
-			me["fd.vert"].setTranslation( 0, FD_pitch.getDoubleValue() * 10.63 );
+			me["fd.lat"].setTranslation( math.clamp( FD_roll.getDoubleValue() * 5, -120, 120 ), 0 );
+			# Pitch up command: bar above the aircraft symbol (y points downwards)
+			me["fd.vert"].setTranslation( 0, math.clamp( FD_pitch.getDoubleValue() * -10.63, -120, 120 ) );
 		} elsif( shown.fd ) {
 			me["fd.lat"].hide();
 			me["fd.vert"].hide();

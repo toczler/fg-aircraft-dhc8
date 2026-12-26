@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PropertyList>
+	<path>Kalmar_FB250_wheel_neg.ac</path>
+	<animation>
+		<type>rotate</type>
+		<property>sim/model/autopush/truck-wheel-deg</property>
+		<factor>-1.0</factor>
+		<center>
+			<x-m>0</x-m>
+			<y-m>0</y-m>
+			<z-m>0</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+</PropertyList>

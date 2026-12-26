@@ -1,4 +1,4 @@
-# Dash 8-100/-200/-300: FMS Universal UNS-1 (simulation, stages 1 + 2: NAV, DTO, FPL;
+# Dash 8 (all variants): FMS Universal UNS-1 (simulation, stages 1 + 2: NAV, DTO, FPL;
 # stage 3: steering for the autopilot (LNAV), waypoint sequencing, values for the EHSI)
 #
 # Original file: Q400 FMS/EFIS by D-ECHO based on A3XX Lower ECAM Canvas,
@@ -35,6 +35,7 @@
 # by number in FPL and DTO), message FUEL FLOW FAIL.  Display and calculation in the FMS only:
 # none of it acts on the aircraft, the autopilot or the flight plan unless keys are pressed.
 # Values to read: /instrumentation/FMS/fuel/...
+# Q400: both control units show the same FMS (one computer; the second unit is not independent).
 # VNAV (its use is prohibited in the -200/-300) and TUNE (the radios have their own control
 # units) are not built; the keys have no effect.
 
@@ -822,6 +823,7 @@ var nav_export = func(r) {
 	setprop(PROP ~ "nav/to-bearing-true-deg", r.brg);
 	setprop(PROP ~ "nav/course-true-deg", r.crs);
 	setprop(PROP ~ "nav/xtk-nm", r.xtk);
+	setprop(PROP ~ "nav/phase", r.phase);
 	setprop(PROP ~ "nav/ete-min", r.ete == nil ? -1 : r.ete);
 	setprop(PROP ~ "nav/dto-active", (st.dto_idx == r.to_idx and st.dto_pos != nil) ? 1 : 0);
 };
