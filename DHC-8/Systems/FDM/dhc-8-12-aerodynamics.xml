@@ -220,7 +220,7 @@
 			<product>
 				<property>aero/qbar-psf</property>
 				<property>metrics/Sw-sqft</property>
-				<property>gear/gear-pos-norm</property>
+				<property>gear/drag-pos-norm</property>
 				<value>0.0175</value>
 			</product>
 		</function>

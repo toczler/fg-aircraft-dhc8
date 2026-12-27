@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+
+<!--	Damage model and jammed landing gear legs, see Nasal/damage.nas	-->
+
+<PropertyList>
+
+	<name>damage</name>
+	<layout>vbox</layout>
+	<x>-20</x>
+	<y>-80</y>
+
+	<group>
+		<layout>hbox</layout>
+		<text>
+			<label>Damage and Landing Gear</label>
+		</text>
+		<empty>
+			<stretch>true</stretch>
+		</empty>
+		<button>
+			<halign>right</halign>
+			<pref-width>16</pref-width>
+			<pref-height>16</pref-height>
+			<legend/>
+			<key>Esc</key>
+			<binding>
+				<command>dialog-close</command>
+			</binding>
+		</button>
+	</group>
+
+	<hrule/>
+
+	<group>
+		<layout>vbox</layout>
+		<halign>left</halign>
+		<default-padding>4</default-padding>
+		<checkbox>
+			<halign>left</halign>
+			<label>Damage when limits are exceeded</label>
+			<property>/dhc-8/damage/enabled</property>
+			<live>true</live>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+		</checkbox>
+		<text>
+			<halign>left</halign>
+			<label>Jammed: the leg stays where it is</label>
+		</text>
+		<checkbox>
+			<halign>left</halign>
+			<label>Nose gear jammed</label>
+			<property>/dhc-8/damage/gear-jam-nose</property>
+			<live>true</live>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+		</checkbox>
+		<checkbox>
+			<halign>left</halign>
+			<label>Left main gear jammed</label>
+			<property>/dhc-8/damage/gear-jam-left</property>
+			<live>true</live>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+		</checkbox>
+		<checkbox>
+			<halign>left</halign>
+			<label>Right main gear jammed</label>
+			<property>/dhc-8/damage/gear-jam-right</property>
+			<live>true</live>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+		</checkbox>
+		<text>
+			<halign>left</halign>
+			<label>MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</label>
+			<format>%s</format>
+			<property>/dhc-8/damage/message</property>
+			<live>true</live>
+		</text>
+	</group>
+
+	<hrule/>
+
+	<group>
+		<layout>hbox</layout>
+		<halign>center</halign>
+		<default-padding>6</default-padding>
+		<button>
+			<legend>Alternate gear extension</legend>
+			<binding>
+				<command>nasal</command>
+				<script>dhc_8.alternate_extension();</script>
+			</binding>
+		</button>
+		<button>
+			<legend>Repair all</legend>
+			<binding>
+				<command>nasal</command>
+				<script>dhc_8.repair();</script>
+			</binding>
+		</button>
+	</group>
+
+</PropertyList>

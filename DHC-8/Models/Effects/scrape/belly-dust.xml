@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+
+<!--	Dust where the airframe scrapes along the ground, switched by Nasal/damage.nas	-->
+
+<PropertyList>
+
+	<particlesystem>
+		<name>dust-belly</name>
+		<type>normal</type>
+		<texture>dust.png</texture>
+		<emissive>false</emissive>
+		<lighting>true</lighting>
+		<offsets><x-m>0</x-m><y-m>0</y-m><z-m>0</z-m></offsets>
+		<condition><property>/dhc-8/damage/scrape/belly</property></condition>
+		<attach>world</attach>
+		<placer><type>point</type></placer>
+		<!--	x points aft, z up	-->
+		<shooter>
+			<theta-min-deg>55</theta-min-deg><theta-max-deg>88</theta-max-deg>
+			<phi-min-deg>-50</phi-min-deg><phi-max-deg>50</phi-max-deg>
+			<speed-mps><value>3</value><spread>2</spread></speed-mps>
+		</shooter>
+		<counter><particles-per-sec><value>60</value><spread>15</spread></particles-per-sec></counter>
+		<align>billboard</align>
+		<particle>
+			<start><color><red><value>0.62</value></red><green><value>0.6</value></green><blue><value>0.56</value></blue><alpha><value>0.16</value></alpha></color><size><value>0.5</value></size></start>
+			<end><color><red><value>0.75</value></red><green><value>0.73</value></green><blue><value>0.7</value></blue><alpha><value>0</value></alpha></color><size><value>3.2</value></size></end>
+			<life-sec><value>2.2</value></life-sec>
+			<mass-kg>0.001</mass-kg>
+			<radius-m>0.05</radius-m>
+		</particle>
+		<program>
+			<fluid>air</fluid>
+			<gravity type="bool">false</gravity>
+			<wind type="bool">true</wind>
+		</program>
+	</particlesystem>
+</PropertyList>

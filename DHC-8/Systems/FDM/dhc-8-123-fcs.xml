@@ -143,8 +143,18 @@
 			</clipto>
 		</summer>
 		
+		<!--	Damage: 0 = undamaged, 1 = no effect left	-->
+		<fcs_function name="fcs/roll-effective">
+			<function>
+				<product>
+					<property>fcs/roll-sum</property>
+					<difference><value>1</value><property>/dhc-8/damage/aileron-loss</property></difference>
+				</product>
+			</function>
+		</fcs_function>
+		
 		<lag_filter name="hydraulics/ailerons/final">
-			<input>fcs/roll-sum</input>
+			<input>fcs/roll-effective</input>
 			<c1>14.5</c1>
 		</lag_filter>
 		
@@ -219,8 +229,18 @@
 			</clipto>
 		</summer>
 		
+		<!--	Damage: 0 = undamaged, 1 = no effect left	-->
+		<fcs_function name="fcs/pitch-effective">
+			<function>
+				<product>
+					<property>fcs/pitch-sum</property>
+					<difference><value>1</value><property>/dhc-8/damage/elevator-loss</property></difference>
+				</product>
+			</function>
+		</fcs_function>
+		
 		<lag_filter name="hydraulics/elevators/final">
-			<input>fcs/pitch-sum</input>
+			<input>fcs/pitch-effective</input>
 			<c1>14.5</c1>
 		</lag_filter>
 		
@@ -384,8 +404,17 @@
 	
 	<channel name="Flaps">
 		
+		<fcs_function name="fcs/flap-pos-held">
+			<function><quotient><property>fcs/flap-pos-deg</property><value>35</value></quotient></function>
+		</fcs_function>
+		<switch name="fcs/flap-cmd">
+			<default value="/controls/flight/flaps-int"/>
+			<test value="fcs/flap-pos-held">
+				/dhc-8/damage/flaps-jam eq 1
+			</test>
+		</switch>
 		<kinematic name="Flaps Control">
-			<input>/controls/flight/flaps-int</input>
+			<input>fcs/flap-cmd</input>
 			<traverse>
 				<setting>
 					<position>0</position>
@@ -446,10 +475,25 @@
 
 	</channel>
 	
+	<!--	Legs start extended	-->
+	<property value="1">gear/leg-pos-nose</property>
+	<property value="1">gear/leg-pos-left</property>
+	<property value="1">gear/leg-pos-right</property>
+
 	<channel name="Landing Gear">
 		
-		<kinematic name="Gear Control">
-			<input>/controls/gear/gear-down-int</input>
+		<!--	Each leg moves on its own, so that a single leg can jam (Nasal/damage.nas).
+			/dhc-8/damage/gear-jam-*: 1 = the leg stays where it is, whatever the lever says; 2 = same, and the alternate extension does not help.
+			/dhc-8/damage/gear-collapsed-*: 1 = the leg has folded and carries no load.
+			gear/gear-pos-norm must not be written: JSBSim would use it for all legs again.	-->
+		<switch name="gear/leg-cmd-nose">
+			<default value="/controls/gear/gear-down-int"/>
+			<test value="gear/leg-pos-nose">
+				/dhc-8/damage/gear-jam-nose gt 0
+			</test>
+		</switch>
+		<kinematic name="gear/leg-kinematic-nose">
+			<input>gear/leg-cmd-nose</input>
 			<traverse>
 				<setting>
 					<position>0</position>
@@ -460,8 +504,78 @@
 					<time>6</time>
 				</setting>
 			</traverse>
-			<output>gear/gear-pos-norm</output>
+			<output>gear/leg-pos-nose</output>
 		</kinematic>
+		<switch name="gear/leg-out-nose">
+			<default value="gear/leg-pos-nose"/>
+			<test value="0">
+				/dhc-8/damage/gear-collapsed-nose eq 1
+			</test>
+			<output>gear/unit[0]/pos-norm</output>
+		</switch>
+		<switch name="gear/leg-cmd-left">
+			<default value="/controls/gear/gear-down-int"/>
+			<test value="gear/leg-pos-left">
+				/dhc-8/damage/gear-jam-left gt 0
+			</test>
+		</switch>
+		<kinematic name="gear/leg-kinematic-left">
+			<input>gear/leg-cmd-left</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>1</position>
+					<time>6</time>
+				</setting>
+			</traverse>
+			<output>gear/leg-pos-left</output>
+		</kinematic>
+		<switch name="gear/leg-out-left">
+			<default value="gear/leg-pos-left"/>
+			<test value="0">
+				/dhc-8/damage/gear-collapsed-left eq 1
+			</test>
+			<output>gear/unit[1]/pos-norm</output>
+		</switch>
+		<switch name="gear/leg-cmd-right">
+			<default value="/controls/gear/gear-down-int"/>
+			<test value="gear/leg-pos-right">
+				/dhc-8/damage/gear-jam-right gt 0
+			</test>
+		</switch>
+		<kinematic name="gear/leg-kinematic-right">
+			<input>gear/leg-cmd-right</input>
+			<traverse>
+				<setting>
+					<position>0</position>
+					<time>0</time>
+				</setting>
+				<setting>
+					<position>1</position>
+					<time>6</time>
+				</setting>
+			</traverse>
+			<output>gear/leg-pos-right</output>
+		</kinematic>
+		<switch name="gear/leg-out-right">
+			<default value="gear/leg-pos-right"/>
+			<test value="0">
+				/dhc-8/damage/gear-collapsed-right eq 1
+			</test>
+			<output>gear/unit[2]/pos-norm</output>
+		</switch>
+		<fcs_function name="gear/drag-pos-norm">
+			<function>
+				<avg>
+					<property>gear/unit[0]/pos-norm</property>
+					<property>gear/unit[1]/pos-norm</property>
+					<property>gear/unit[2]/pos-norm</property>
+				</avg>
+			</function>
+		</fcs_function>
 
 	</channel>
 	

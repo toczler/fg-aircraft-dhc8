@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+
+<!--	Sparks and dust where the airframe scrapes along the ground, switched by Nasal/damage.nas	-->
+
+<PropertyList>
+
+	<particlesystem>
+		<name>sparks-wingtip-right</name>
+		<type>normal</type>
+		<texture>spark.png</texture>
+		<emissive>true</emissive>
+		<lighting>false</lighting>
+		<offsets><x-m>0</x-m><y-m>0</y-m><z-m>0</z-m></offsets>
+		<condition><property>/dhc-8/damage/scrape/wingtip-right</property></condition>
+		<attach>world</attach>
+		<placer><type>point</type></placer>
+		<!--	x points aft, z up	-->
+		<shooter>
+			<theta-min-deg>62</theta-min-deg><theta-max-deg>89</theta-max-deg>
+			<phi-min-deg>-40</phi-min-deg><phi-max-deg>40</phi-max-deg>
+			<speed-mps><value>9</value><spread>5</spread></speed-mps>
+		</shooter>
+		<counter><particles-per-sec><value>900</value><spread>200</spread></particles-per-sec></counter>
+		<align>billboard</align>
+		<particle>
+			<start><color><red><value>1</value></red><green><value>0.85</value></green><blue><value>0.45</value></blue><alpha><value>1</value></alpha></color><size><value>0.22</value></size></start>
+			<end><color><red><value>1</value></red><green><value>0.3</value></green><blue><value>0.05</value></blue><alpha><value>0.2</value></alpha></color><size><value>0.09</value></size></end>
+			<life-sec><value>0.9</value></life-sec>
+			<mass-kg>0.004</mass-kg>
+			<radius-m>0.01</radius-m>
+		</particle>
+		<program>
+			<fluid>air</fluid>
+			<gravity type="bool">true</gravity>
+			<wind type="bool">false</wind>
+		</program>
+	</particlesystem>
+</PropertyList>

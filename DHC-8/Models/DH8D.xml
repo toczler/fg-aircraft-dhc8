@@ -627,6 +627,103 @@
 	</animation>
 	<!--	Gear Animations	-->
 	<!--	Gear effects	-->
+	<!--	Sparks and dust when scraping along the ground (Nasal/damage.nas)	-->
+	<model>
+		<path>Effects/scrape/nose.xml</path>
+		<offsets>
+			<x-m> -14.3831 </x-m>
+			<y-m> 0 </y-m>
+			<z-m> 1.18355 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/nose-dust.xml</path>
+		<offsets>
+			<x-m> -14.3831 </x-m>
+			<y-m> 0 </y-m>
+			<z-m> 1.18355 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/belly.xml</path>
+		<offsets>
+			<x-m> 7.38987 </x-m>
+			<y-m> 0 </y-m>
+			<z-m> 1.07175 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/belly-dust.xml</path>
+		<offsets>
+			<x-m> 7.38987 </x-m>
+			<y-m> 0 </y-m>
+			<z-m> 1.07175 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-left.xml</path>
+		<offsets>
+			<x-m> -3.33331 </x-m>
+			<y-m> -4.37881 </y-m>
+			<z-m> 1.08987 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-left-dust.xml</path>
+		<offsets>
+			<x-m> -3.33331 </x-m>
+			<y-m> -4.37881 </y-m>
+			<z-m> 1.08987 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-right.xml</path>
+		<offsets>
+			<x-m> -3.33331 </x-m>
+			<y-m> 4.37881 </y-m>
+			<z-m> 1.08987 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-right-dust.xml</path>
+		<offsets>
+			<x-m> -3.33331 </x-m>
+			<y-m> 4.37881 </y-m>
+			<z-m> 1.08987 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-left.xml</path>
+		<offsets>
+			<x-m> 0.7223 </x-m>
+			<y-m> -14.2253 </y-m>
+			<z-m> 4.13349 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-left-dust.xml</path>
+		<offsets>
+			<x-m> 0.7223 </x-m>
+			<y-m> -14.2253 </y-m>
+			<z-m> 4.13349 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-right.xml</path>
+		<offsets>
+			<x-m> 0.7223 </x-m>
+			<y-m> 14.2253 </y-m>
+			<z-m> 4.13349 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-right-dust.xml</path>
+		<offsets>
+			<x-m> 0.7223 </x-m>
+			<y-m> 14.2253 </y-m>
+			<z-m> 4.13349 </z-m>
+		</offsets>
+	</model>
 	<!--	Tyresmoke	-->
 	<model>
 		<path>Effects/ground/ground0.xml</path>

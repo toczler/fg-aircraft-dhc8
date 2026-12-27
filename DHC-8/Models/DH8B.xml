@@ -690,6 +690,103 @@
 	</animation>
 	<!-- Gear Animations -->
 	<!--Adapted from Dash8Q200-->
+	<!--	Sparks and dust when scraping along the ground (Nasal/damage.nas)	-->
+	<model>
+		<path>Effects/scrape/nose.xml</path>
+		<offsets>
+			<x-m> -7.17 </x-m>
+			<y-m> 0.00 </y-m>
+			<z-m> -1.08 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/nose-dust.xml</path>
+		<offsets>
+			<x-m> -7.17 </x-m>
+			<y-m> 0.00 </y-m>
+			<z-m> -1.08 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/belly.xml</path>
+		<offsets>
+			<x-m> 4.65 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> -1.2 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/belly-dust.xml</path>
+		<offsets>
+			<x-m> 4.65 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> -1.2 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-left.xml</path>
+		<offsets>
+			<x-m> -1.3 </x-m>
+			<y-m> -3.94 </y-m>
+			<z-m> -1.0 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-left-dust.xml</path>
+		<offsets>
+			<x-m> -1.3 </x-m>
+			<y-m> -3.94 </y-m>
+			<z-m> -1.0 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-right.xml</path>
+		<offsets>
+			<x-m> -1.3 </x-m>
+			<y-m> 3.94 </y-m>
+			<z-m> -1.0 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/engine-right-dust.xml</path>
+		<offsets>
+			<x-m> -1.3 </x-m>
+			<y-m> 3.94 </y-m>
+			<z-m> -1.0 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-left.xml</path>
+		<offsets>
+			<x-m> 2.8 </x-m>
+			<y-m> -13.7 </y-m>
+			<z-m> 1.6 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-left-dust.xml</path>
+		<offsets>
+			<x-m> 2.8 </x-m>
+			<y-m> -13.7 </y-m>
+			<z-m> 1.6 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-right.xml</path>
+		<offsets>
+			<x-m> 2.8 </x-m>
+			<y-m> 13.7 </y-m>
+			<z-m> 1.6 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/scrape/wingtip-right-dust.xml</path>
+		<offsets>
+			<x-m> 2.8 </x-m>
+			<y-m> 13.7 </y-m>
+			<z-m> 1.6 </z-m>
+		</offsets>
+	</model>
 	<!--Gear effects (smoke)-->
 	<model>
 		<path>Effects/ground/ground0.xml</path>

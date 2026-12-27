@@ -142,6 +142,13 @@
 						</binding>
 					</item-->
 					<!--	5 reserved for System Failures dialog	-->
+					<item n="8">
+						<label>Damage and Landing Gear</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>damage</dialog-name>
+						</binding>
+					</item>
 				</menu>
 			</default>
 		</menubar>
@@ -648,6 +655,22 @@
 			<JETA_LBGAL type="double">6.7898</JETA_LBGAL>
 		</const>
 		<popups-enabled type="bool">1</popups-enabled>
+		<!--	Damage model, see Nasal/damage.nas	-->
+		<damage>
+			<enabled type="bool" userarchive="y">1</enabled>
+			<gear-jam-nose type="int">0</gear-jam-nose>
+			<gear-jam-left type="int">0</gear-jam-left>
+			<gear-jam-right type="int">0</gear-jam-right>
+			<gear-collapsed-nose type="int">0</gear-collapsed-nose>
+			<gear-collapsed-left type="int">0</gear-collapsed-left>
+			<gear-collapsed-right type="int">0</gear-collapsed-right>
+			<flaps-jam type="int">0</flaps-jam>
+			<aileron-loss type="double">0</aileron-loss>
+			<elevator-loss type="double">0</elevator-loss>
+			<engine-failed type="bool">0</engine-failed>
+			<engine-failed type="bool">0</engine-failed>
+			<message type="string"></message>
+		</damage>
 	</dhc-8>
 	
 	<nasal>
@@ -668,6 +691,7 @@
 			<file>Aircraft/Generic/limits.nas</file>
 			<file>Models/Cockpit/Glareshield/callsign_placard.nas</file>
 			<file>Nasal/apu.nas</file>
+			<file>Nasal/damage.nas</file>
 		</dhc_8>
 		<walk>
 			<file>Nasal/walk.nas</file>

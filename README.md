@@ -19,6 +19,7 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 - **Pushback truck**: works on the -300 too, no more flicker in turns, hinged truck with turning wheels, smooth start and stop.
 - **Instruments checked** in the -200 and Q400: flight director and glideslope pointers no longer reversed, torque, NH, oil and electrical values fixed.
 - **Q400**: realistic fuel flow, crew in the cockpit, idle power, propeller speed from the condition lever, flaps-35 drag, RATING detent fixed; loads without errors.
+- **Damage model** (new, FlightGear 2024.1): exceeding g, speed, flap or gear limits causes damage; single landing gear legs can jam or fold, with sparks when the airframe scrapes along the runway. Can be switched off in the menu *Damage and Landing Gear*.
 - Several bug fixes (EADI, ID-802, EHSI heading bug, CRT shader, -200 cargo limit).
 - Four fictional **Air Toczler** liveries for the -200.
 

@@ -215,3 +215,32 @@ Every value on the screens and gauges of the -200 and the Q400 was compared with
 ### Electrical system and flaps
 - `Nasal/400/electrical.nas`, `Nasal/123/electrical-123.nas`: battery loads were charged to the wrong battery, the essential buses kept their last voltage without a source, and in the -200 they stayed on the battery although the generators were running. The main buses are tied, so one generator supplies both sides. The variable frequency AC buses stayed at 115 V after both engines were shut down; they now follow the generators.
 - Flaps selected without hydraulic pressure now move as soon as pressure is available.
+
+## Damage model and single landing gear legs (2026-12-27, tested in FlightGear 2024.1 only)
+New: `Nasal/damage.nas`, `gui/dialogs/damage.xml` (menu *Damage and Landing Gear*), `Models/Effects/scrape/`. All state is in `/dhc-8/damage/`; the checkbox in the dialog switches the automatic damage off, *Repair all* resets everything.
+
+### What happens above a limit
+The limits come from `/limits` of each variant.
+
+| Limit exceeded | Effect |
+|---|---|
+| Load factor above the limit (2.5 g) | structure overstressed, flaps jam |
+| Load factor above 1.5 × the limit (3.75 g) | structural failure: ailerons and most of the elevator gone |
+| More than 1.15 × Vmo for 3 s | aileron flutter, most of the aileron effect gone |
+| Flaps out more than 10 kt above their limit speed for 3 s | flaps jam |
+| Gear moving more than 15 kt above its limit speed for 1.5 s | one leg jams on its way |
+| Touchdown above 600 ft/min | message: inspection needed |
+| Touchdown above 900 ft/min | the leg that hits the ground first folds |
+| Propeller touches the ground | that engine stops |
+| Airframe scrapes along the ground above 12 kt | sparks and dust at the nose, belly, engines or wing tips |
+
+The factor 1.5 between limit and ultimate load is the usual certification value. The other margins, the times and the 600/900 ft/min are assumptions, no Dash 8 data was found.
+
+### Landing gear legs move on their own – `Systems/FDM/dhc-8-123-fcs.xml`, `dhc-8-400-fcs.xml`
+- Until now one value moved all three legs. Each leg now has its own position, so any leg can stay up while the others extend. Drag follows the average of the three legs (`*-aerodynamics.xml`).
+- `/dhc-8/damage/gear-jam-nose`, `-left`, `-right`: 1 = the leg stays where it is, 2 = it is also blocked mechanically and the alternate extension does not help. `gear-collapsed-*`: 1 = the leg has folded.
+- For scripts and key bindings: set `/dhc-8/damage/command/alternate-extension` or `/dhc-8/damage/command/repair` to 1.
+
+### Tests
+- -200 and Q400: jammed left and nose legs, alternate extension, gear and flap overspeed, repair, folded left leg with a propeller strike. -200: complete circuit and landing without nose gear.
+- -300: the same flight tests without the ground part. -100: loading only.
