@@ -253,6 +253,7 @@ Sources for the behaviour: the Fire Protection, Ice & Rain Protection and Electr
   - An engine fire triggers the master warning, a flashing ENGINE FIRE light and the fire bell (-100/-200/-300; the Q400 uses its master warning sound).
   - TEST DETECTION ENG 1/ENG 2 tests the detection loops. The LOOP selectors are clickable. CHECK FIRE DET shows a fault.
   - Pulling the fire handle closes the fuel valve (and on the Q400 also the hydraulic shut-off valve). The engine stops and its engine-driven pump drops to 0 psi.
+  - The handles sit on a long metal shaft that stays in the panel when a handle is pulled.
   - Lamps OPEN/CLOSED/ARM FWD/ARM AFT. EXTG discharges the forward (right click) or aft (left click) bottle. Each bottle can be used once.
   - Damage dialog: buttons *Engine 1 fire* and *Engine 2 fire*. *Repair all* also resets the fire system and refills the bottles.
   - Properties: `/systems/fire/...` and `/controls/fire/...`.

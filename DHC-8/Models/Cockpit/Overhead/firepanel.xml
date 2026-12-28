@@ -34,6 +34,7 @@
 		<type>translate</type>
 		<object-name>firehandle1.400</object-name>
 		<object-name>firehandle1.123</object-name>
+		<object-name>fireshaft1</object-name>
 		<property>systems/fire/engine[0]/handle-pulled-norm</property>
 		<factor>0.025</factor>
 		<axis><x>0</x><y>0</y><z>1</z></axis>
@@ -42,6 +43,7 @@
 		<type>pick</type>
 		<object-name>firehandle1.400</object-name>
 		<object-name>firehandle1.123</object-name>
+		<object-name>fireshaft1</object-name>
 		<visible>true</visible>
 		<action>
 			<button>0</button>
@@ -90,6 +92,7 @@
 		<type>translate</type>
 		<object-name>firehandle2.400</object-name>
 		<object-name>firehandle2.123</object-name>
+		<object-name>fireshaft2</object-name>
 		<property>systems/fire/engine[1]/handle-pulled-norm</property>
 		<factor>0.025</factor>
 		<axis><x>0</x><y>0</y><z>1</z></axis>
@@ -98,6 +101,7 @@
 		<type>pick</type>
 		<object-name>firehandle2.400</object-name>
 		<object-name>firehandle2.123</object-name>
+		<object-name>fireshaft2</object-name>
 		<visible>true</visible>
 		<action>
 			<button>0</button>
