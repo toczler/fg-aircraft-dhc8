@@ -561,6 +561,30 @@
 	
 	<!-- TODO -->
 	<animation>
+		<type>pick</type>
+		<object-name>engine_fire.L.200</object-name>
+		<object-name>engine_fire.R.200</object-name>
+		<object-name>engine_fire.L.200.lit</object-name>
+		<object-name>engine_fire.R.200.lit</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>systems/fire/acknowledged</property>
+				<value>1</value>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>engine-fire-reset</tooltip-id>
+				<label>ENGINE FIRE: press to reset</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
 		<type>select</type>
 		<object-name>engine_fire.L.200.lit</object-name>
 		<object-name>engine_fire.R.200.lit</object-name>

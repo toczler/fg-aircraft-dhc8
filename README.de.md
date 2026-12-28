@@ -20,6 +20,7 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 - **Instrumente geprüft** in der -200 und der Q400: Zeiger von Flight Director und Gleitweg liefen verkehrt herum, Drehmoment-, NH-, Öl- und Bordnetzwerte korrigiert.
 - **Q400**: realistischer Verbrauch, Besatzung im Cockpit, Leerlaufleistung, Propellerdrehzahl über den Zustandshebel, Widerstand Klappen 35, Raste RATING korrigiert; lädt ohne Fehlermeldung.
 - **Schadensmodell** (neu, FlightGear 2024.1): Zu viel g, zu hohe Fahrt oder zu schnell bewegte Klappen und Räder verursachen Schäden; einzelne Fahrwerksbeine können klemmen oder einknicken, beim Schleifen auf der Bahn fliegen Funken. Abschaltbar im Menü *Damage and Landing Gear*.
+- **Triebwerksbrand und Enteisung** (neu, FlightGear 2024.1): Feuergriffe mit Test, Löschflaschen und Feuerglocke, sichtbare Flammen und Rauch; Enteiserschläuche in Folge, Propeller-Enteisung und Standby-Batterie der Q400. Brand auslösen im Menü *Damage and Landing Gear*.
 - Mehrere Fehlerkorrekturen (EADI, ID-802, Heading-Marke im EHSI, CRT-Shader, Frachtgrenze der -200).
 - Vier erfundene **Air-Toczler**-Lackierungen für die -200.
 

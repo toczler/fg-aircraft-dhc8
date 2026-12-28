@@ -244,3 +244,25 @@ The factor 1.5 between limit and ultimate load is the usual certification value.
 ### Tests
 - -200 and Q400: jammed left and nose legs, alternate extension, gear and flap overspeed, repair, folded left leg with a propeller strike. -200: complete circuit and landing without nose gear.
 - -300: the same flight tests without the ground part. -100: loading only.
+
+## Engine fire protection, airframe de-ice, Q400 standby battery (2026-12-28, tested in FlightGear 2024.1 only)
+Sources for the behaviour: the Fire Protection, Ice & Rain Protection and Electrical chapters of the public Q400 and Dash 8-200/300 system descriptions (smartcockpit.com). Nothing was copied from them. All new textures and sounds were made for this project.
+
+- **Fire protection** (`Nasal/fire.nas`, all variants; overhead panel `Models/Cockpit/Overhead/firepanel.ac/.xml`).
+  - An engine fire triggers the master warning, a flashing ENGINE FIRE light and the fire bell (-100/-200/-300; the Q400 uses its master warning sound).
+  - TEST DETECTION ENG 1/ENG 2 tests the detection loops. The LOOP selectors are clickable. CHECK FIRE DET shows a fault.
+  - Pulling the fire handle closes the fuel valve (and on the Q400 also the hydraulic shut-off valve). The engine stops and its engine-driven pump drops to 0 psi.
+  - Lamps OPEN/CLOSED/ARM FWD/ARM AFT. EXTG discharges the forward (right click) or aft (left click) bottle. Each bottle can be used once.
+  - Damage dialog: buttons *Engine 1 fire* and *Engine 2 fire*. *Repair all* also resets the fire system and refills the bottles.
+  - Properties: `/systems/fire/...` and `/controls/fire/...`.
+- **Visible engine fire** (`Models/Effects/fire/`): flames at the nacelle and a rising column of black smoke. The smoke continues for a while after the fire is out.
+- **Airframe de-ice** (`Nasal/antiice-airframe.nas`):
+  - SLOW and FAST modes run the boot sequence through 6 groups. The manual selector inflates one group.
+  - The boot lights on the overhead show the real inflation state. DE-ICE PRESS caution comes on when there is no pressure.
+  - Q400 propeller de-ice: TEST cycles left then right, ON alternates below +5 °C SAT.
+- **Q400 standby battery:** switch, charging from the left main bus, STBY BATT caution.
+- **Simplifications:**
+  - No FAULT A/B logic.
+  - Discharging a bottle always puts the fire out.
+  - No ice accretion model.
+  - Windshield, elevator horn and valve heat switches have no effect yet.

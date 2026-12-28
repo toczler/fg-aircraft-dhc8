@@ -91,6 +91,22 @@
 		<halign>center</halign>
 		<default-padding>6</default-padding>
 		<button>
+			<legend>Engine 1 fire</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>systems/fire/engine[0]/fire</property>
+				<value>1</value>
+			</binding>
+		</button>
+		<button>
+			<legend>Engine 2 fire</legend>
+			<binding>
+				<command>property-assign</command>
+				<property>systems/fire/engine[1]/fire</property>
+				<value>1</value>
+			</binding>
+		</button>
+		<button>
 			<legend>Alternate gear extension</legend>
 			<binding>
 				<command>nasal</command>
@@ -101,7 +117,7 @@
 			<legend>Repair all</legend>
 			<binding>
 				<command>nasal</command>
-				<script>dhc_8.repair();</script>
+				<script>dhc_8.repair(); dhc_8_fire.fire_reset();</script>
 			</binding>
 		</button>
 	</group>

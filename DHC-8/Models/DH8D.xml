@@ -1342,4 +1342,37 @@
 			<x>1</x>
 		</axis>
 	</animation>
+	<!-- Engine fire: flames and smoke at the nacelles (Nasal/fire.nas) -->
+	<model>
+		<path>Effects/fire/flame-left.xml</path>
+		<offsets>
+			<x-m> -0.533 </x-m>
+			<y-m> -5.129 </y-m>
+			<z-m> 1.390 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/fire/smoke-left.xml</path>
+		<offsets>
+			<x-m> -0.533 </x-m>
+			<y-m> -4.379 </y-m>
+			<z-m> 2.090 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/fire/flame-right.xml</path>
+		<offsets>
+			<x-m> -0.533 </x-m>
+			<y-m> 5.129 </y-m>
+			<z-m> 1.390 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Effects/fire/smoke-right.xml</path>
+		<offsets>
+			<x-m> -0.533 </x-m>
+			<y-m> 4.379 </y-m>
+			<z-m> 2.090 </z-m>
+		</offsets>
+	</model>
 </PropertyList>

@@ -20,6 +20,7 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 - **Instruments checked** in the -200 and Q400: flight director and glideslope pointers no longer reversed, torque, NH, oil and electrical values fixed.
 - **Q400**: realistic fuel flow, crew in the cockpit, idle power, propeller speed from the condition lever, flaps-35 drag, RATING detent fixed; loads without errors.
 - **Damage model** (new, FlightGear 2024.1): exceeding g, speed, flap or gear limits causes damage; single landing gear legs can jam or fold, with sparks when the airframe scrapes along the runway. Can be switched off in the menu *Damage and Landing Gear*.
+- **Engine fire protection and de-ice** (new, FlightGear 2024.1): working fire handles with test, bottles and fire bell, visible flames and smoke; boot de-ice sequence, Q400 propeller de-ice and standby battery. Start a fire from the *Damage and Landing Gear* menu.
 - Several bug fixes (EADI, ID-802, EHSI heading bug, CRT shader, -200 cargo limit).
 - Four fictional **Air Toczler** liveries for the -200.
 

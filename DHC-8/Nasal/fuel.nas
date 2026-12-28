@@ -48,13 +48,13 @@ var cutoff_controls = {
 
 var update_cutoff = func{
 	
-	if(!getprop("/dhc-8/damage/engine-failed[0]") and !cutoff_controls.cmd[0].getBoolValue() and ( cutoff_controls.running[0].getBoolValue() or ( cutoff_controls.starter[0].getBoolValue() and cutoff_controls.n2[0].getDoubleValue() >=15 and cutoff_controls.ignition[0].getBoolValue() ) ) ) {
+	if(!getprop("/dhc-8/damage/engine-failed[0]") and !getprop("/controls/fire/engine[0]/handle-pulled") and !cutoff_controls.cmd[0].getBoolValue() and ( cutoff_controls.running[0].getBoolValue() or ( cutoff_controls.starter[0].getBoolValue() and cutoff_controls.n2[0].getDoubleValue() >=15 and cutoff_controls.ignition[0].getBoolValue() ) ) ) {
 		cutoff_controls.internal[0].setBoolValue( 0 );
 	} else {
 		cutoff_controls.internal[0].setBoolValue( 1 );
 	}
 	
-	if(!getprop("/dhc-8/damage/engine-failed[1]") and !cutoff_controls.cmd[1].getBoolValue() and ( cutoff_controls.running[1].getBoolValue() or ( cutoff_controls.starter[1].getBoolValue() and cutoff_controls.n2[1].getDoubleValue() >=15 and cutoff_controls.ignition[1].getBoolValue() ) ) ) {
+	if(!getprop("/dhc-8/damage/engine-failed[1]") and !getprop("/controls/fire/engine[1]/handle-pulled") and !cutoff_controls.cmd[1].getBoolValue() and ( cutoff_controls.running[1].getBoolValue() or ( cutoff_controls.starter[1].getBoolValue() and cutoff_controls.n2[1].getDoubleValue() >=15 and cutoff_controls.ignition[1].getBoolValue() ) ) ) {
 		cutoff_controls.internal[1].setBoolValue( 0 );
 	} else {
 		cutoff_controls.internal[1].setBoolValue( 1 );

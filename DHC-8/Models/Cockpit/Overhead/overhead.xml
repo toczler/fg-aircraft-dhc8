@@ -11,6 +11,11 @@
 	-->
 <PropertyList>
 	<path>overhead.ac</path>
+	<!-- Fire protection panel: handles, valve and bottle lamps, extra caution lamps (Nasal/fire.nas) -->
+	<model>
+		<path>firepanel.xml</path>
+		<offsets><x-m>0</x-m><y-m>0</y-m><z-m>0</z-m></offsets>
+	</model>
 	
 	<!--	Store coordinates in a central place:	-->
 	<params>
@@ -221,17 +226,17 @@
 		</action>
 	</animation>
 	<!--Lights-->
-	<!--TODO only works in manual mode for now-->
+	<!--Boot inflation lights: automatic sequence or manual select, see Nasal/antiice-airframe.nas-->
 	<animation>
 		<type>material</type>
 		<object-name>antiice.wing.L4</object-name>
 		<object-name>antiice.wing.R4</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>2</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[1]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -249,11 +254,11 @@
 		<object-name>antiice.wing.L3</object-name>
 		<object-name>antiice.wing.R3</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>3</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[2]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -271,11 +276,11 @@
 		<object-name>antiice.wing.L2</object-name>
 		<object-name>antiice.wing.R2</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>4</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[3]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -293,11 +298,11 @@
 		<object-name>antiice.wing.L1</object-name>
 		<object-name>antiice.wing.R1</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>5</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[4]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -315,11 +320,11 @@
 		<object-name>antiice.tail.L1</object-name>
 		<object-name>antiice.tail.R1</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>6</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[5]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -337,11 +342,11 @@
 		<object-name>antiice.tail.L2</object-name>
 		<object-name>antiice.tail.R2</object-name>
 		<condition>
-			<property>controls/electric/battery-switch</property>
-			<equals>
-				<property>controls/anti-ice/airframe-manual</property>
-				<value>7</value>
-			</equals>
+			<greater-than>
+				<property>systems/electrical/outputs/advsy[0]</property>
+				<value>10</value>
+			</greater-than>
+			<property>systems/anti-ice/boot[6]/inflated</property>
 		</condition>
 		<ambient>
 			<red>0.1</red>
@@ -3852,5 +3857,294 @@
 			<green><value>0.05</value></green>
 			<blue><value>0.05</value></blue>
 		</emissive-factor>
+	</animation>
+	<!-- Fire protection panel (Nasal/fire.nas): EXTG left click AFT BTL, right click FWD BTL;
+	     TEST DETECTION left click ENGINE 1, right click ENGINE 2; LOOP SELECTION left A, right B -->
+	<animation>
+		<type>pick</type>
+		<object-name>Circle.112</object-name>
+		<object-name>Circle.113</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/engine[0]/extg</property>
+				<value>-1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/engine[0]/extg</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<action>
+			<button>2</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/engine[0]/extg</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/engine[0]/extg</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>fire-extg-1</tooltip-id>
+				<label>Engine 1 EXTG: left click AFT BTL, right click FWD BTL</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>Circle.113</object-name>
+		<property>controls/fire/engine[0]/extg</property>
+		<factor>20</factor>
+		<center><x-m>-0.055</x-m><y-m>0.187</y-m><z-m>-0.013</z-m></center>
+		<axis><x>1</x><y>0</y><z>0</z></axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Circle.114</object-name>
+		<object-name>Circle.115</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/engine[1]/extg</property>
+				<value>-1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/engine[1]/extg</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<action>
+			<button>2</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/engine[1]/extg</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/engine[1]/extg</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>fire-extg-2</tooltip-id>
+				<label>Engine 2 EXTG: left click AFT BTL, right click FWD BTL</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>Circle.115</object-name>
+		<property>controls/fire/engine[1]/extg</property>
+		<factor>20</factor>
+		<center><x-m>0.054</x-m><y-m>0.187</y-m><z-m>-0.013</z-m></center>
+		<axis><x>1</x><y>0</y><z>0</z></axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Circle.110</object-name>
+		<object-name>Circle.111</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/test</property>
+				<value>-1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/test</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<action>
+			<button>2</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/fire/test</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/switch-ohp</property>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fire/test</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>fire-test</tooltip-id>
+				<label>TEST DETECTION: left click ENGINE 1, right click ENGINE 2</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>Circle.110</object-name>
+		<property>controls/fire/test</property>
+		<factor>20</factor>
+		<center><x-m>-0.001</x-m><y-m>0.1335</y-m><z-m>-0.013</z-m></center>
+		<axis><x>0</x><y>1</y><z>0</z></axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Circle.134</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/fire/engine[0]/loop</property>
+				<step>-1</step>
+				<min>-1</min>
+				<max>1</max>
+				<wrap>false</wrap>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/knob-ohp</property>
+			</binding>
+		</action>
+		<action>
+			<button>2</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/fire/engine[0]/loop</property>
+				<step>1</step>
+				<min>-1</min>
+				<max>1</max>
+				<wrap>false</wrap>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/knob-ohp</property>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>fire-loop-1</tooltip-id>
+				<label>Engine 1 LOOP SELECTION: left A, right B (centre BOTH)</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>Circle.134</object-name>
+		<property>controls/fire/engine[0]/loop</property>
+		<factor>45</factor>
+		<center><x-m>-0.0405</x-m><y-m>0.157</y-m><z-m>-0.013</z-m></center>
+		<axis><x>0</x><y>0</y><z>1</z></axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Circle.133</object-name>
+		<visible>true</visible>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/fire/engine[1]/loop</property>
+				<step>-1</step>
+				<min>-1</min>
+				<max>1</max>
+				<wrap>false</wrap>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/knob-ohp</property>
+			</binding>
+		</action>
+		<action>
+			<button>2</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-adjust</command>
+				<property>controls/fire/engine[1]/loop</property>
+				<step>1</step>
+				<min>-1</min>
+				<max>1</max>
+				<wrap>false</wrap>
+			</binding>
+			<binding>
+				<command>property-toggle</command>
+				<property>sim/sound/cockpit/knob-ohp</property>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>fire-loop-2</tooltip-id>
+				<label>Engine 2 LOOP SELECTION: left A, right B (centre BOTH)</label>
+			</binding>
+		</hovered>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>Circle.133</object-name>
+		<property>controls/fire/engine[1]/loop</property>
+		<factor>45</factor>
+		<center><x-m>0.0405</x-m><y-m>0.157</y-m><z-m>-0.013</z-m></center>
+		<axis><x>0</x><y>0</y><z>1</z></axis>
 	</animation>
 </PropertyList>

@@ -47,6 +47,7 @@ var switches = {
 	battery_master:	check_or_create("/controls/electric/battery-master-switch",	0,	"BOOL"),
 	aux_battery:	check_or_create("/controls/electric/aux-battery",		0,	"BOOL"),
 	main_battery:	check_or_create("/controls/electric/main-battery",		0,	"BOOL"),
+	stby_battery:	check_or_create("/controls/electric/stby-battery",		0,	"BOOL"),
 	dc_external:	check_or_create("/controls/electric/dc-external-power",		0,	"BOOL"),
 	ac_external:	check_or_create("/controls/electric/ac-external-power",		0,	"BOOL"),
 	vhf_com_stby:	check_or_create("/instrumentation/vhf-com-stby/power-knob",	0,	"INT"),
@@ -366,6 +367,15 @@ busses.left_main = bus.new(
 		load += busses.left_secondary.on_update( me.bus_volts );
 		
 		var ammeter = 0.0;
+		
+		# Standby battery on the left main feeder bus (Q400 manual, Electrical): charged when the
+		# STBY BATT switch is on, not during engine start; caution light when not connected
+		var stby_connected = switches.stby_battery.getBoolValue() and internal_starter.getIntValue() != 1 and me.bus_volts > 20;
+		if ( stby_connected and me.bus_volts > stby_battery.get_output_volts() ) {
+			stby_battery.apply_load( -stby_battery.charge_amps, dt );
+			load += stby_battery.charge_amps;
+		}
+		setprop("/systems/electrical/stby-battery-caution", !stby_connected);
 		
 		if ( power_source == "aux_battery" ) {
 			aux_battery.apply_load( load, dt );

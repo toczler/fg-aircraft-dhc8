@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--	Engine fire, switched by Nasal/fire.nas (systems/fire/engine[1]/fire)	-->
+<PropertyList>
+	<particlesystem>
+		<name>fire-flame-right</name>
+		<type>normal</type>
+		<texture>flame.png</texture>
+		<emissive>true</emissive>
+		<lighting>false</lighting>
+		<offsets><x-m>0</x-m><y-m>0</y-m><z-m>0</z-m></offsets>
+		<condition><property>/systems/fire/engine[1]/fire</property></condition>
+		<attach>world</attach>
+		<placer><type>sector</type><radius-min-m>0</radius-min-m><radius-max-m>0.25</radius-max-m></placer>
+		<shooter>
+			<theta-min-deg>5</theta-min-deg><theta-max-deg>40</theta-max-deg>
+			<phi-min-deg>-60</phi-min-deg><phi-max-deg>60</phi-max-deg>
+			<speed-mps><value>2.5</value><spread>1</spread></speed-mps>
+		</shooter>
+		<counter><particles-per-sec><value>120</value><spread>20</spread></particles-per-sec></counter>
+		<align>billboard</align>
+		<particle>
+			<start><color><red><value>1</value></red><green><value>0.6</value></green><blue><value>0.15</value></blue><alpha><value>0.9</value></alpha></color><size><value>0.5</value></size></start>
+			<end><color><red><value>0.7</value></red><green><value>0.12</value></green><blue><value>0.02</value></blue><alpha><value>0</value></alpha></color><size><value>1.4</value></size></end>
+			<life-sec><value>1.0</value></life-sec>
+			<mass-kg>0.0004</mass-kg>
+			<radius-m>0.05</radius-m>
+		</particle>
+		<program>
+			<fluid>air</fluid>
+			<gravity type="bool">true</gravity>  <!-- with fluid air: buoyancy, the hot gas rises -->
+			<wind type="bool">true</wind>
+		</program>
+	</particlesystem>
+</PropertyList>

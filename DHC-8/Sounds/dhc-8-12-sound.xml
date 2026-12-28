@@ -118,6 +118,27 @@
 			</position>
 		</apu>
 		
+		<!-- Engine fire bell (Nasal/fire.nas), silenced with the ENGINE FIRE light; own recording (synthesized) -->
+		<fire>
+			<name>firebell</name>
+			<mode>looped</mode>
+			<type>avionics</type>
+			<path>fire_bell.wav</path>
+			<condition>
+				<property>systems/fire/bell</property>
+			</condition>
+			<volume>
+				<factor>0.6</factor>
+			</volume>
+			<reference-dist>1</reference-dist>
+			<max-dist>3</max-dist>
+			<position>
+				<x>-5</x>
+				<y>-0.1</y>
+				<z>1</z>
+			</position>
+		</fire>
+		
 		<!-- Gear Warning Horn -->
 		<!-- see Nasal/warning-systems-123.nas -->
 		<horn>

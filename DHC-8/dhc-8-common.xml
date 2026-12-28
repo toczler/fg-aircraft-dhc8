@@ -693,6 +693,12 @@
 			<file>Nasal/apu.nas</file>
 			<file>Nasal/damage.nas</file>
 		</dhc_8>
+		<dhc_8_fire> <!-- engine fire protection, all variants -->
+			<file>Nasal/fire.nas</file>
+		</dhc_8_fire>
+		<dhc_8_antiice> <!-- de-ice boot sequence (all) and Q400 propeller de-ice -->
+			<file>Nasal/antiice-airframe.nas</file>
+		</dhc_8_antiice>
 		<walk>
 			<file>Nasal/walk.nas</file>
 		</walk>
