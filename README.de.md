@@ -3,6 +3,7 @@
 [English](README.md)
 
 ![DHC-8-200 in der erfundenen Lackierung Air Toczler](docs/images/exterior-air-toczler.jpg)
+![DHC-8-400 (Q400) in der erfundenen Lackierung Air Toczler](docs/images/exterior-air-toczler-q400.jpg)
 
 Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszweig, Oktober 2026) mit Fehlerkorrekturen und Verbesserungen für **FlightGear 2024.1** und **FlightGear next**. Enthalten sind die -100, -200, -300 und die Q400 (-400). Die meiste Arbeit steckt in der **-200**.
 
@@ -22,7 +23,7 @@ Dies ist ein **Fork der De Havilland Canada DHC-8 aus FGAddon** (Entwicklungszwe
 - **Schadensmodell** (neu, FlightGear 2024.1): Zu viel g, zu hohe Fahrt oder zu schnell bewegte Klappen und Räder verursachen Schäden; einzelne Fahrwerksbeine können klemmen oder einknicken, beim Schleifen auf der Bahn fliegen Funken. Abschaltbar im Menü *Damage and Landing Gear*.
 - **Triebwerksbrand und Enteisung** (neu, FlightGear 2024.1): Feuergriffe mit Test, Löschflaschen und Feuerglocke, sichtbare Flammen und Rauch; Enteiserschläuche in Folge, Propeller-Enteisung und Standby-Batterie der Q400. Brand auslösen im Menü *Damage and Landing Gear*.
 - Mehrere Fehlerkorrekturen (EADI, ID-802, Heading-Marke im EHSI, CRT-Shader, Frachtgrenze der -200).
-- Vier erfundene **Air-Toczler**-Lackierungen für die -200.
+- Vier erfundene **Air-Toczler**-Lackierungen für die -200 und eine für die Q400 (D-ATOC).
 
 Vollständige Liste mit Begründungen und Quellen (englisch): [CHANGES.md](CHANGES.md). Der erste Commit dieses Repos ist die unveränderte FGAddon-Fassung, `git diff` dagegen zeigt also jede Änderung.
 
@@ -50,7 +51,7 @@ Vollständige Liste mit Begründungen und Quellen (englisch): [CHANGES.md](CHANG
 3. Wer auch die DHC-8 aus dem FlightGear-Hangar installiert hat, entfernt sie oder sorgt dafür, dass dieser Ordner zuerst kommt – beide heißen gleich.
 4. Starten mit `--aircraft=dhc-8-200` oder im Launcher *De Havilland Canada DHC-8-200* wählen.
 
-Lackierungen: Menü *De Havilland Canada DHC-8-200 → Select Livery*.
+Lackierungen: Menü *De Havilland Canada DHC-8-200 → Select Livery* (Q400: *DHC-8-400 → Select Livery*).
 
 ## FMS und LNAV
 

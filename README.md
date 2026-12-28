@@ -3,6 +3,7 @@
 [Deutsch](README.de.md)
 
 ![DHC-8-200 in the fictional Air Toczler livery](docs/images/exterior-air-toczler.jpg)
+![DHC-8-400 (Q400) in the fictional Air Toczler livery](docs/images/exterior-air-toczler-q400.jpg)
 
 This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development branch, October 2026) with fixes and improvements for **FlightGear 2024.1** and **FlightGear next**. It contains the -100, -200, -300 and the Q400 (-400). Most of the work went into the **-200**.
 
@@ -22,7 +23,7 @@ This is a **fork of the De Havilland Canada DHC-8 from FGAddon** (development br
 - **Damage model** (new, FlightGear 2024.1): exceeding g, speed, flap or gear limits causes damage; single landing gear legs can jam or fold, with sparks when the airframe scrapes along the runway. Can be switched off in the menu *Damage and Landing Gear*.
 - **Engine fire protection and de-ice** (new, FlightGear 2024.1): working fire handles with test, bottles and fire bell, visible flames and smoke; boot de-ice sequence, Q400 propeller de-ice and standby battery. Start a fire from the *Damage and Landing Gear* menu.
 - Several bug fixes (EADI, ID-802, EHSI heading bug, CRT shader, -200 cargo limit).
-- Four fictional **Air Toczler** liveries for the -200.
+- Four fictional **Air Toczler** liveries for the -200 and one for the Q400 (D-ATOC).
 
 Full list with reasons and sources: [CHANGES.md](CHANGES.md). The first commit of this repository is the unmodified FGAddon version, so `git diff` against it shows every change.
 
@@ -50,7 +51,7 @@ Full list with reasons and sources: [CHANGES.md](CHANGES.md). The first commit o
 3. If you also installed the DHC-8 from the FlightGear hangar, remove it or make sure this folder comes first – both use the same name.
 4. Start with `--aircraft=dhc-8-200` or choose *De Havilland Canada DHC-8-200* in the launcher.
 
-Liveries: menu *De Havilland Canada DHC-8-200 → Select Livery*.
+Liveries: menu *De Havilland Canada DHC-8-200 → Select Livery* (Q400: *DHC-8-400 → Select Livery*).
 
 ## Using the FMS and LNAV
 

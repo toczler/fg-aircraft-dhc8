@@ -150,6 +150,7 @@ Tested in FlightGear 2024.1.7 and FlightGear next (2024.2 development builds) un
 ## Liveries
 
 - Four fictional "Air Toczler" liveries for the -200: D-BTOC (purple), D-BTOR (red/white), D-BTOX (red) and D-BTOC "YouTube". Generated with a script.
+- Fictional "Air Toczler" livery for the Q400: D-ATOC (purple, same colours as D-BTOC), `Models/Liveries/dhc-8-400-jsb/toc.png`. Painted by a script on the plain Q400 texture; the areas of the existing Bombardier and Wideroe liveries were used only as shapes, none of their artwork is kept. Font: DejaVu Sans.
 
 ### Low fuel master caution – `Nasal/cautionlights.nas`
 - The check of the tank quantities (`consumables/fuel/tank[n]/level-kg` below 60 kg) used listeners, which cannot be added to these tied properties ("Cannot add listener to tied property"), so MASTER CAUTION never came on for low fuel. Now checked once per second by a timer.
