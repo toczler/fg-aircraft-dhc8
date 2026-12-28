@@ -1522,33 +1522,33 @@
 	<model>
 		<path>Effects/fire/flame-left.xml</path>
 		<offsets>
-			<x-m> 1.200 </x-m>
-			<y-m> -4.690 </y-m>
-			<z-m> -0.700 </z-m>
+			<x-m> 0.200 </x-m>
+			<y-m> -4.700 </y-m>
+			<z-m> 0.800 </z-m>
 		</offsets>
 	</model>
 	<model>
 		<path>Effects/fire/smoke-left.xml</path>
 		<offsets>
-			<x-m> 1.200 </x-m>
-			<y-m> -3.940 </y-m>
-			<z-m> 0.000 </z-m>
+			<x-m> 1.600 </x-m>
+			<y-m> -4.650 </y-m>
+			<z-m> 0.850 </z-m>
 		</offsets>
 	</model>
 	<model>
 		<path>Effects/fire/flame-right.xml</path>
 		<offsets>
-			<x-m> 1.200 </x-m>
-			<y-m> 4.690 </y-m>
-			<z-m> -0.700 </z-m>
+			<x-m> 0.200 </x-m>
+			<y-m> 4.700 </y-m>
+			<z-m> 0.800 </z-m>
 		</offsets>
 	</model>
 	<model>
 		<path>Effects/fire/smoke-right.xml</path>
 		<offsets>
-			<x-m> 1.200 </x-m>
-			<y-m> 3.940 </y-m>
-			<z-m> 0.000 </z-m>
+			<x-m> 1.600 </x-m>
+			<y-m> 4.650 </y-m>
+			<z-m> 0.850 </z-m>
 		</offsets>
 	</model>
 </PropertyList>

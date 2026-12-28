@@ -257,6 +257,7 @@ Sources for the behaviour: the Fire Protection, Ice & Rain Protection and Electr
   - Damage dialog: buttons *Engine 1 fire* and *Engine 2 fire*. *Repair all* also resets the fire system and refills the bottles.
   - Properties: `/systems/fire/...` and `/controls/fire/...`.
 - **Visible engine fire** (`Models/Effects/fire/`): flames at the nacelle and a rising column of black smoke. The smoke continues for a while after the fire is out.
+  - 2026-12-28 (later): the flames now come from the outboard side of the nacelle, between the propeller and the wing, where the exhaust is (positions measured from the 3D models). Before, they sat below the nacelle. Shorter flames in flight.
 - **Airframe de-ice** (`Nasal/antiice-airframe.nas`):
   - SLOW and FAST modes run the boot sequence through 6 groups. The manual selector inflates one group.
   - The boot lights on the overhead show the real inflation state. DE-ICE PRESS caution comes on when there is no pressure.
